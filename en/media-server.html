@@ -61,7 +61,7 @@
       <div class="container">
         <p class="eyebrow">Core plan + App Pro</p>
         <h1>Media Server</h1>
-        <p class="release-line">1.2.0 public beta · Media server</p>
+        <p class="release-line">1.2.0 · Media server</p>
         <p class="hero-lede">The CloudDrive2 core service on a computer or NAS can work as a media server. It scans your <a href="/en/media-library.html">media libraries</a> once, identifies titles, fetches posters and media info, and serves the result to all your devices. A CloudDrive2 app connected to it shows the server's libraries and stops scanning on its own; Infuse, SenPlayer and Emby and Jellyfin players connect to it as they would to a Jellyfin server; and a browser can browse and play too. Third-party players and the Media web page play original files relayed by the server, without receiving cloud-provider direct links. CloudDrive2 apps can still play through their own CloudDrive2 with the same cloud account. The server never transcodes.</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#overview">Overview</a></li>
@@ -217,7 +217,7 @@
         <header class="band-head">
           <p class="eyebrow">Libraries</p>
           <h2 id="libraries-h">Libraries and identification</h2>
-          <p>The 1.2.0 public beta reads <code>season.nfo</code> in season folders, including season names, overviews, air dates, ratings and artwork references. It also supports root-level artwork such as <code>season01-poster.jpg</code>. Show pages display the season posters together, keeping a season poster separate from the show poster even for a single-season show.</p>
+          <p>Version 1.2.0 reads <code>season.nfo</code> in season folders, including season names, overviews, air dates, ratings and artwork references, and supports root-level artwork such as <code>season01-poster.jpg</code>. Show pages display the season posters together, keeping a season poster separate from the show poster even for a single-season show. On rescan or refresh, edited NFO files and updated actor portraits are reread even when the folder modification time has not changed.</p>
           <p>The server's libraries are this CloudDrive account's libraries: add or change one on the web page and every device gets it; change one in an app and the server follows. Titles are identified and organized by the apps' rules; see <a href="/en/media-library.html#video">How videos are recognized</a>, <a href="/en/media-library.html#scraper">Scraping and matching</a>, <a href="/en/media-library.html#words">Recognition words</a> and <a href="/en/media-library.html#shelves">Shelves</a>.</p>
         </header>
         <div class="split">
@@ -225,7 +225,7 @@
             <h3>Editing a library</h3>
             <ul>
               <li>The editor has the apps' library settings: name, type, folders, private library, look up online, information language, prefer online information, detect media info while identifying, video frames when there is no poster, save info and artwork beside the media, recognition words, shelves, and Scan this library on this server. Folders are chosen from this CloudDrive2 with the web interface's folder picker.</li>
-              <li>The listing speed (1 to 10 a second or no limit; 2 a second by default) and Scan again are the server's own settings and don't change your devices. The cover and caching files on a device are set in the apps only.</li>
+              <li>The listing speed (1 to 10 a second or no limit; 2 a second by default) and Scan again are the server's own settings and don't change your devices; newly added folders to an existing library scan automatically on save even when Scan again is Never. The cover and caching files on a device are set in the apps only.</li>
               <li>Private libraries show only after the PIN is entered on the page. Once unlocked, they also show in the sidebar and on Home of the Media pages, in this browser only, until you click Lock; they lock by themselves about 10 minutes after the last CloudDrive page in this browser is closed. The PIN can also be set, changed or removed on this page, and set right there when a library is made private.</li>
               <li>The server scans one library at a time. Scan now reads that library's folders again at once.</li>
             </ul>
@@ -242,8 +242,8 @@
             </div>
             <p>The media server generates subtitles for library videos in the background, without playing them. It recognises the speech in a video, or reads the subtitles the video carries, translates them and saves the subtitle file beside the video for your devices and players to use. The server does not provide live subtitles during playback. The formats and options are the apps'; see <a href="/en/ai-translation.html">AI subtitle translation</a>.</p>
             <ul>
-              <li>Turn it on under Media Server → AI subtitles and choose the speech recognition and translation services. Recognition can use a remote service or run on the server with Whisper. The standard 1.2.0-beta core packages include local Whisper, including ARM32 Linux and Android builds; download a model before first use. Legacy no-media builds do not provide this feature. The keys are kept on the server.</li>
-              <li>Click Generate AI subtitles on a title's page, or select several titles in a library and add them. Videos added from a CloudDrive2 app connected to the server are made by the server too, with the server's own services and keys.</li>
+              <li>Turn it on under Media Server → AI subtitles and choose the speech recognition and translation services. Recognition can use a remote service or run on the server with Whisper. Standard 1.2.0 core packages include local Whisper, including ARM32 Linux and Android builds; download a model before first use. Legacy no-media builds do not provide this feature. The keys are kept on the server, and remote API HTTP 429 rate limits trigger automatic pacing and retries.</li>
+              <li>Click Generate AI subtitles on a title's page, or select several titles in a library and add them. Videos added from a CloudDrive2 app connected to the server are made by the server too, with the server's own services and keys; in the apps, Tasks → AI Subtitles can switch between on-device and connected-server queues.</li>
               <li>Progress is under AI subtitles on the Tasks page: change the order, pause or cancel a video, and see how long each took. A film in several parts gets subtitles for every part.</li>
               <li>The ARM32 Linux and Android cores use optimized Whisper CPU operations. Linux automatically enables acceleration when the processor supports NEON and VFPv4, with a compatible implementation for older CPUs. This also works automatically in Docker, with no extra acceleration options; see <a href="/en/docker.html#ai-subtitles">AI subtitles in Docker</a>.</li>
               <li>Run Test recognition first to see how long 25 seconds of audio takes, the speed relative to playback, the thread count and whether the CPU or GPU was used. A speed below 1× means generation takes longer than playback, but still works for background jobs. Speed depends on the processor, model, thread count and available resources; compare thread settings using the test before choosing one.</li>
@@ -288,6 +288,7 @@
               <li>A library whose metadata language is Follow interface shows titles and plots in each device's own interface language: a phone in Chinese and a TV in English on the same server each see their own. After an interface language switch, the libraries show the new language at once, and the server looks up what it lacks in that language first.</li>
               <li>To play, the device reads the video from the cloud through its own CloudDrive2; see <a href="#playback">How titles play</a>.</li>
               <li>When the server has profiles, the app asks "Who's watching?"; see <a href="#profiles">Profiles</a>.</li>
+              <li>Pairing remembers a self-signed HTTPS server’s certificate so library artwork loads over self-signed HTTPS connections as well.</li>
             </ul>
           </div>
           <div>

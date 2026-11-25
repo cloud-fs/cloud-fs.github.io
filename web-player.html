@@ -60,7 +60,7 @@
       <div class="container">
         <p class="eyebrow">核心服务 · 网页管理界面</p>
         <h1>网页播放器</h1>
-        <p class="release-line">1.2.0 公开 Beta 测试 · 网页播放器</p>
+        <p class="release-line">1.2.0 · 网页播放器</p>
         <p class="hero-lede">核心服务的网页管理界面自带播放器：在文件管理中点视频、音乐、光盘镜像或 CUE 整轨，就在浏览器里播放，不需要安装应用，也不需要开启媒体服务器。开启<a href="/media-server.html">媒体服务器</a>后，「媒体」页面中的影片和音乐也用它播放。浏览器能直接播放的格式交给浏览器，其他受支持的格式在页面中解封装、解码和渲染，覆盖绝大多数常见音视频格式，服务器不转码。具体格式和输出限制见下文。</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#where">在哪里使用</a></li>
@@ -117,8 +117,8 @@
             <ul>
               <li><strong>格式</strong>：浏览器能直接播放的由浏览器播放，其他的在页面中解码：MKV、MP4、AVI、TS、M2TS、FLV、MPG、VOB、OGG；H.264、HEVC、AV1、VP9、MPEG-2、MPEG-4；AC-3、E-AC-3、DTS、TrueHD、FLAC、Opus 等声音。两种方式能用的功能不同，见<a href="#two-ways">两种播放方式</a>。</li>
               <li><strong>蓝光 ISO</strong>：播放正片，包括它的音轨、字幕和章节，由服务器读取光盘。蓝光文件夹在文件管理中打开 index.bdmv。没有光碟菜单。</li>
-              <li><strong>HDR</strong>：浏览器直接播放时，按浏览器和显示器的能力显示 HDR；在页面中解码时可能转为 SDR 显示。</li>
-              <li><strong>杜比视界</strong>：Safari 中 Profile 5 和 8 以杜比视界播放，这时 TrueHD 和 DTS 声音改用同一语言的 AC-3、E-AC-3 或 AAC 音轨。Chrome 和 Edge 中 Profile 5 用 WebGPU 转换为颜色正确的 SDR 画面，其他的显示 HDR10 基础层。</li>
+              <li><strong>HDR</strong>：浏览器直接播放时，按浏览器和显示器的能力显示 HDR；在页面中解码时，支持的浏览器与 HDR 显示器可输出扩展范围 HDR，其余情况转为 SDR 显示。</li>
+              <li><strong>杜比视界</strong>：Safari 中 Profile 5 和 8 以杜比视界播放，这时 TrueHD 和 DTS 声音改用同一语言的 AC-3、E-AC-3 或 AAC 音轨。Chrome 和 Edge 中通过 WebGPU 动态显示映射处理 Profile 5（以及在页面中软件解码的 Profile 8.1 / Profile 7 基础层）：HDR 显示器支持扩展范围 HDR 输出并随窗口移动自动切换，SDR 显示器输出颜色正确的 SDR。</li>
               <li><strong>声音</strong>：杜比全景声和 DTS:X 播放其基础声道；蓝光中的 DTS-HD MA 播放其核心部分。在页面中解码的声音以立体声输出。</li>
               <li>没有记录画面显示时间的 MP4 也能平稳播放，不会抖动。</li>
               <li>不能播放的（DVD、VC-1、RMVB、WMV 等）显示「复制链接」和「下载」，可以用 VLC、IINA、PotPlayer 或 Infuse 播放，也可以用 <a href="/apps/">CloudDrive2 App</a> 播放。</li>
@@ -127,7 +127,7 @@
           <div>
             <h3>字幕和控制</h3>
             <ul>
-              <li><strong>字幕</strong>：SRT、WebVTT 和 PGS，外挂的和文件内的都可以显示。外挂的 ASS/SSA 完整显示特效，文件内的 ASS 以简化的方式显示。视频旁的 .srt、.vtt、.ass、.ssa、.sup 自动列出，不是 UTF-8 的文字字幕按 GB18030 读取。一次显示一条字幕。</li>
+              <li><strong>字幕</strong>：SRT、WebVTT 和 PGS，外挂的和文件内的都可以显示；SRT 保留粗体、斜体、下划线、删除线、颜色和位置对齐样式。外挂的 ASS/SSA 完整显示特效，文件内的 ASS 以简化的方式显示并支持加载 MKV 内嵌 TTF/OTF 字体（含大体积字体附件）。大型 .sup / PGS 外挂字幕在后台按需流式读取，不占用整文件内存。视频旁的 .srt、.vtt、.ass、.ssa、.sup 自动列出，不是 UTF-8 的文字字幕按 GB18030 读取。一次显示一条字幕。</li>
               <li><strong>布局</strong>：控制栏和面板与 App 的播放器相同，手机浏览器中是手机布局。有章节列表、进度条上的章节标记、剧集列表，以及视频信息和影片信息面板。</li>
               <li><strong>画面</strong>：浏览器直接播放时，可以选择适应、填充或拉伸，有「裁切填满」按钮和画中画，Safari 中还可以 AirPlay；在页面中解码时没有这些。</li>
               <li><strong>倍速</strong>：浏览器播放时 0.25 至 3 倍，在页面中解码时最高 2 倍。</li>
@@ -153,7 +153,7 @@
             </thead>
             <tbody>
               <tr><th scope="row">硬件解码</th><td>取决于浏览器、设备和编码</td><td>需要 HTTPS 或本机安全地址，并且浏览器、设备和编码支持</td></tr>
-              <tr><th scope="row">HDR</th><td>按浏览器和显示器的能力</td><td>可能转为 SDR</td></tr>
+              <tr><th scope="row">HDR</th><td>按浏览器和显示器的能力</td><td>支持的显示器可输出扩展范围 HDR，其余转为 SDR</td></tr>
               <tr><th scope="row">适应、填充、拉伸，裁切填满</th><td class="yes">✓</td><td class="no">—</td></tr>
               <tr><th scope="row">画中画</th><td>浏览器支持时</td><td class="no">—</td></tr>
               <tr><th scope="row">AirPlay</th><td>Safari</td><td class="no">—</td></tr>
@@ -221,7 +221,7 @@
               <tr><th scope="row">页面中的硬件解码 *</th><td>94 及以后</td><td>16.4 及以后</td><td>130 及以后</td></tr>
               <tr><th scope="row">多线程解码 *</th><td>96 及以后</td><td class="no">—</td><td>119 及以后</td></tr>
               <tr><th scope="row">HEVC 硬件解码</th><td>107 及以后</td><td class="yes">✓</td><td>取决于系统</td></tr>
-              <tr><th scope="row">杜比视界 Profile 5 的正确颜色 *</th><td>113 及以后（WebGPU；Android 上为 121）</td><td>以杜比视界播放</td><td class="no">—</td></tr>
+              <tr><th scope="row">杜比视界 Profile 5 的正确颜色 *</th><td>113 及以后（WebGPU，支持 HDR 扩展输出；Android 上为 121）</td><td>以杜比视界播放</td><td class="no">—</td></tr>
             </tbody>
           </table>
         </div>
@@ -233,7 +233,7 @@
               <li><strong>软件解码</strong>：在浏览器默认设置下用 http 局域网地址打开，或显卡不支持这种编码时，由处理器解码。近几年的电脑一般能流畅播放 1080p H.264；4K HEVC 和 AV1 优先使用硬件解码，软件解码能否流畅取决于处理器、视频码率和播放方式。</li>
               <li><strong>硬件解码 HEVC（含 10-bit）</strong>：Intel 第 7 代酷睿及以后的核显、NVIDIA GTX 10 系列及以后、AMD RX 400 系列及以后，2017 年及以后的 Mac 和所有 Apple 芯片的 Mac。</li>
               <li><strong>硬件解码 AV1</strong>：Intel 第 11 代酷睿及以后的核显、NVIDIA RTX 30 系列及以后、AMD 的多数 RX 6000 系列及以后，Apple M3 及以后的芯片。</li>
-              <li><strong>Chrome 和 Edge 中的杜比视界 Profile 5</strong>：使用网页软件解码和 WebGPU，将画面转换为颜色正确的 SDR。1.2.0 改进了 Windows 上的 10-bit HEVC 解码和多线程性能，已在实机验证 Profile 5 流畅播放及正确颜色；这不代表所有设备都能流畅播放 4K。需要 WebGPU、多线程支持和安全上下文，性能不足时仍可能退回颜色不正确的兼容播放并显示提示。</li>
+              <li><strong>Chrome 和 Edge 中的杜比视界</strong>：使用网页软件解码配合 WebGPU 动态显示映射，在支持扩展色调映射的 HDR 显示器上输出扩展范围 HDR 画面（窗口在 HDR 与 SDR 显示器之间移动时自动切换），在 SDR 显示器上输出颜色正确的 SDR。1.2.0 改进了 Windows 上的 10-bit HEVC 解码与多线程性能；是否流畅仍取决于处理器性能和视频码率，并非所有设备都能流畅播放 4K。需要 WebGPU、多线程支持和安全上下文，性能不足时仍可能退回颜色不正确的兼容播放并显示提示。</li>
               <li><strong>手机和平板</strong>：依靠硬件解码。iPhone 和 iPad 需要 iOS 或 iPadOS 16.4 及以后。</li>
             </ul>
           </div>
@@ -269,9 +269,9 @@
               <tr><th scope="row">格式</th><td>MKV、MP4、TS、AVI、FLV 等；不支持 RMVB、WMV</td><td class="yes">✓ 含 RMVB、WMV</td><td>✓ 不含 RMVB</td><td class="yes">✓ 含 RMVB、WMV</td></tr>
               <tr><th scope="row">视频编码</th><td>H.264、HEVC、AV1、VP9、MPEG-2；不支持 VC-1</td><td class="yes">✓ 含 VC-1</td><td>取决于设备的解码器</td><td class="yes">✓ 含 VC-1</td></tr>
               <tr><th scope="row">硬件解码</th><td>需要 HTTPS 或安全地址；http 地址上 4K 和 HDR 交给浏览器的播放器</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">HDR10、HLG</th><td>浏览器直接播放时；在页面中解码时可能转为 SDR</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">杜比视界 Profile 5、8</th><td>Safari 中以杜比视界播放；Chrome、Edge 中 Profile 5 转为 SDR，Profile 8 显示 HDR10</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">杜比视界 Profile 7 完整增强层</th><td>只显示 HDR10 基础层</td><td class="yes">✓</td><td>✓ 电视上以 SDR 显示</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">HDR10、HLG</th><td>浏览器直接播放时；在页面中解码时支持 HDR 扩展输出或转为 SDR</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">杜比视界 Profile 5、8</th><td>Safari 以杜比视界播放；Chrome、Edge 支持 WebGPU 动态显示映射（HDR 显示器支持扩展范围 HDR，其余为正确颜色 SDR）</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">杜比视界 Profile 7 完整增强层</th><td>只显示 HDR10 基础层（软件解码时经动态显示映射）</td><td class="yes">✓</td><td>✓ 视设备而定（不含 Quest）</td><td class="yes">✓</td></tr>
               <tr><th scope="row">切换电视的帧率和 HDR 模式</th><td class="no">—</td><td>Apple TV；Mac 只匹配刷新率</td><td>电视盒子</td><td class="yes">✓</td></tr>
             </tbody>
           </table>
@@ -293,7 +293,7 @@
               <tr><th scope="row">DVD ISO</th><td class="no">—</td><td>正片和标题，没有菜单</td><td>正片，没有菜单</td><td>标题列表</td></tr>
               <tr><th scope="row">3D 蓝光</th><td class="no">—</td><td>Apple Vision Pro</td><td>Meta Quest</td><td class="no">—</td></tr>
               <tr><th scope="row">源码输出到功放（杜比、DTS、TrueHD）</th><td class="no">—</td><td>Mac；Apple TV 和 iPhone 为杜比全景声（E-AC-3）</td><td>电视盒子</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">多声道 PCM（5.1、7.1）</th><td>在页面中解码时为立体声</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">多声道 PCM（5.1、7.1）</th><td>在页面中解码时为立体声</td><td>✓（Apple TV 支持 Atmos / DTS:X 7.1.4）</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">声音延迟调整</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             </tbody>
           </table>
@@ -308,7 +308,7 @@
             </thead>
             <tbody>
               <tr><th scope="row">SRT、WebVTT 和外挂字幕</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">ASS 特效字幕</th><td>外挂的完整显示；文件内的效果简化，不使用 MKV 中的字体</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">ASS 特效字幕</th><td>外挂的完整显示；文件内的效果简化，支持加载 MKV 内嵌 TTF/OTF 字体</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">PGS 图形字幕</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">DVD 字幕（VobSub）</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">字幕延迟、大小和位置</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>

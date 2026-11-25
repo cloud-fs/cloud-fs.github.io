@@ -60,7 +60,7 @@
       <div class="container">
         <p class="eyebrow">Core service · web interface</p>
         <h1>The web player</h1>
-        <p class="release-line">1.2.0 public beta · Web player</p>
+        <p class="release-line">1.2.0 · Web player</p>
         <p class="hero-lede">The core service's web interface has a player of its own: click a video, a song, a disc image or a CUE sheet in the file manager and it plays right in the browser, with no app to install and no media server needed. With the <a href="/en/media-server.html">media server</a> on, films and music on the Media pages play in it too. The browser handles formats it can play directly; other supported formats are demuxed, decoded and rendered in the page. This covers most common audio and video formats without server transcoding; supported formats and output limits are detailed below.</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#where">Where it plays</a></li>
@@ -117,8 +117,8 @@
             <ul>
               <li><strong>Formats</strong>: what the browser can play itself goes to the browser, and the rest is decoded in the page: MKV, MP4, AVI, TS, M2TS, FLV, MPG, VOB and OGG; H.264, HEVC, AV1, VP9, MPEG-2 and MPEG-4 pictures; AC-3, E-AC-3, DTS, TrueHD, FLAC, Opus and other sound. The two ways offer different features; see <a href="#two-ways">two ways to play</a>.</li>
               <li><strong>Blu-ray ISOs</strong> play their main title, with its audio tracks, subtitles and chapters; the server reads the disc. A Blu-ray folder opens from its index.bdmv in the file manager. There are no disc menus.</li>
-              <li><strong>HDR</strong>: when the browser plays the video itself, HDR shows as far as the browser and the display allow; decoded in the page, it may be shown as SDR.</li>
-              <li><strong>Dolby Vision</strong>: Safari plays profiles 5 and 8 as Dolby Vision, switching TrueHD and DTS sound to an AC-3, E-AC-3 or AAC track in the same language. Chrome and Edge turn profile 5 into an SDR picture with the right colours using WebGPU, and show the HDR10 base of the others.</li>
+              <li><strong>HDR</strong>: when the browser plays the video itself, HDR shows as far as the browser and the display allow; when decoded in the page, supported browsers and HDR displays can output extended-range HDR, otherwise it is shown as SDR.</li>
+              <li><strong>Dolby Vision</strong>: Safari plays profiles 5 and 8 as Dolby Vision, switching TrueHD and DTS sound to an AC-3, E-AC-3 or AAC track in the same language. Chrome and Edge apply WebGPU dynamic display mapping for profile 5 (and software-decoded profile 8.1 / profile 7 base layer): outputting extended-range HDR on supported HDR displays (updating automatically when moving between HDR and SDR monitors) and correctly coloured SDR on SDR displays.</li>
               <li><strong>Sound</strong>: Dolby Atmos and DTS:X play their base channels, and DTS-HD MA on a Blu-ray plays its core. Sound decoded in the page comes out in stereo.</li>
               <li>An MP4 whose pictures carry no display times plays smoothly instead of shaking.</li>
               <li>What it can't play (DVDs, VC-1, RMVB, WMV and so on) shows Copy link and Download, for VLC, IINA, PotPlayer or Infuse, or play it in the <a href="/en/apps/">CloudDrive2 App</a>.</li>
@@ -127,7 +127,7 @@
           <div>
             <h3>Subtitles and controls</h3>
             <ul>
-              <li><strong>Subtitles</strong>: SRT, WebVTT and PGS, both beside the video and inside the file. ASS/SSA files beside the video show with all their effects; ASS inside the file is drawn in a simpler way. .srt, .vtt, .ass, .ssa and .sup files beside the video are listed by themselves, and text subtitles that aren't UTF-8 are read as GB18030. One subtitle shows at a time.</li>
+              <li><strong>Subtitles</strong>: SRT, WebVTT and PGS, both beside the video and inside the file; SRT keeps bold, italic, underline, strikethrough, colour and alignment formatting. ASS/SSA files beside the video show with all their effects; ASS inside the file is drawn in a simpler way and loads embedded MKV TTF/OTF fonts (including large font attachments). Large .sup / PGS sidecars stream in a background worker without loading the whole file into memory. .srt, .vtt, .ass, .ssa and .sup files beside the video are listed by themselves, and text subtitles that aren't UTF-8 are read as GB18030. One subtitle shows at a time.</li>
               <li><strong>Layout</strong>: the control bar and panels are the apps' player's, with a phone layout in a phone's browser. There is a chapter list, chapter ticks on the seek bar, an episode list, and Video Info and title panels.</li>
               <li><strong>Picture</strong>: when the browser plays the video itself you can choose Fit, Fill or Stretch, and there is a Pan &amp; Scan button, picture-in-picture, and AirPlay in Safari; decoded in the page, none of these are there.</li>
               <li><strong>Speed</strong>: 0.25× to 3× when the browser plays it, up to 2× when decoded in the page.</li>
@@ -153,7 +153,7 @@
             </thead>
             <tbody>
               <tr><th scope="row">Hardware decoding</th><td>Depends on the browser, device and codec</td><td>Needs HTTPS or a local secure address, plus browser, device and codec support</td></tr>
-              <tr><th scope="row">HDR</th><td>As far as the browser and display allow</td><td>May be shown as SDR</td></tr>
+              <tr><th scope="row">HDR</th><td>As far as the browser and display allow</td><td>Extended HDR on supported displays; otherwise SDR</td></tr>
               <tr><th scope="row">Fit, Fill, Stretch, Pan &amp; Scan</th><td class="yes">✓</td><td class="no">—</td></tr>
               <tr><th scope="row">Picture-in-picture</th><td>Where the browser supports it</td><td class="no">—</td></tr>
               <tr><th scope="row">AirPlay</th><td>Safari</td><td class="no">—</td></tr>
@@ -221,7 +221,7 @@
               <tr><th scope="row">Hardware decoding in the page *</th><td>94 or later</td><td>16.4 or later</td><td>130 or later</td></tr>
               <tr><th scope="row">Decoding on several threads *</th><td>96 or later</td><td class="no">—</td><td>119 or later</td></tr>
               <tr><th scope="row">HEVC hardware decoding</th><td>107 or later</td><td class="yes">✓</td><td>Depends on the system</td></tr>
-              <tr><th scope="row">Dolby Vision profile 5 in the right colours *</th><td>113 or later (WebGPU; 121 on Android)</td><td>Plays as Dolby Vision</td><td class="no">—</td></tr>
+              <tr><th scope="row">Dolby Vision profile 5 in the right colours *</th><td>113 or later (WebGPU, incl. extended HDR; 121 on Android)</td><td>Plays as Dolby Vision</td><td class="no">—</td></tr>
             </tbody>
           </table>
         </div>
@@ -233,7 +233,7 @@
               <li><strong>Software decoding</strong>, at an http LAN address or when the graphics chip lacks the codec, runs on the processor. Recent computers usually play 1080p H.264 smoothly. Hardware decoding is preferred for 4K HEVC and AV1; software-decoding performance depends on the processor, video bitrate and playback path.</li>
               <li><strong>HEVC in hardware (10-bit included)</strong>: Intel 7th-generation Core graphics or later, NVIDIA GTX 10 series or later, AMD RX 400 series or later, Macs from 2017 on and every Mac with Apple silicon.</li>
               <li><strong>AV1 in hardware</strong>: Intel 11th-generation Core graphics or later, NVIDIA RTX 30 series or later, most AMD RX 6000 series cards and later, Apple M3 and later.</li>
-              <li><strong>Dolby Vision profile 5 in Chrome and Edge</strong> uses software decoding in the page and WebGPU to produce correctly coloured SDR. Version 1.2.0 improves 10-bit HEVC decoding and threading on Windows; smooth profile 5 playback with correct colours has been verified on a physical PC. This is not a guarantee of smooth 4K playback on every device. WebGPU, multithreading and a secure context are required; insufficient performance can still trigger a warned fallback with incorrect colours.</li>
+              <li><strong>Dolby Vision in Chrome and Edge</strong> uses software decoding in the page and WebGPU dynamic display mapping, outputting extended-range HDR on HDR displays that support extended tone mapping (switching automatically as the window moves between HDR and SDR monitors) and correctly coloured SDR on SDR displays. Version 1.2.0 improves 10-bit HEVC decoding and threading on Windows; smooth 4K playback still depends on processor performance and bitrate and is not guaranteed on every device. WebGPU, multithreading and a secure context are required; insufficient performance can still trigger a warned fallback with incorrect colours.</li>
               <li><strong>Phones and tablets</strong> rely on hardware decoding. iPhone and iPad need iOS or iPadOS 16.4 or later.</li>
             </ul>
           </div>
@@ -270,9 +270,9 @@
               <tr><th scope="row">Containers</th><td>MKV, MP4, TS, AVI, FLV and more; not RMVB or WMV</td><td class="yes">✓ incl. RMVB, WMV</td><td>✓ except RMVB</td><td class="yes">✓ incl. RMVB, WMV</td></tr>
               <tr><th scope="row">Video codecs</th><td>H.264, HEVC, AV1, VP9, MPEG-2; not VC-1</td><td class="yes">✓ incl. VC-1</td><td>The device's decoders</td><td class="yes">✓ incl. VC-1</td></tr>
               <tr><th scope="row">Hardware decoding</th><td>Needs HTTPS or a secure address; at an http address 4K and HDR go to the browser's player</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">HDR10, HLG</th><td>When the browser plays it; may be SDR when decoded in the page</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">Dolby Vision profiles 5 and 8</th><td>Dolby Vision in Safari; in Chrome and Edge, profile 5 as SDR and profile 8 as HDR10</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">Dolby Vision profile 7 full enhancement layer</th><td>HDR10 base layer only</td><td class="yes">✓</td><td>✓ as SDR on TVs</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">HDR10, HLG</th><td>When the browser plays it; extended HDR or SDR when decoded in the page</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Dolby Vision profiles 5 and 8</th><td>Dolby Vision in Safari; WebGPU dynamic display mapping in Chrome and Edge (extended HDR on HDR displays, SDR fallback)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Dolby Vision profile 7 full enhancement layer</th><td>HDR10 base layer only (dynamic display mapping when software decoded)</td><td class="yes">✓</td><td>✓ device-dependent (not Quest)</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Switch the TV's frame rate and HDR mode</th><td class="no">—</td><td>Apple TV; Mac refresh rate only</td><td>TV boxes</td><td class="yes">✓</td></tr>
             </tbody>
           </table>
@@ -294,7 +294,7 @@
               <tr><th scope="row">DVD ISO</th><td class="no">—</td><td>Main title and titles, no menus</td><td>Main title, no menus</td><td>Title list</td></tr>
               <tr><th scope="row">3D Blu-ray</th><td class="no">—</td><td>Apple Vision Pro</td><td>Meta Quest</td><td class="no">—</td></tr>
               <tr><th scope="row">Bitstream to an AV receiver (Dolby, DTS, TrueHD)</th><td class="no">—</td><td>Mac; Apple TV and iPhone for Dolby Atmos (E-AC-3)</td><td>TV boxes</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">Multichannel PCM (5.1, 7.1)</th><td>Stereo when decoded in the page</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Multichannel PCM (5.1, 7.1)</th><td>Stereo when decoded in the page</td><td>✓ (up to 7.1.4 on Apple TV for Atmos / DTS:X)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Audio delay</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             </tbody>
           </table>
@@ -309,7 +309,7 @@
             </thead>
             <tbody>
               <tr><th scope="row">SRT, WebVTT, subtitles beside the video</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">ASS with effects</th><td>Full beside the video; simpler inside the file, without the MKV's fonts</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">ASS with effects</th><td>Full beside the video; simpler inside the file, using embedded MKV TTF/OTF fonts</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">PGS picture subtitles</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">DVD subtitles (VobSub)</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Subtitle delay, size and position</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>

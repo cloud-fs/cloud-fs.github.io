@@ -69,10 +69,10 @@
 
     <section class="band band-alt" id="media-120" aria-labelledby="media-120-h">
       <div class="container container-narrow">
-        <header class="band-head"><p class="eyebrow">1.2.0 公开测试</p><h2 id="media-120-h">在容器中使用媒体服务器</h2></header>
-        <p>使用 1.2.0-beta 或更新核心后，可从网页控制台的「媒体服务器」页面添加媒体库并开启服务。本地媒体应使用容器内可访问的路径；请持久保存配置目录，避免更换容器后丢失媒体库设置。</p>
+        <header class="band-head"><p class="eyebrow">1.2.0</p><h2 id="media-120-h">在容器中使用媒体服务器</h2></header>
+        <p>使用 1.2.0 或更新核心后，可从网页控制台的「媒体服务器」页面添加媒体库并开启服务。本地媒体应使用容器内可访问的路径；请持久保存配置目录，避免更换容器后丢失媒体库设置。</p>
         <p>后台字幕任务在容器中运行，使用分配给容器的 CPU 资源。ARM32 Whisper 加速不需要额外 Docker 参数，但 CPU 限制和低端硬件仍会影响速度；低端设备强烈建议使用外部 API。</p>
-        <p>请使用 1.2.0-beta 及以上版本的应用和核心服务。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。 <a href="/media-server.html">设置指南</a> · <a href="/download.html#beta">测试版发布信息</a></p>
+        <p>请使用 1.2.0 及以上版本的应用和核心服务。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。 <a href="/media-server.html">设置指南</a> · <a href="/download.html">前往下载</a></p>
       </div>
     </section>
 
@@ -108,7 +108,7 @@
     <section class="band" id="ai-subtitles" aria-labelledby="ai-subtitles-h">
       <div class="container container-narrow">
         <header class="band-head">
-          <p class="eyebrow">1.2.0-beta</p>
+          <p class="eyebrow">1.2.0</p>
           <h2 id="ai-subtitles-h">Docker 中的 AI 字幕</h2>
         </header>
         <div class="note note-warn" role="note" aria-labelledby="whisper-low-end-h">
@@ -116,7 +116,7 @@
           <p>电视盒子和部分老旧 ARM32 设备即使启用了 CPU 优化，运行 Whisper Base 模型仍然很慢，生成字幕可能比播放视频耗时更长。Base 模型对影视对白的识别准确度很低，尤其是在有背景音乐或对白不清晰时；速度优化不会提高模型的准确度。</p>
           <p><strong>在这些设备上，我们强烈建议使用外部语音识别 API，不建议使用本地 Whisper 模型。</strong>见<a href="/ai-translation.html#remote">远程 API 设置</a>。</p>
         </div>
-        <p>使用包含 1.2.0-beta 标准核心的镜像后，可以通过<a href="/media-server.html#ai-subtitles">媒体服务器</a>在后台生成字幕。本地 Whisper 在容器内运行，首次使用需要下载模型；它不要求识别速度达到实时播放速度。</p>
+        <p>使用包含 1.2.0 标准核心的镜像后，可以通过<a href="/media-server.html#ai-subtitles">媒体服务器</a>在后台生成字幕。本地 Whisper 在容器内运行，首次使用需要下载模型；它不要求识别速度达到实时播放速度。</p>
         <p>ARM32 Linux 核心会自动检测处理器的 NEON 和 VFPv4 能力，支持时使用优化运算，旧处理器使用兼容实现。ARM32 容器运行在支持 32 位程序的 aarch64 内核上时也能使用这一加速；已在 CoreELEC 19.5 的 S905X3 设备上验证容器内的加速选择。</p>
         <p><strong>无需为 Whisper 增加 Docker 参数、环境变量、设备映射或权限。</strong>云盘挂载仍按本页的 FUSE 配置运行。若设置了 <code>--cpus</code> 或 <code>--cpuset-cpus</code> 等 CPU 限制，可用算力会减少；保留足够内存供所选模型使用。</p>
         <p>在「媒体服务器 → AI 字幕」中运行「测试语音识别」，按实际耗时选择模型和线程数。在应用日志中看到 <code>whisper: neon-vfpv4 kernels</code>，表示 ARM32 优化运算已启用。具体速度以设备内的测试为准。</p>

@@ -57,7 +57,7 @@
       <div class="container">
         <p class="eyebrow">An App Pro feature</p>
         <h1>AI subtitle translation</h1>
-        <p class="release-line">New in the 1.2.0 public beta: media-server background subtitle generation. Live subtitles in the apps remain available on supported platforms.</p>
+        <p class="release-line">New in 1.2.0: media-server background subtitle generation. Live subtitles in the apps remain available on supported platforms.</p>
         <p class="hero-lede">Translate subtitles while playing in a CloudDrive2 app, or generate them ahead of time on your device or media server. Translate existing subtitle text, or transcribe audio and then translate it. Subtitle files saved beside the video can be used by other devices and players. The media server generates subtitles in the background; it does not provide live subtitles during playback.</p>
         <ul class="chips">
           <li><a class="chip chip-subs" href="#source">Translate from</a></li>
@@ -88,7 +88,7 @@
           </div>
           <div>
             <p>The CloudDrive2 apps for iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Windows, Android phones and TVs, and Meta Quest. AI subtitle translation is part of <strong>App Pro</strong>: buy it once, and every device signed in to the same CloudDrive account has it.</p>
-            <p>The standard 1.2.0-beta core also provides <a href="#server-background">media-server background subtitle jobs</a>, submitted from the web interface or a connected app. The server account needs both App Pro and an eligible core plan (monthly, yearly or Lifetime; Lifetime Lite is excluded). See <a href="/en/media-server.html#plans">media-server plan requirements</a>.</p>
+            <p>The standard 1.2.0 core also provides <a href="#server-background">media-server background subtitle jobs</a>, submitted from the web interface or a connected app. The server account needs both App Pro and an eligible core plan (monthly, yearly or Lifetime; Lifetime Lite is excluded). See <a href="/en/media-server.html#plans">media-server plan requirements</a>.</p>
             <p>AI translation may not be fully accurate; quality depends on the model you use.</p>
           </div>
         </div>
@@ -279,7 +279,7 @@
           </div>
         </div>
 
-        <p>Once it is filled in, use <strong>Test transcription</strong> and <strong>Test translation</strong> to check the endpoint works. Subtitle lines are short and requests are frequent, so the lighter models near the top of each list are faster and cheaper, and usually a better fit than large reasoning models.</p>
+        <p>Once it is filled in, use <strong>Test transcription</strong> and <strong>Test translation</strong> to check the endpoint works. Subtitle lines are short and requests are frequent, so the lighter models near the top of each list are faster and cheaper, and usually a better fit than large reasoning models. When a remote provider returns HTTP 429 rate-limit responses, both the apps and the server automatically pace requests and retry.</p>
         <p class="chip-note">Local app jobs keep API keys on that device. Server jobs use keys stored and configured separately on the server. The provider bills its own charges, independently of CloudDrive2. Use the current preset list in the app or server web interface.</p>
       </div>
     </section>
@@ -428,7 +428,7 @@
     <section class="band" id="server-background" aria-labelledby="server-background-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">1.2.0-beta · Media server</p>
+          <p class="eyebrow">1.2.0 · Media server</p>
           <h2 id="server-background-h">Generate subtitles in the background on the server</h2>
           <p>The web interface and connected CloudDrive2 apps can add films, shows or multiple selected titles to the server’s subtitle queue. Jobs use the server’s resources, settings and API keys. You can close the browser or client after submitting them; generation continues while the server runs. The server does not stream newly generated live subtitles to a player.</p>
         </header>
@@ -439,7 +439,7 @@
 
         <h3 id="server-setup">Set up and add jobs</h3>
         <ol class="steps">
-          <li><h3>Prepare the media server</h3><p>Use the standard 1.2.0-beta core and follow the <a href="/en/media-server.html">media-server guide</a> to enable the service and prepare libraries. The server account needs App Pro and an eligible core plan. Legacy no-media builds do not include this feature.</p></li>
+          <li><h3>Prepare the media server</h3><p>Use the standard 1.2.0 core and follow the <a href="/en/media-server.html">media-server guide</a> to enable the service and prepare libraries. The server account needs App Pro and an eligible core plan. Legacy no-media builds do not include this feature.</p></li>
           <li><h3>Enable AI subtitles and configure services</h3><p>Open Media Server → AI subtitles in the web interface, turn it on, and choose spoken language, target language and source. Transcription uses an external API or Whisper on the server. Translation uses an OpenAI-compatible service, self-hosted MTranServer, or None (keep the spoken lines). Enter the server’s endpoint addresses, models and keys here; the app player’s settings do not automatically replace them.</p></li>
           <li><h3>Test recognition and translation</h3><p>Use Test recognition and Test translation to check the services. Download a model first if using Whisper; its test reports the time for 25 seconds of audio, thread count and CPU / GPU. Speeds below 1× still work for background jobs, with a longer wait. GPU availability depends on the server build and drivers. ARM32 CPU acceleration is automatic on supported processors, with <a href="/en/docker.html#ai-subtitles">no extra acceleration options for Docker</a>.</p></li>
           <li><h3>Add videos from the library</h3><p>Choose Generate AI subtitles on a film or show page, or select several titles and use the action. Confirm languages, source, services and output format before adding them. Shows and seasons expand into episodes; multipart films get subtitles for each part. Jobs added here from a connected app run on the server, not on the phone or TV.</p></li>
@@ -464,7 +464,7 @@
 
         <h3 id="server-queue">Manage jobs and performance</h3>
         <ul>
-          <li>Tasks → AI subtitles in the web interface shows running, paused, waiting and finished jobs, with progress, elapsed time, recognition speed, reading and translation times, downloaded data and failure reasons.</li>
+          <li>Tasks → AI subtitles in the web interface shows running, paused, waiting and finished jobs, with progress, elapsed time, recognition speed, reading and translation times, downloaded data and failure reasons. In the apps, Tasks → AI Subtitles also lets you switch between the on-device queue and a connected media server’s queue.</li>
           <li>Pause or resume the whole queue, or pause one job while others continue. Cancel, retry or remove jobs, clear finished records, and move waiting jobs up, down, to the top or to the bottom.</li>
           <li>Videos at once defaults to 1, with a maximum of 4. Jobs using external recognition services and reading different files can run together; a local Whisper job always runs alone. Low priority reduces CPU threads to leave resources for other server work.</li>
           <li>Pausing keeps completed work, which can be reused on resume when the working copy matches the job’s settings. Turning AI subtitles off on the server stops the queue and prevents new jobs. Closing the submitting browser does not pause the server.</li>

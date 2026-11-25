@@ -1,10 +1,10 @@
 # CloudDrive2 gRPC API Developer's Guide
 
-Version: 1.2.0-beta
+Version: 1.2.0
 
 ## Table of Contents
 
-- [What's New in 1.2.0-beta](#whats-new-in-120-beta)
+- [What's New in 1.2.0](#whats-new-in-120)
 - [What's New in 1.1.2](#whats-new-in-112)
 - [What's New in 1.1.1](#whats-new-in-111)
 - [What's New in 1.1.0](#whats-new-in-110)
@@ -50,11 +50,12 @@ Version: 1.2.0-beta
 
 ---
 
-## What's New in 1.2.0-beta
+## What's New in 1.2.0
 
-The downloadable [Proto schema](clouddrive.proto) is updated for the 1.2.0 public beta. Existing RPC names remain compatible; the additions below require a 1.2.0 core.
+The downloadable [Proto schema](clouddrive.proto) is updated for 1.2.0. Existing RPC names remain compatible; the additions below require a 1.2.0 core.
 
 - `GetCloudAPIQps(google.protobuf.Empty)` returns `CloudAPIQpsList.apis`: active cloud accounts with a nonzero request rate. Each `CloudAPIQps` contains `name`, `userName`, `nickName`, optional `path`, `qps` (average requests per second over the last three seconds), and optional `qpsLimit`. The call requires authorization; an API token needs `allow_get_transfer_tasks`. `GetAllTasksCountResult.totalQps` reports the aggregate rate.
+- `CloudAPIConfig.maxQueriesPerSecond` now enforces per-account request-rate pacing across cloud providers with live rate updates (rejecting non-finite values with `INVALID_ARGUMENT`), while preserving the signed default (`<= 0`, typically `-1`) to leave provider-default pacing unchanged.
 - `AccountStatusResult` adds optional `appProEnabled` (12), `forceUpdate` (13) and `mediaServerEnabled` (14). The last field reports the core-plan media-server entitlement; serving also requires App Pro. Do not interpret a missing optional field from an older server as a verified entitlement.
 - `LoginSftpRequest.allowLegacyAlgorithms` (11) allows compatibility with older SFTP servers. It defaults to false; enable it only when the older server requires it.
 
@@ -1173,7 +1174,7 @@ The `clouddrive.proto` file contains:
 
 ### Version Compatibility
 
-**Current Version:** 1.2.0-beta
+**Current Version:** 1.2.0
 
 Always use the proto file from the same version as your CloudDrive2 server to ensure compatibility. You can check your server version using the `GetRuntimeInfo` method.
 
@@ -5116,6 +5117,8 @@ message CloudAPIConfig {
 **Server-reported caps (1.0.7):** Fields 18, 19, and 20 are read-only upper bounds reported by the server for each respective setting. Clients should clamp UI sliders/inputs to these values when present. They are ignored on `SetCloudAPIConfig`.
 
 **Multi-threaded copy downloader (1.0.9):** Field 21 routes copy/upload reads through the multi-thread buffered downloader. Enable when single-stream HTTP GET is the bottleneck.
+
+**Per-account QPS pacing (1.2.0):** `maxQueriesPerSecond` (field 6) enforces per-account API request-rate pacing across cloud providers, with live rate updates applied by `SetCloudAPIConfig`. Values `<= 0` (typically `-1`) preserve provider-default pacing, and non-finite values fail with `INVALID_ARGUMENT`.
 
 ---
 
@@ -9853,9 +9856,9 @@ This guide covers the complete CloudDrive2 gRPC API with:
 - ✅ **Security guidelines**
 - ✅ **Complete working examples**
 
-**API Version:** 1.2.0-beta
+**API Version:** 1.2.0
 
 ---
 
-*Last Updated: 2026-10-07*
+*Last Updated: 2026-11-25*
 *Copyright © 2026 CloudDrive. All rights reserved.*

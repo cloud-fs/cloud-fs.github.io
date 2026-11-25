@@ -1,10 +1,10 @@
 # CloudDrive2 gRPC API 开发者指南
 
-版本: 1.2.0-beta
+版本: 1.2.0
 
 ## 目录
 
-- [1.2.0-beta 新增功能](#120-beta-新增功能)
+- [1.2.0 新增功能](#120-新增功能)
 - [1.1.2 版本新特性](#112-版本新特性)
 - [1.1.1 版本新特性](#111-版本新特性)
 - [1.1.0 版本新特性](#110-版本新特性)
@@ -50,11 +50,12 @@
 
 ---
 
-## 1.2.0-beta 新增功能
+## 1.2.0 新增功能
 
-[可下载的 Proto 定义](clouddrive.proto)已更新到 1.2.0 公开测试版。现有 RPC 名称保持兼容，以下新增接口和字段需要 1.2.0 核心。
+[可下载的 Proto 定义](clouddrive.proto)已更新到 1.2.0。现有 RPC 名称保持兼容，以下新增接口和字段需要 1.2.0 核心。
 
 - `GetCloudAPIQps(google.protobuf.Empty)` 返回 `CloudAPIQpsList.apis`，仅列出当前请求速率非零的云盘账户。每个 `CloudAPIQps` 包含 `name`、`userName`、`nickName`、可选 `path`、`qps`（最近三秒的平均每秒请求数）和可选 `qpsLimit`。接口需要授权，API 令牌需要 `allow_get_transfer_tasks` 权限。`GetAllTasksCountResult.totalQps` 提供所有账户的合计请求速率。
+- `CloudAPIConfig.maxQueriesPerSecond` 现已在各云盘提供方按账户生效并支持实时更新请求频率限制（传入非有限浮点数时返回 `INVALID_ARGUMENT`）；保留服务端默认有符号值（`<= 0`，通常为 `-1`）表示保持默认请求节奏、不额外限制。
 - `AccountStatusResult` 新增可选字段 `appProEnabled`（12）、`forceUpdate`（13）和 `mediaServerEnabled`（14）。最后一项表示核心会员的媒体服务器权益，实际提供媒体服务还需要 App Pro。旧服务器未返回可选字段时，不要将缺省值当成已核实的权益。
 - `LoginSftpRequest.allowLegacyAlgorithms`（11）用于兼容旧版 SFTP 服务器，默认关闭；只在旧服务器需要时开启。
 
@@ -1171,7 +1172,7 @@ python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. clouddrive.pr
 
 ### 版本兼容性
 
-**当前版本:** 1.2.0-beta
+**当前版本:** 1.2.0
 
 始终使用与 CloudDrive2 服务器相同版本的 proto 文件以确保兼容性。您可以使用 `GetRuntimeInfo` 方法检查服务器版本。
 
@@ -5113,6 +5114,8 @@ message CloudAPIConfig {
 **服务器报告的上限（1.0.7）：** 字段 18、19、20 是服务器报告的各对应设置的只读上限。客户端在 UI 中存在这些值时应据此限制滑块/输入。这些字段在 `SetCloudAPIConfig` 中会被忽略。
 
 **复制使用多线程下载器（1.0.9）：** 字段 21 让复制/上传读取走多线程缓冲下载器。在单流 HTTP GET 成为瓶颈时启用。
+
+**按账户请求频率限制（1.2.0）：** `maxQueriesPerSecond`（字段 6）在各云盘提供方按账户生效，通过 `SetCloudAPIConfig` 保存后会实时更新限速。值为 `<= 0`（通常为 `-1`）时保留提供方默认请求节奏，传入非有限浮点数会返回 `INVALID_ARGUMENT`。
 
 ---
 
@@ -9905,9 +9908,9 @@ class FileManager
 - ✅ **安全准则**
 - ✅ **完整的工作示例**
 
-**API 版本:** 1.2.0-beta
+**API 版本:** 1.2.0
 
 ---
 
-*最后更新: 2026-10-07*
+*最后更新: 2026-11-25*
 *版权所有 © 2026 CloudDrive. 保留所有权利.*

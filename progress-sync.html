@@ -77,7 +77,7 @@
 
     <section class="band band-alt" id="media-server-progress" aria-labelledby="media-server-progress-h">
       <div class="container container-narrow">
-        <header class="band-head"><p class="eyebrow">1.2.0 公开测试</p><h2 id="media-server-progress-h">媒体服务器进度与云盘同步的区别</h2></header>
+        <header class="band-head"><p class="eyebrow">1.2.0</p><h2 id="media-server-progress-h">媒体服务器进度与云盘同步的区别</h2></header>
         <p>下文的云盘目录和上传时机，介绍的是应用中的「同步进度」功能。1.2.0 中，连接的 CloudDrive 媒体服务器也会为当前观看用户保存播放与阅读进度、已看状态和音轨字幕选择。应用和浏览器的媒体界面使用服务器上的记录，不同观看用户的进度相互独立。</p>
         <p>从浏览器「文件」页打开的图书，阅读位置仍保存在当前浏览器；从服务器媒体库打开的图书会向服务器记录阅读进度，浏览器也可保留更精确的本地位置。跨设备继续阅读时，请连接同一服务器并选择同一观看用户。</p>
         <p><a href="/media-server.html">媒体服务器设置与会员要求</a></p>
@@ -107,7 +107,8 @@
             <ul>
               <li>PDF：页码和页面内的位置</li>
               <li>文本文件：阅读位置。不同设备显示的排版不同，仍然能找到同一处文字</li>
-              <li>电子书（EPUB、MOBI、AZW3、CBZ，应用 1.1.2 起）：阅读位置。在另一台设备上打开时回到同一段文字</li>
+              <li>电子书（EPUB、MOBI、AZW3、CBZ、CBR，应用 1.1.2 起）：阅读位置与已读/未读状态。在另一台设备上打开时回到同一段文字</li>
+              <li>音频专辑：从「继续收听」移除专辑的操作也会在设备间同步</li>
             </ul>
           </div>
         </div>

@@ -77,7 +77,7 @@
 
     <section class="band band-alt" id="media-server-progress" aria-labelledby="media-server-progress-h">
       <div class="container container-narrow">
-        <header class="band-head"><p class="eyebrow">1.2.0 public beta</p><h2 id="media-server-progress-h">Media-server progress is separate</h2></header>
+        <header class="band-head"><p class="eyebrow">1.2.0</p><h2 id="media-server-progress-h">Media-server progress is separate</h2></header>
         <p>The cloud-folder instructions below describe the apps’ Sync progress feature. In 1.2.0, a connected CloudDrive media server also saves playback and reading progress, watched status and track choices for the selected viewer. Apps and the browser’s Media interface use that server record; each viewer has separate progress.</p>
         <p>Books opened from the browser’s Files page still keep their position in that browser. Books opened from a server library report reading progress to the server; the browser can additionally keep a more precise local location. Use the same server and viewer when continuing on another device.</p>
         <p><a href="/en/media-server.html">Media server setup and membership requirements</a></p>
@@ -107,7 +107,8 @@
             <ul>
               <li>PDF: the page and the place on the page</li>
               <li>Text files: the reading position. It finds the same text even though each device lays the file out differently</li>
-              <li>E-books (EPUB, MOBI, AZW3, CBZ; app 1.1.2 and later): the reading position. Another device opens the book at the same passage</li>
+              <li>E-books (EPUB, MOBI, AZW3, CBZ, CBR; app 1.1.2 and later): reading position and Read/Unread status; another device opens the book at the same passage</li>
+              <li>Albums: removing an album from Continue Listening syncs across devices as well</li>
             </ul>
           </div>
         </div>

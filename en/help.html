@@ -87,8 +87,8 @@
 
     <section class="band band-alt" id="media-120" aria-labelledby="media-120-h">
       <div class="container container-narrow">
-        <header class="band-head"><p class="eyebrow">1.2.0 public beta</p><h2 id="media-120-h">Set up the 1.2.0 media features</h2></header>
-        <p>Use App and core 1.2.0-beta or later. Serving libraries requires App Pro and a Monthly, Yearly or full Lifetime core plan; Lifetime Lite is excluded. A client app needs App Pro.</p>
+        <header class="band-head"><p class="eyebrow">1.2.0</p><h2 id="media-120-h">Set up the 1.2.0 media features</h2></header>
+        <p>Use App and core 1.2.0 or later. Serving libraries requires App Pro and a Monthly, Yearly or full Lifetime core plan; Lifetime Lite is excluded. A client app needs App Pro.</p>
         <ol>
           <li>Update the serving device, then open Media Server in its settings. Select or create the sync folder, add library folders and enable serving. Keep that device running and allow the initial scan to finish.</li>
           <li>In a client app, open Settings → Media Libraries → Use a media server, select the discovered server or enter its address, then complete pairing. Choose the viewer whose progress and favorites you want to use.</li>
@@ -96,12 +96,12 @@
           <li>For background subtitles, configure speech recognition and translation on the server, then submit a film, episode or season from its detail page. These jobs do not require playback; the media server does not provide live AI subtitles during playback.</li>
         </ol>
         <p>Adding another CloudDrive instance as a storage provider with an API token exposes its files. This is separate from pairing with its media server, and does not copy all app settings.</p>
-        <p>Tasks now includes cloud API request rates, showing each account’s requests per second. When adding an older SFTP server, the optional Allow legacy algorithms setting can improve compatibility; it is off by default.</p>
+        <p>Tasks now includes cloud API request rates, showing each account’s requests per second, and you can set a per-account API request-rate limit (QPS) in each cloud account’s settings. When adding an older SFTP server, the optional Allow legacy algorithms setting can improve compatibility; it is off by default.</p>
         <h3>Playback or connection problems</h3>
         <p>With default browser settings, an ordinary HTTP address may lack WebCodecs and WebGPU acceleration, causing 4K HEVC to stutter. Prefer HTTPS or localhost; Chrome and Edge also support a trusted-address workaround described in the guide. <a href="/en/web-player.html#chrome-secure-origin">Browser setup</a>.</p>
               <p>We recommend <a href="/en/web-player.html#builtin-https">enabling CloudDrive2’s built-in HTTPS server</a> first: configure a certificate or generate a self-signed one in Web Server Settings, then open the HTTPS port (19799 by default). See the guide for certificate trust and port mapping.</p>
         <p>If a library cannot connect, check that the serving device is running, Media Server is enabled, both required memberships are active and the address is reachable from this device. Report the app/core versions, device and OS, steps to reproduce, and relevant logs. For playback, include the video/audio format and browser or audio output device.</p>
-        <p><a href="/en/media-server.html">Detailed media-server guide</a> · <a href="/en/ai-translation.html#server-background">Background AI subtitles</a> · <a href="/en/download.html#beta">Beta channels</a></p>
+        <p><a href="/en/media-server.html">Detailed media-server guide</a> · <a href="/en/ai-translation.html#server-background">Background AI subtitles</a> · <a href="/en/download.html">Downloads</a></p>
       </div>
     </section>
 
@@ -154,7 +154,7 @@
             </ol>
             <div class="note note-warn">
               <span class="note-title">Last full install older than 1.0.7? Run the installer again</span>
-              <p>1.0.7 raised the bundled WinFSP driver to 2026 beta1, fixing
+              <p>Since 1.0.7 the bundled WinFSP driver has moved to the 2026 series (1.2.0 bundles the official WinFSP 2026 release, 2.2.26323), fixing
                  <a href="https://github.com/winfsp/winfsp/releases/tag/v2.2B1" rel="noopener">CVE-2026-3006</a>
                  in older WinFSP builds. The in-app OTA updater only replaces CloudDrive2's own files and
                  never touches the driver.</p>
@@ -684,10 +684,10 @@ brew services start clouddrive2</code></pre></div>
                   backed up. iOS asks for photo library permission first, after which the library appears at
                   <code>/Documents/Photos</code>: pick that folder to back up photos and videos only, or
                   its parent <code>/Documents</code> to take the app's other files along with them.
-                  Android needs storage permission, and then you pick a directory under <code>/sdcard</code>:
-                  the camera roll is <code>/sdcard/DCIM</code>, downloads are
-                  <code>/sdcard/Download</code>, or take <code>/sdcard</code> itself to back up the whole
-                  of internal storage. USB drives, SD cards and other external storage can also be added
+                  On Android (and Meta Quest), you can authorize local directories or USB drives through the
+                  system folder picker (SAF) without All files access (SAF folders rely on scheduled scans rather
+                  than the real-time file watcher), or with storage permission pick a directory under <code>/sdcard</code>
+                  (the camera roll is <code>/sdcard/DCIM</code>, downloads are <code>/sdcard/Download</code>). USB drives, SD cards and other external storage can also be added
                   as local folders, as a backup source or destination.</li>
               <li><strong>Then create the backup.</strong> On the Backups page, click Add Backup, set the
                   source to the local folder you just added, and name one or more cloud directories as
@@ -995,7 +995,7 @@ brew services start clouddrive2</code></pre></div>
                about half an hour; downloads pinned to a few MB/s are usually a temporary per-account speed
                limit that clears within 24 hours. Slow in the evening but fine during the day is 115's own
                policy — no setting changes that.</p>
-            <p>What you can do: keep the default settings rather than raising concurrency, and use one 115
+            <p>What you can do: keep the default settings rather than raising concurrency, set a per-account QPS limit in the cloud account’s settings if needed, and use one 115
                account from one CloudDrive2 machine — the same account accessed from several machines at
                once trips risk control much more easily.</p>
           </div>

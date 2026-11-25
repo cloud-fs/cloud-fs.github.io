@@ -85,8 +85,8 @@
 
     <section class="band band-alt" id="media-120" aria-labelledby="media-120-h">
       <div class="container container-narrow">
-        <header class="band-head"><p class="eyebrow">1.2.0 公开测试</p><h2 id="media-120-h">开始使用 1.2.0 媒体功能</h2></header>
-        <p>请使用 1.2.0-beta 及以上版本的应用和核心服务。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。</p>
+        <header class="band-head"><p class="eyebrow">1.2.0</p><h2 id="media-120-h">开始使用 1.2.0 媒体功能</h2></header>
+        <p>请使用 1.2.0 及以上版本的应用和核心服务。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。</p>
         <ol>
           <li>更新提供服务的设备，在设置中打开「媒体服务器」，选择或创建同步目录，添加媒体库目录并开启服务。保持该设备运行，等待首次扫描完成。</li>
           <li>在客户端应用中打开「设置 → 媒体库 → 连接媒体服务器」，选择发现的服务器或输入地址，按提示完成配对，再选择保存进度和收藏的观看用户。</li>
@@ -94,12 +94,12 @@
           <li>需要后台字幕时，先在服务器配置语音识别和翻译服务，再从影片、单集或整季详情提交任务。任务无需播放视频；媒体服务器不提供播放中的实时 AI 字幕。</li>
         </ol>
         <p>用 API 令牌把另一台 CloudDrive 添加为云存储，是访问它的文件；这与媒体服务器配对不同，也不会复制所有应用设置。</p>
-        <p>「任务」新增网盘请求频率统计，可查看每个账号每秒发送的请求数。添加旧版 SFTP 服务器时，可按需开启「允许旧算法」以兼容旧服务器，此选项默认关闭。</p>
+        <p>「任务」新增网盘请求频率统计，可查看每个账号每秒发送的请求数，还可在云存储账户设置中为每个网盘账户单独设置每秒请求频率上限（QPS）。添加旧版 SFTP 服务器时，可按需开启「允许旧算法」以兼容旧服务器，此选项默认关闭。</p>
         <h3>播放或连接异常时</h3>
         <p>在浏览器默认设置下，普通 HTTP 地址可能无法使用 WebCodecs、WebGPU 等加速，导致 4K HEVC 卡顿。建议使用 HTTPS 或 localhost；Chrome 和 Edge 也可按指南对可信地址设置例外。 <a href="/web-player.html#chrome-secure-origin">浏览器设置方法</a>。</p>
               <p>推荐优先<a href="/web-player.html#builtin-https">启用 CloudDrive2 自带的 HTTPS 服务</a>：在 Web 服务器设置中配置证书，或生成自签名证书，再用 HTTPS 端口（默认 19799）打开网页；证书信任与端口映射的步骤见指南。</p>
         <p>媒体库无法连接时，先确认服务器仍在运行、媒体服务器开关已开启、两项会员有效，且当前设备可以访问服务器地址。反馈时请提供应用和核心版本、设备与系统、复现步骤及相关日志；播放问题请同时说明音视频格式、浏览器或音频输出设备。</p>
-        <p><a href="/media-server.html">媒体服务器完整指南</a> · <a href="/ai-translation.html#server-background">后台 AI 字幕说明</a> · <a href="/download.html#beta">测试渠道</a></p>
+        <p><a href="/media-server.html">媒体服务器完整指南</a> · <a href="/ai-translation.html#server-background">后台 AI 字幕说明</a> · <a href="/download.html">下载安装包</a></p>
       </div>
     </section>
 
@@ -140,7 +140,7 @@
             </ol>
             <div class="note note-warn">
               <span class="note-title">上次跑完整安装包时早于 1.0.7 的，要再跑一次</span>
-              <p>1.0.7 把随包的 WinFSP 驱动升到了 2026 beta1，修掉旧版 WinFSP 的安全漏洞
+              <p>1.0.7 起随包的 WinFSP 驱动已升级到 2026 系列（1.2.0 起附带 WinFSP 2026 正式版 2.2.26323），修掉旧版 WinFSP 的安全漏洞
                  <a href="https://github.com/winfsp/winfsp/releases/tag/v2.2B1" rel="noopener">CVE-2026-3006</a>。应用内 OTA 只替换 CloudDrive2 自己的程序文件，从不碰驱动。</p>
               <p>所以看的不是你现在是哪个版本，而是<strong>上一次跑完整安装包时是哪个版本</strong>。那次要是早于 1.0.7，哪怕之后一路 OTA 升到了最新版，驱动也仍然是旧的——请下载完整安装包重新运行安装程序，并按向导提示重启系统。记不清就再跑一次，没有副作用。</p>
               <p>上次完整安装的是 1.0.7 或更高版本的，驱动已经是修好的那一版，之后的升级用应用内 OTA 就行。</p>
@@ -540,7 +540,7 @@ brew services start clouddrive2</code></pre></div>
           <div class="acc-body">
             <p>手机上的备份和电脑上是同一套功能，区别只在源目录怎么选：手机里的相册和文件夹要先添加成「本地文件夹」，之后才能作为备份源。</p>
             <ol>
-              <li><strong>先把本地文件夹添加进来。</strong>进「云存储」页，点「添加云存储」，在「本地存储」里选「本地文件夹」，然后选中要备份的目录。iOS 上会先请求相册权限，同意后相册会出现在 <code>/Documents/Photos</code>：只备份照片和视频就选这个目录，想把应用里的其他文件一起备份就选上一级的 <code>/Documents</code>。Android 上需要授予存储权限，之后在 <code>/sdcard</code> 下面选目录：相册在 <code>/sdcard/DCIM</code>，下载的文件在 <code>/sdcard/Download</code>，也可以直接选 <code>/sdcard</code> 备份整个内部存储。U 盘、SD 卡等外部存储也可以添加为本地文件夹，作为备份源或目标。</li>
+              <li><strong>先把本地文件夹添加进来。</strong>进「云存储」页，点「添加云存储」，在「本地存储」里选「本地文件夹」，然后选中要备份的目录。iOS 上会先请求相册权限，同意后相册会出现在 <code>/Documents/Photos</code>：只备份照片和视频就选这个目录，想把应用里的其他文件一起备份就选上一级的 <code>/Documents</code>。Android 上（含 Meta Quest）无需全部文件权限，也可以直接通过系统文件夹选择器（SAF）授权本地目录或外接 U 盘添加为本地文件夹（SAF 目录使用定时扫描检查改动）；如已授予存储权限，也可在 <code>/sdcard</code> 下面选目录（相册在 <code>/sdcard/DCIM</code>，下载在 <code>/sdcard/Download</code>）。U 盘、SD 卡等外部存储也可以添加为本地文件夹，作为备份源或目标。</li>
               <li><strong>再创建备份任务。</strong>进「备份」页，点「添加备份」，源目录选刚添加的本地文件夹，目标选一个或多个网盘目录。</li>
               <li><strong>目标可以选加密文件夹。</strong>先在网盘上<a href="#encrypt">创建一个加密文件夹</a>，备份时把它选为目标，照片和文件就会在本地加密之后再上传，云端保存的是密文——这就是加密备份。</li>
               <li><strong>打开「文件系统监视器」。</strong>在备份的设置里启用，它会实时监控源文件夹的变化。之后新拍的照片、新录的视频、新保存的文件都会自动备份，不必每次手动触发。</li>
@@ -770,7 +770,7 @@ brew services start clouddrive2</code></pre></div>
           <summary><i class="fa-solid fa-gauge-simple-high" aria-hidden="true"></i>115 突然变慢、报错，或者容量显示为 0</summary>
           <div class="acc-body">
             <p>多数时候这是 115 那边的临时限制，不是 CloudDrive2 出了问题。短时间访问太频繁会触发 115 的风控，一般半小时左右自动恢复；下载被卡在几 MB/s 通常是 115 对账号的临时限速，24 小时内恢复。晚间高峰慢、白天正常，也是 115 的策略，改什么设置都没用。</p>
-            <p>能做的预防：保持默认设置就好，不必调大并发；同一个 115 账号尽量只在一台机器的 CloudDrive2 上用，多台机器同时访问同一账号更容易触发风控。</p>
+            <p>能做的预防：保持默认设置就好，不必调大并发，也可以在「云存储」账户设置中为该账号设置每秒请求频率上限（QPS）；同一个 115 账号尽量只在一台机器的 CloudDrive2 上用，多台机器同时访问同一账号更容易触发风控。</p>
           </div>
         </details>
 

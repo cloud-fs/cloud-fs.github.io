@@ -73,7 +73,7 @@
       <div class="container">
         <p class="eyebrow">App Pro feature</p>
         <h1>Media library</h1>
-        <p class="release-line">Local media libraries are already available. Media-server connections, season metadata and poster updates, and server background subtitles are in public beta in 1.2.0.</p>
+        <p class="release-line">Local media libraries work across all apps; 1.2.0 adds media-server connections, season metadata and posters, and server background AI subtitles.</p>
         <p class="hero-lede">Choose folders in your cloud storage, and the CloudDrive2 app turns the films, shows, music and books in them into libraries with posters, plots and cast. No Emby, Jellyfin or Plex server is needed: NFO files and artwork already in the folders come first, and what they leave out can be looked up on TMDB and other sites; if you already run an Emby or Jellyfin server, you can import its libraries. The results stay on your own devices, and can sync across them through your own cloud storage.</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#types">Library types</a></li>
@@ -135,17 +135,17 @@
             <h3>Where libraries appear</h3>
             <p>Libraries appear in the app's Media interface as "CloudDrive Libraries", next to Emby and Jellyfin servers. Choose Media under Settings → Interface to start the app on the poster wall.</p>
             <ul>
-              <li><strong>Home</strong>: Featured, Continue Watching, Next Up, Continue Listening, Continue Reading, and a "Latest" row for each library. A library being scanned or synced shows its state, such as Scanning, Identifying or Syncing; one that another device scans shows Elsewhere or Waiting (see <a href="#one-scanner">One device scans a library</a>).</li>
+              <li><strong>Home</strong>: Featured, Continue Watching, Next Up, Continue Listening, Continue Reading, and a "Latest" row for each library. You can remove albums from Continue Listening and mark books Read or Unread (with a checkmark badge on the card). A library being scanned or synced shows its state, such as Scanning, Identifying or Syncing; one that another device scans shows Elsewhere or Waiting (see <a href="#one-scanner">One device scans a library</a>).</li>
               <li><strong>Featured</strong>: a carousel at the top of Home with titles from Continue Watching, Next Up and the newest in each library. Titles of a locked private library, and titles above parental control's rating limit while locked, are never featured.</li>
-              <li><strong>Search</strong>: translated and alternative titles are found too, and accents and Traditional or Simplified Chinese don't matter. A song is found once its album's page has been opened.</li>
-              <li><strong>Favorites</strong>: Favorites, between Home and Search in the sidebar (in the tab bar at the bottom on phones and iPad), lists the titles and people you favorited. Favorites are kept apart from library data, so Clear library data and a rescan keep them, and they sync with <a href="#sync">Sync libraries across devices</a>.</li>
+              <li><strong>Search</strong>: translated and alternative titles are found too, accents and Traditional or Simplified Chinese don't matter, and search results support the same filters as libraries. A song is found once its album's page has been opened.</li>
+              <li><strong>Favorites</strong>: Favorites, between Home and Search in the sidebar (in the tab bar at the bottom on phones and iPad), lists the titles, people and expandable favorite genres, studios and tags you favorited (with filters). Favorites are kept apart from library data, so Clear library data and a rescan keep them, and they sync with <a href="#sync">Sync libraries across devices</a>.</li>
               <li><strong>Show in Files</strong>: the page of a film, an episode, an album or a book opens the file browser in the folder that holds its file, with the file selected and scrolled into view. A film selects its video file (a disc its BDMV or VIDEO_TS folder); a show and an album folder open their own folder. Hidden while parental control is locked.</li>
             </ul>
           </div>
           <div>
             <h3>Devices</h3>
             <p>The CloudDrive2 apps on iPhone, iPad, Mac, Windows PCs, Apple TV, Apple Vision Pro, Android phones, tablets and TVs, and Meta Quest. Each device builds its libraries itself; no server has to stay on. The core service on a computer or NAS can also work as a <a href="/en/media-server.html">media server</a>, scanning once for all your devices and other players; without a computer or NAS that is always on, <a href="/en/media-server.html#app-serve">the app on one device can serve its libraries</a> instead.</p>
-            <p>The features are the same on every device, with these differences: the Emby API isn't on Meta Quest; Apple TV can't import from Emby or Jellyfin, but shows libraries another device imported; on Apple TV and Android TV, person pages leave out the links and Scan again has no custom interval; on Apple TV, Edit metadata… changes text only, and on Android TV its pictures come only from your cloud storage; Android has no video-track picker, and no picking several titles or right-click menu. Smaller differences are noted where they matter.</p>
+            <p>The features are the same on every device, with these differences: the Emby API isn't on Meta Quest; Apple TV can't import from Emby or Jellyfin, but shows libraries another device imported; on Apple TV and Android TV, person pages leave out the links and Scan again has no custom interval; on Apple TV, Edit metadata… changes text only, and on Android TV its pictures come only from your cloud storage. Multi-selection, context menus (long press or Menu button on TVs) and video-track switching work across desktop, mobile and TV apps. Smaller differences are noted where they matter.</p>
             <p>The core service's web interface has a Titles to Confirm page, and with the <a href="/en/media-server.html#web">media server</a> on it can browse and play the libraries too. On Titles to Confirm you can confirm, in a browser, the titles the automatic match wasn't sure about. See <a href="#web">Confirming on the web</a>.</p>
             <h3>App Pro</h3>
             <p>The whole media library needs App Pro: adding and editing libraries, online info, identifying titles, saving info and artwork, syncing across devices, and browsing and playing in the Media interface.</p>
@@ -177,9 +177,9 @@
               <tr><th scope="row">Prefer online info</th><td>Off</td><td>Titles, plots and artwork come from TMDB even when .nfo files or pictures sit beside the media; those are used only where TMDB has nothing. An .nfo's TMDB or IMDb id still decides which title it is. Needs Look up online.</td></tr>
               <tr><th scope="row">Save info and artwork beside the media</th><td>Off</td><td>Writes .nfo files, posters and backdrops into the library's folders, for Kodi, Jellyfin, Emby and Infuse. Sub-options: Copies for Infuse, and Actor photos (.actors folder). Music libraries get album.nfo and the album cover, and book libraries an OPF and the cover. See <a href="#sidecars">Saving NFO and artwork</a>.</td></tr>
               <tr><th scope="row">Detect media info while identifying</th><td>On</td><td>Reads the start of each video file as its title is identified, for its resolution, HDR and audio tracks. The device that scans this library does it. Off: only devices with Detect media info in the background on detect it. Video libraries only. See <a href="#mediainfo">Media info</a>.</td></tr>
-              <tr><th scope="row">Use a video frame when there's no poster</th><td>Off</td><td>A film with no picture at all, or an episode with no still, shows a frame of its video. The cloud's own video thumbnail is used when it has one; otherwise a small part of the video is read for a frame when the title first shows on screen, once per video. Disc images work too: Blu-ray and DVD ISOs on Apple devices, Blu-ray ISOs only on Android devices and Meta Quest, none on 32-bit TV boxes; Blu-ray and DVD folders and .strm files get no frame. Video libraries only.</td></tr>
+              <tr><th scope="row">Use a video frame when there's no poster</th><td>Off</td><td>A film with no picture at all, or an episode with no still, shows a frame of its video. The cloud's own video thumbnail is used when it has one; otherwise a frame is taken from 20% or more into the file, skipping dark intro frames, once per video. Disc images work too: Blu-ray and DVD ISOs on Apple devices, Blu-ray ISOs only on Android devices and Meta Quest, none on 32-bit TV boxes; Blu-ray and DVD folders and .strm files get no frame. Video libraries only.</td></tr>
               <tr><th scope="row">Listing speed</th><td>2 per second</td><td>Folder listings per second while this library is read. A cloud storage can block an account that lists too fast, and every CloudDrive on the same storage account shares the allowance. It can be 1 to 10 a second, or no limit. This device only.</td></tr>
-              <tr><th scope="row">Scan again</th><td>Never</td><td>A library scanned completely isn't scanned again by itself. It can be set to At each start, Every hour, Every day or a custom interval (in hours; not on Apple TV and Android TV, and on Android for video libraries only). Scan now reads the library's folders again right away. This device only. See <a href="#index">Library data</a>.</td></tr>
+              <tr><th scope="row">Scan again</th><td>Never</td><td>A library scanned completely isn't scanned again by itself; adding new folders to an existing library automatically scans the new folders on save without full-scanning existing ones. It can be set to At each start, Every hour, Every day or a custom interval (in hours; not on Apple TV and Android TV, and on Android for video libraries only). Scan now reads the library's folders again right away. This device only. See <a href="#index">Library data</a>.</td></tr>
               <tr><th scope="row">Look up unidentified titles again</th><td>—</td><td>The Look Up Again button, under Scan now. Titles waiting for review, not found on TMDB, or taken for something other than a film or show are looked up again, on every device that syncs. Useful after an update that identifies titles better. Your choices, NFO files and titles already identified stay as they are. Video libraries only.</td></tr>
               <tr><th scope="row">Scan this library on this device</th><td>The device that created the library</td><td>Which device scans the library; your other devices take its scan instead of scanning it again. Turned on, this device scans it from then on; turned off on the device that scans it, any device may, a computer first. Elsewhere the row says Scanned by &lt;device&gt;. Applies while Sync libraries and Sync scanned data are both on. See <a href="#one-scanner">One device scans a library</a>.</td></tr>
               <tr><th scope="row">Keep files on this device</th><td>Off</td><td>Files read once are kept in this device's disk cache, so they aren't downloaded again: Off, Small files only (pictures, subtitles, .nfo and other files under 10 MB), Everything except video, or All files. This device only; it doesn't sync.</td></tr>
@@ -308,7 +308,7 @@
             <p><code>{tmdbid=123}</code>, <code>[tmdb-123]</code>, <code>(imdb-tt0113277)</code> or MoviePilot's <code>{[tmdbid=123;type=tv;s=2]}</code> in a file or folder name names the TMDB or IMDb entry, and nothing is searched. When a title is wrong, you can also pick the entry in Identify…, or fix many files at once with <a href="#words">recognition words</a>.</p>
             <h3>Video files</h3>
             <p>mkv, mp4, m4v, mov, avi, wmv, flv, webm, mpg, mpeg, m2ts, mts, ts, vob, rmvb, rm, 3gp, ogv, iso, strm.</p>
-            <p>A .strm file plays the video it points to. When it points to a file in CloudDrive2 (its path, or a CloudDrive2 download or WebDAV link), media info is read from that file too, and playback progress is kept on the .strm file. Also supported on Windows in the 1.2.0 public beta.</p>
+            <p>A .strm file plays the video it points to. When it points to a file in CloudDrive2 (its path, or a CloudDrive2 download or WebDAV link), media info is read from that file too, and playback progress is kept on the .strm file. Also supported on Windows in 1.2.0.</p>
           </div>
         </div>
       </div>
@@ -325,8 +325,8 @@
         <div class="split">
           <div>
             <h3>The NFO and artwork you have</h3>
-            <p>The 1.2.0 public beta reads <code>season.nfo</code> in season folders, including season names, overviews, air dates, ratings and artwork references. It also supports root-level artwork such as <code>season01-poster.jpg</code>. Show pages display the season posters together, keeping a season poster separate from the show poster even for a single-season show.</p>
-            <p>NFO files, posters, backdrops, logos and season posters written by Kodi, Emby, Jellyfin, tinyMediaManager and similar tools are read. When an NFO has a TMDB or IMDb id, the entry is fetched by that id and nothing is searched.</p>
+            <p>Version 1.2.0 reads <code>season.nfo</code> in season folders, including season names, overviews, air dates, ratings and artwork references. It also supports root-level artwork such as <code>season01-poster.jpg</code>. Show pages display the season posters together, keeping a season poster separate from the show poster even for a single-season show.</p>
+            <p>NFO files, posters, backdrops, logos and season posters written by Kodi, Emby, Jellyfin, tinyMediaManager and similar tools are read; on rescan or refresh, edited NFO files and updated <code>.actors</code> portraits are reread even when the folder modification time has not changed. When an NFO has a TMDB or IMDb id, the entry is fetched by that id and nothing is searched.</p>
             <p>The NFO and artwork in the folder come first, and TMDB fills only what they leave out; with the library's Prefer online info on, it is the other way round. What you save with Edit metadata… always comes first.</p>
           </div>
           <div>
@@ -336,7 +336,7 @@
             <h3>Anime</h3>
             <p>Anime named the fansub way is looked up on Bangumi first, and the bangumi-data table gives the TMDB season and episode it maps to, so anime whose seasons TMDB divides differently still lands on the right episode.</p>
             <h3>Show status</h3>
-            <p>A show's poster carries Continuing or Ended in its bottom-left corner, and its page shows the status after the year; a library's Filter can show only continuing or only ended shows. Like the rest of a show's info, the status comes from <code>&lt;status&gt;</code> in tvshow.nfo first, then TMDB (the other way round with Prefer online info on); a library imported from Emby or Jellyfin uses the server's. Continuing and Returning Series show as Continuing, Ended and Canceled as Ended; a show with no status shows none. Also supported on Windows in the 1.2.0 public beta.</p>
+            <p>A show's poster carries Continuing or Ended in its bottom-left corner, and its page shows the status after the year; a library's Filter can show only continuing or only ended shows. Like the rest of a show's info, the status comes from <code>&lt;status&gt;</code> in tvshow.nfo first, then TMDB (the other way round with Prefer online info on); a library imported from Emby or Jellyfin uses the server's. Continuing and Returning Series show as Continuing, Ended and Canceled as Ended; a show with no status shows none. Also supported on Windows in 1.2.0.</p>
           </div>
         </div>
 
@@ -546,7 +546,7 @@ tv:
             <ul>
               <li><strong>From the file name</strong>: every title first gets what its name says about resolution, HDR, codecs and audio (<code>2160p</code>, <code>DV</code>, <code>Atmos</code>…).</li>
               <li><strong>From the NFO</strong>: the NFO's <code>&lt;streamdetails&gt;</code>.</li>
-              <li><strong>Detect media info</strong>: reads the start of the file. MKV, MP4, TS and M2TS; a 2-hour film usually costs 128–320 KB. Blu-ray ISOs and BDMV folders are read from their playlists.</li>
+              <li><strong>Detect media info</strong>: reads the start of the file. MKV, MP4, TS and M2TS; a 2-hour film usually costs 128–320 KB. Blu-ray ISOs and BDMV folders read their playlists and probe main-title audio frames to detect DTS:X (including DTS:X IMAX), TrueHD Atmos, true channel counts and lossless bit depth.</li>
               <li><strong>While playing</strong>: a few seconds into a library video, what the player found is saved.</li>
             </ul>
             <p>It reads codecs, resolution, frame rate, HDR10, HDR10+, HLG and Dolby Vision, Dolby Atmos, DTS-HD MA and DTS:X, and the audio and subtitle languages. Results are kept by the file's size and modified time, and detected again when the file changes.</p>
@@ -577,7 +577,7 @@ tv:
             </tbody>
           </table>
         </div>
-        <p>You can also filter by played state, favorites, genre, tag, studio, show status, rating and year. Resolution, HDR and Sound start from what file names say, and get exact once media info is detected. These filters replace the earlier HD, 4K and Subtitles switches and the Blu-ray, DVD, ISO and File video types; HD, 4K and Subtitles chosen before become the matching choices. They are on Mac, iPhone, iPad, Apple TV, Apple Vision Pro, Android, Meta Quest, Windows and the web page.</p>
+        <p>You can also filter by played state, favorites, genre, tag, studio, show status, rating and year, and music libraries include an SACD format filter. Resolution, HDR and Sound start from what file names say, and get exact once media info is detected. These filters replace the earlier HD, 4K and Subtitles switches and the Blu-ray, DVD, ISO and File video types; HD, 4K and Subtitles chosen before become the matching choices. Filters are also available in Favorites, Search and Genre/Tag/Studio filtered grids on Mac, iPhone, iPad, Apple TV, Apple Vision Pro, Android, Meta Quest, Windows and the web page.</p>
       </div>
     </section>
 
@@ -738,7 +738,7 @@ tv:
           </div>
           <div>
             <h3>Cue sheets and SACD</h3>
-            <p>A single-file album is split into tracks by its .cue, with previous and next between them; cue sheets embedded in a FLAC, and GBK cue sheets, are read too. A SACD ISO's album page lists its stereo and multichannel tracks, the multichannel ones marked 5.1. Dolby Atmos and DTS albums are marked as such.</p>
+            <p>A single-file album is split into tracks by its .cue, with previous and next between them; cue sheets embedded in a FLAC, and GBK cue sheets, are read too. SACD ISOs carry an SACD badge and format filter in music libraries; album pages separate stereo and multichannel programmes (with multichannel areas marked 5.0 or 5.1, matching lyrics for multichannel SACDs as well), and direct SACD playback lists all tracks. Dolby Atmos and DTS albums are marked as such.</p>
             <h3>Covers</h3>
             <p>A picture in the album folder, then the first track's embedded picture, then, with MusicBrainz on, the Cover Art Archive.</p>
             <h3>MusicBrainz</h3>
@@ -780,14 +780,15 @@ tv:
             <h3>Formats</h3>
             <p>EPUB, MOBI, AZW, AZW3, PRC, CBZ and CBR open in the book reader, PDF in the PDF viewer, TXT in the text viewer. When a book has several formats, EPUB opens first; the others open from the book's page.</p>
             <h3>What the files say</h3>
-            <p>Calibre's metadata.opf (including what plugins such as Douban fetched), the title, authors, description and cover inside EPUB, MOBI and AZW3 files, and a CBZ comic's ComicInfo.xml. Only the parts needed are read; whole books are never downloaded. Junk values such as "Unknown", and advertising such as WeChat accounts, are ignored.</p>
+            <p>Calibre's metadata.opf (including what plugins such as Douban fetched), the title, authors, description and cover inside EPUB, MOBI and AZW3 files, and a CBZ or CBR comic's ComicInfo.xml. Only the parts needed are read; whole books are never downloaded. Junk values such as "Unknown", and advertising such as WeChat accounts, are ignored.</p>
           </div>
           <div>
             <h3>Covers</h3>
             <p>A picture with the book's name or Calibre's cover.jpg, then a picture in the folder, then the cover inside the book, then Open Library. With none, a cover with the title and author is drawn.</p>
             <h3>Reading and Open Library</h3>
             <ul>
-              <li>Home shows the books you are reading first. Reading positions can sync across devices with <a href="/en/progress-sync.html">progress sync</a>.</li>
+              <li>Home shows the books you are reading first; books can be marked Read or Unread (showing a checkmark badge). Reading positions and read state sync across devices with <a href="/en/progress-sync.html">progress sync</a>.</li>
+              <li>Book detail pages show clickable subjects from OPF <code>&lt;dc:subject&gt;</code> tags so you can filter matching books across all libraries.</li>
               <li>With Look up books on Open Library and the library's Look up online both on, books missing a year or a cover are looked up, by ISBN first, then by title and author. Open Library has little on Chinese books.</li>
               <li>Identify Book on the book page picks an Open Library book by hand; see <a href="#review">Identify Album and Identify Book</a>. An author's page shows a biography from Open Library and Wikipedia.</li>
             </ul>
@@ -852,7 +853,7 @@ tv:
         <div class="note note-warn" id="avoid-limits">
           <span class="note-title">Keep the cloud from limiting your account</span>
           <p>A cloud storage can limit an account that lists folders too fast or downloads too much. CloudDrive2 scans carefully to avoid this: it lists folders at the library's Listing speed, 2 a second by default, with at most 3 at a time; it reads music tags at most one file a second per storage account; and to detect media info it reads only the start of a file, usually a few hundred KB.</p>
-          <p>These limits apply on each device. When several devices scan the same storage account, their requests add up, and CloudDrive2 can't prevent that. So it's best not to scan libraries in the same storage account on more than one device. With both Sync libraries across devices and Sync scanned data across devices on, each library is scanned by one device and the others use its results; see <a href="#one-scanner">One device scans a library</a>.</p>
+          <p>These limits apply on each device. When several devices scan the same storage account, their requests add up, and CloudDrive2 can't prevent that. You can also configure a per-account API request-rate limit (QPS) in each cloud account's settings to help avoid provider throttling, and it's best not to scan libraries in the same storage account on more than one device. With both Sync libraries across devices and Sync scanned data across devices on, each library is scanned by one device and the others use its results; see <a href="#one-scanner">One device scans a library</a>.</p>
           <p>We also suggest keeping media files and synced data in different storage accounts, so scanning the libraries and syncing their data don't send requests to the same account. For example, keep media files on 115 and the CloudDrive2 Sync folder on 123 Pan.</p>
         </div>
       </div>
