@@ -515,15 +515,92 @@
             <h3>Making the server reachable from outside</h3>
             <ul>
               <li><strong>Router mapping</strong>: forward port 19799 (HTTPS) on your router, or use the core service's UPnP port mapping (when the router supports UPnP or PCP). The page shows the current mapping.</li>
-              <li><strong>Addresses from outside</strong>: domain names or IPv6 addresses that reach this server from outside, with the scheme and port, such as <code>https://nas.example.com:19799</code>; up to 8.</li>
+              <li><strong>Addresses from outside</strong>: domain names or IPv6 addresses that reach this server from outside, with the scheme (include the port when not using standard 443/80), such as <code>https://media.example.com</code> or <code>https://nas.example.com:19799</code>; up to 8.</li>
               <li><strong>Addresses devices try</strong>: the page lists the addresses devices try away from home.</li>
             </ul>
           </div>
           <div>
             <h3>Certificates</h3>
-            <p>The CloudDrive2 apps note the server's certificate when they pair, so they connect securely even with the core service's own certificate. Infuse and other players accept only a trusted certificate: set one up for your domain, or use a reverse proxy.</p>
+            <p>CloudDrive2 apps trust both the server certificate noted during pairing and standard CA certificates for your domain, so they connect securely either directly or behind a reverse proxy. Infuse and other third-party players accept only a trusted CA certificate: set one up for your domain, or use a reverse proxy.</p>
             <h3>Relay video for clients outside the home network</h3>
-            <p>Off by default. Third-party players and the Media web page require it for playback away from home, for every cloud provider. See <a href="#playback">How titles play</a>.</p>
+            <p>Off by default. Third-party players and the Media web page require it when playing away from home or through a reverse proxy, for every cloud provider. See <a href="#playback">How titles play</a>.</p>
+          </div>
+        </div>
+
+        <div id="reverse-proxy" style="margin-top: 2rem;">
+          <h3>Using a reverse proxy (such as nginx)</h3>
+          <p>When publishing behind a reverse proxy, expose a dedicated domain or port at the root path <code>/</code> (subpaths such as <code>/media</code> are not supported), add that <code>https://</code> address under <strong>Addresses from outside</strong>, and turn on <strong>Relay video for clients outside the home network</strong> (requests carrying <code>X-Forwarded-*</code> headers are treated as outside the home network).</p>
+          <ul>
+            <li><strong>WebSocket upgrades</strong>: the Media web page and Emby/Jellyfin players open a WebSocket on <code>/socket</code> and <code>/embywebsocket</code> for live updates. The proxy must pass <code>Upgrade</code> and <code>Connection</code> headers and keep long read/send timeouts.</li>
+            <li><strong>HTTP/2 gRPC for CloudDrive2 apps</strong>: CloudDrive2 apps talk native HTTP/2 gRPC on <code>/clouddrive.media.server.v1.MediaServer/</code>. Route that location with <code>grpc_pass</code> and enable <code>http2</code> on nginx; the web console and Media web page use gRPC-Web, which stays on regular HTTP <code>proxy_pass</code>.</li>
+            <li><strong>No buffering and long timeouts</strong>: turn off proxy, request, and gRPC buffering and set timeouts to at least <code>3600s</code> so large library replies, real-time watch streams, and long video streams are not cut off.</li>
+          </ul>
+          <p><strong>Example nginx configuration</strong> (core HTTP port <code>19798</code> on localhost):</p>
+          <div class="code-block">
+            <pre><code>server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on; # for nginx 1.25.0 and earlier use: listen 443 ssl http2;
+    server_name media.example.com;
+
+    ssl_certificate     /path/to/fullchain.pem;
+    ssl_certificate_key /path/to/privkey.pem;
+
+    client_max_body_size 64m;
+
+    # Native HTTP/2 gRPC used by CloudDrive2 apps (only this path uses grpc_pass)
+    location /clouddrive.media.server.v1.MediaServer/ {
+        grpc_pass grpc://127.0.0.1:19798;
+        grpc_set_header Host $host;
+        grpc_set_header X-Real-IP $remote_addr;
+        grpc_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        grpc_set_header X-Forwarded-Proto $scheme;
+        grpc_buffering off;
+        grpc_read_timeout 3600s;
+        grpc_send_timeout 3600s;
+    }
+
+    # WebSocket live updates (Media web page and Emby/Jellyfin players)
+    location ~* ^/(?:(?:emby|mediabrowser)/)?(?:socket|embywebsocket)/?$ {
+        proxy_pass http://127.0.0.1:19798;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+
+    # Web UI, gRPC-Web, Emby/Jellyfin API, and streamed media
+    location / {
+        proxy_pass http://127.0.0.1:19798;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+        proxy_request_buffering off;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+}</code></pre>
+          </div>
+          <p><strong>Example Caddy configuration</strong> (automatic HTTPS with native WebSocket and HTTP/2):</p>
+          <div class="code-block">
+            <pre><code>media.example.com {
+    @grpc path /clouddrive.media.server.v1.MediaServer/*
+    reverse_proxy @grpc h2c://127.0.0.1:19798 {
+        flush_interval -1
+    }
+    reverse_proxy 127.0.0.1:19798 {
+        flush_interval -1
+    }
+}</code></pre>
           </div>
         </div>
       </div>

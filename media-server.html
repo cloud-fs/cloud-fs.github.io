@@ -515,15 +515,92 @@
             <h3>让服务器可以从外部访问</h3>
             <ul>
               <li><strong>路由器端口映射</strong>：在路由器上转发 19799 端口（HTTPS），或使用核心服务的 UPnP 端口映射（路由器支持 UPnP 或 PCP 时）。页面显示当前的映射。</li>
-              <li><strong>外部地址</strong>：从外部访问这台服务器的域名或 IPv6 地址，要带协议和端口，例如 <code>https://nas.example.com:19799</code>，最多 8 个。</li>
+              <li><strong>外部地址</strong>：从外部访问这台服务器的域名或 IPv6 地址，需带协议（使用非默认端口时请加上端口），例如 <code>https://media.example.com</code> 或 <code>https://nas.example.com:19799</code>，最多 8 个。</li>
               <li><strong>设备会尝试的地址</strong>：页面列出设备在家庭网络之外会尝试的地址。</li>
             </ul>
           </div>
           <div>
             <h3>证书</h3>
-            <p>CloudDrive2 应用在配对时记下服务器的证书，使用核心服务自带的证书也能安全连接。Infuse 等其他播放器只接受受信任的证书：请为你的域名配置证书，或使用反向代理。</p>
+            <p>CloudDrive2 应用在配对时记下服务器的证书，也信任受系统信任的域名证书：既可直接连核心服务的自签名证书，也可经反向代理连接受信任的证书。Infuse 等其他播放器只接受受信任的证书：请为你的域名配置证书，或使用反向代理。</p>
             <h3>为家庭网络之外的设备转发视频</h3>
-            <p>默认关闭。第三方播放器和媒体网页在家庭网络之外播放时必须打开，不限网盘类型，见<a href="#playback">播放方式</a>。</p>
+            <p>默认关闭。第三方播放器和媒体网页在家庭网络之外或经反向代理播放时必须打开，不限网盘类型，见<a href="#playback">播放方式</a>。</p>
+          </div>
+        </div>
+
+        <div id="reverse-proxy" style="margin-top: 2rem;">
+          <h3>使用反向代理（如 nginx）</h3>
+          <p>经反向代理对外开放时，请使用独立的域名或端口并反代到根路径 <code>/</code>（不支持挂在 <code>/media</code> 等子路径下），在「外部地址」中添加这个 <code>https://</code> 地址，并打开「为家庭网络之外的设备转发视频」（带有 <code>X-Forwarded-*</code> 请求头的访问一律视为在家庭网络之外）。</p>
+          <ul>
+            <li><strong>WebSocket 升级</strong>：媒体网页和 Emby / Jellyfin 播放器通过 <code>/socket</code> 和 <code>/embywebsocket</code> 建立长连接接收实时更新，反向代理必须允许协议升级并保持较长超时。</li>
+            <li><strong>CloudDrive2 应用的 gRPC（HTTP/2）</strong>：CloudDrive2 应用通过 <code>/clouddrive.media.server.v1.MediaServer/</code> 上的原生 HTTP/2 gRPC 通信，nginx 需为该路径单独配置 <code>grpc_pass</code> 并开启 <code>http2</code>；网页管理界面和媒体网页使用的是 gRPC-Web，仍走普通 HTTP 的 <code>proxy_pass</code>。</li>
+            <li><strong>关闭响应缓冲与加长超时</strong>：关闭代理缓冲、请求缓冲与 gRPC 缓冲，并将读写超时设长（如 <code>3600s</code>），避免大库列表、实时同步连接或长视频转发被中断。</li>
+          </ul>
+          <p><strong>nginx 示例配置</strong>（后端核心服务在本机 HTTP <code>19798</code> 端口）：</p>
+          <div class="code-block">
+            <pre><code>server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on; # nginx 1.25.0 及更早版本请改用 listen 443 ssl http2;
+    server_name media.example.com;
+
+    ssl_certificate     /path/to/fullchain.pem;
+    ssl_certificate_key /path/to/privkey.pem;
+
+    client_max_body_size 64m;
+
+    # CloudDrive2 应用使用的原生 HTTP/2 gRPC（仅此路径使用 grpc_pass）
+    location /clouddrive.media.server.v1.MediaServer/ {
+        grpc_pass grpc://127.0.0.1:19798;
+        grpc_set_header Host $host;
+        grpc_set_header X-Real-IP $remote_addr;
+        grpc_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        grpc_set_header X-Forwarded-Proto $scheme;
+        grpc_buffering off;
+        grpc_read_timeout 3600s;
+        grpc_send_timeout 3600s;
+    }
+
+    # WebSocket 实时更新（媒体网页与 Emby / Jellyfin 播放器）
+    location ~* ^/(?:(?:emby|mediabrowser)/)?(?:socket|embywebsocket)/?$ {
+        proxy_pass http://127.0.0.1:19798;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+
+    # 网页界面、gRPC-Web、Emby / Jellyfin 接口及视频流转发
+    location / {
+        proxy_pass http://127.0.0.1:19798;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+        proxy_request_buffering off;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+}</code></pre>
+          </div>
+          <p><strong>Caddy 示例配置</strong>（自动签发 HTTPS 证书并原生支持 WebSocket 与 HTTP/2）：</p>
+          <div class="code-block">
+            <pre><code>media.example.com {
+    @grpc path /clouddrive.media.server.v1.MediaServer/*
+    reverse_proxy @grpc h2c://127.0.0.1:19798 {
+        flush_interval -1
+    }
+    reverse_proxy 127.0.0.1:19798 {
+        flush_interval -1
+    }
+}</code></pre>
           </div>
         </div>
       </div>
