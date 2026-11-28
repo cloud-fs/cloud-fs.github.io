@@ -146,7 +146,7 @@
           </li>
           <li>
             <h3>Set up the Sync folder</h3>
-            <p>The server exchanges libraries and scanned data with the apps through the CloudDrive2 Sync folder. In the CloudDrive2 app on any device, turn on <a href="/en/progress-sync.html">Sync progress</a> and choose where to keep it; that cloud must also be added to the server's CloudDrive2. If no app has set it up yet, turn the switch on first, then choose a storage under the Libraries tab and the page makes the folder there.</p>
+            <p>The server exchanges libraries and scanned data with the apps through the CloudDrive2 Sync folder. In the CloudDrive2 app on any device, turn on <a href="/en/progress-sync.html">Sync progress</a> and choose where to keep it; that cloud must also be added to the server's CloudDrive2. If no app has set it up yet, turn the switch on first, then choose a storage on the Overview card or under the Libraries tab to create or change the Sync folder; changing to another storage carries over existing library and progress data (or merges if a sync folder already exists there).</p>
           </li>
           <li>
             <h3>Turn it on</h3>
@@ -171,7 +171,7 @@
                 <li>"The signed-in account doesn't have App Pro, so no library is scanned or opened.": the Media Server needs App Pro besides the core plan.</li>
                 <li>"The signed-in account has no core plan with the Media Server, so no library is scanned or opened.": it needs a monthly, yearly or lifetime plan; Lifetime Lite doesn't include the media server.</li>
                 <li>"Couldn't check the plan online": check the server's internet connection.</li>
-                <li>"No storage holds this account's CloudDrive2 Sync folder.": make it under the Libraries tab, or see step 2 above.</li>
+                <li>"No storage holds this account's CloudDrive2 Sync folder.": choose a storage on the Overview card or under the Libraries tab, or see step 2 above.</li>
               </ul>
             </div>
           </div>
@@ -199,7 +199,7 @@
               <tr><th scope="col">Tab</th><th scope="col">What it holds</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Overview</th><td>The Media Server switch, its status, the account, the Sync folder, the version, and a summary of the libraries, identification and the pictures' space.</td></tr>
+              <tr><th scope="row">Overview</th><td>The Media Server switch, its status, the account, the Sync folder (choose or change storage directly), the version, and a summary of the libraries, identification and the pictures' space.</td></tr>
               <tr><th scope="row">Libraries</th><td>Add, edit, reorder and delete libraries; each library's titles, scan progress and Scan now; Import from Emby or Jellyfin…; Export Libraries… and Import Libraries…; Resume and watched (minimum and maximum resume percentage). See <a href="#libraries">Libraries and identification</a>.</td></tr>
               <tr><th scope="row">Identification</th><td>Look up titles on TMDB (on by default), TMDB's API and image addresses, Test; Look up anime on Bangumi too (on by default); Look up music on MusicBrainz and Look up books on Open Library (on by default); AI identification and its model calls a day; each library's identified and to-confirm counts.</td></tr>
               <tr><th scope="row">Users &amp; devices</th><td>Profiles, paired devices and pairing codes, Emby and Jellyfin players' sign-in, Quick Connect, Emby API for other apps, Away from home. See <a href="#apps">apps</a>, <a href="#players">players</a>, <a href="#profiles">profiles</a>, <a href="#emby-api">Emby API</a> and <a href="#away">away from home</a>.</td></tr>
@@ -217,7 +217,7 @@
         <header class="band-head">
           <p class="eyebrow">Libraries</p>
           <h2 id="libraries-h">Libraries and identification</h2>
-          <p>Version 1.2.0 reads <code>season.nfo</code> in season folders, including season names, overviews, air dates, ratings and artwork references, and supports root-level artwork such as <code>season01-poster.jpg</code>. Show pages display the season posters together, keeping a season poster separate from the show poster even for a single-season show. On rescan or refresh, edited NFO files and updated actor portraits are reread even when the folder modification time has not changed.</p>
+          <p>Version 1.2.0 reads <code>season.nfo</code> in season folders, including season names, overviews, air dates, ratings and artwork references, and supports root-level artwork such as <code>season01-poster.jpg</code>. Multi-season show pages display the Seasons poster row together; single-season shows keep the season header, overview/tags, seasonal backdrop and episode list without a redundant single-season poster row. On rescan or refresh, edited NFO files and updated actor portraits are reread even when the folder modification time has not changed.</p>
           <p>The server's libraries are this CloudDrive account's libraries: add or change one on the web page and every device gets it; change one in an app and the server follows. Titles are identified and organized by the apps' rules; see <a href="/en/media-library.html#video">How videos are recognized</a>, <a href="/en/media-library.html#scraper">Scraping and matching</a>, <a href="/en/media-library.html#words">Recognition words</a> and <a href="/en/media-library.html#shelves">Shelves</a>.</p>
         </header>
         <div class="split">
@@ -303,7 +303,7 @@
             <h3 id="app-serve">Libraries served by an app</h3>
             <p>Without a computer or NAS that is always on, a CloudDrive2 app can serve the libraries its own device scans to your other devices: turn on Serve these libraries to other devices under Settings → Media Server. The account needs both App Pro and a core plan with the Media Server.</p>
             <ul>
-              <li>Your other devices find it through the Sync folder and use it as they would a server; Emby and Jellyfin players can connect to its address on port 29798. The pairing code and the paired devices are on that page too.</li>
+              <li>Your other devices find it through the Sync folder and use it as they would a server; Emby and Jellyfin players and third-party tools connect to its address on port 29798 (or 29799 with HTTPS). Under Settings → Media Server on Apple, Android and Windows apps, you can also manage Users &amp; devices: media passwords, Quick Connect approval, viewer profiles with avatars, Away from home, and (except on Meta Quest) the Emby API for other apps.</li>
               <li>A Mac and a Windows PC serve while the app runs, in the background and from the menu bar or tray as well. An Android phone, a TV box and a Meta Quest serve while the app's service runs; a TV box suits this best. An iPhone, iPad, Apple TV and Apple Vision Pro serve only while the app is open.</li>
               <li>A device that is using a media server can't serve at the same time: only the libraries a device scans itself can be served.</li>
             </ul>
@@ -327,11 +327,11 @@
           </li>
           <li>
             <h3>Sign in</h3>
-            <p>Use the user name shown under Users &amp; devices → Emby and Jellyfin players on the web page with the media password set there, or a <a href="#profiles">profile</a>'s name with its player password. The media password is at least 6 characters, is used only by players, and isn't the core service's administrator password.</p>
+            <p>Use the user name shown under Users &amp; devices → Emby and Jellyfin players on the web page (or Settings → Media Server in a serving app) with the media password set there, or a <a href="#profiles">profile</a>'s name with its player password. The media password is at least 6 characters, is used only by players, and isn't the core service's administrator password.</p>
           </li>
           <li>
             <h3>Or use Quick Connect</h3>
-            <p>Choose Quick Connect in a Jellyfin player and it shows a 6-digit code. Allow it under Quick Connect on the web page, or type the code there. A code works for 10 minutes. Without a media password, this is the only way a player can sign in.</p>
+            <p>Choose Quick Connect in a Jellyfin player and it shows a 6-digit code. Allow it under Quick Connect on the web page (or in the serving app's Settings → Media Server), or type the code there. A code works for 10 minutes. Without a media password, this is the only way a player can sign in.</p>
           </li>
         </ol>
         <div class="split">
@@ -363,7 +363,7 @@
         <header class="band-head">
           <p class="eyebrow">Other tools</p>
           <h2 id="emby-api-h">Emby API for other apps</h2>
-          <p>Tools such as MoviePilot can connect to the media server as they would to an Emby server: they read the libraries' titles and people, and fill in the cast's names, biographies and photos. It is under Users &amp; devices → Emby API for other apps, off by default, and answers while the media server is on. It is the apps' <a href="/en/media-library.html#emby-api">Emby API</a>, served by a server that stays on.</p>
+          <p>Tools such as MoviePilot can connect to the media server as they would to an Emby server: they read the libraries' titles and people, and fill in the cast's names, biographies and photos. Turn it on under Users &amp; devices → Emby API for other apps on the web page, or Settings → Media Server → Emby API for other apps in the apps. It is off by default, requires the media server to be on, and shares the media server port (19798 / HTTPS 19799 in Core; 29798 / HTTPS 29799 when served by an app). Meta Quest doesn't have this feature.</p>
         </header>
         <div class="split">
           <div>
@@ -371,7 +371,7 @@
             <ol>
               <li>Turn on Serve the Emby API.</li>
               <li>Press New key… to make a key for each tool that connects, and choose the libraries it reads and writes (All video libraries, or some of them); with Private libraries too, private libraries are included. The key is shown only once: copy it then.</li>
-              <li>In the tool, choose Emby as the server type, then enter one of the server addresses listed on the page (the core service's addresses) and the key. For a tool that also signs a user in, the user name is the owner's name or admin, and the password is the <a href="#players">media password</a>.</li>
+              <li>In the tool, choose Emby as the server type, then enter one of the media server addresses listed on the page (the core service's address, or port 29798 when served by an app) and the key. For a tool that also signs a user in, the user name is the owner's name or admin, and the password is the <a href="#players">media password</a>.</li>
             </ol>
             <p>Each key shows when it was made and last used, and its libraries can be changed or the key removed. Recent requests lists what tools asked lately and what the server answered, to check a connection.</p>
           </div>
@@ -408,13 +408,13 @@
               <li><strong>A title</strong>: Play or Resume, the trailer, watched, favorite; the version, video, audio and subtitle; seasons and episodes; the cast; collection and links; media info. Identify…, Edit Metadata… (posters, backdrops, logos and actors' photos included), Detect media info, Generate AI subtitles, Go to Library (opens the library at this title) and Show in Files (opens the folder that holds the file, with the file selected and scrolled into view; a show and an album folder open their own folder).</li>
               <li><strong>Live updates</strong>: titles a scan finds, identifications, pictures fetched later, favorites and watched marks appear on the open page without a reload.</li>
               <li><strong>Search, Favorites and History</strong>, and pages for people, albums, artists, books, authors and series. A search from a library's page looks in that library first, with a switch to all libraries; History also lists the albums of songs played to the end. A person's page has Identify and Edit…, and an actor's titles sort and filter as a library's do.</li>
-              <li><strong>Music</strong> plays in a full player with the cover, lyrics, the queue, format badges and MusicBrainz credits; closed, it becomes a mini player at the bottom that carries on as you browse. <strong>Books</strong> open in the web interface's reader (EPUB, MOBI, AZW3, CBZ, CBR), PDF and text in the browser; the reading place is shared with the apps.</li>
+              <li><strong>Music</strong> plays in a full player with the cover, lyrics, the queue, format badges and MusicBrainz credits; closed, it becomes a mini player at the bottom that carries on as you browse. <strong>Books</strong> open in the web interface's reader (EPUB, MOBI, AZW3, CBZ, CBR), PDF and text in the browser; library book reading places and music listening progress sync with the server and the apps under the owner account.</li>
             </ul>
           </div>
           <div>
             <h3>The player</h3>
             <p>Films and music on the Media pages play in the core service's <a href="/en/web-player.html">web player</a>. The web player is a feature of its own: videos, music, disc images and CUE sheets in the file manager open in it too, with no media server needed. For what it plays, what it needs from the browser and the computer, and how it compares with the apps' player, see <a href="/en/web-player.html">the web player</a>.</p>
-            <p>Played from a library, progress and watched marks sync with the server, so your other devices and the CloudDrive2 App see them; a show's intro and ending can be skipped, and the next episode plays when one ends.</p>
+            <p>When watching, listening or reading from a media library, progress and watched marks sync with the server and CloudDrive2 Sync so Continue Watching, Continue Listening and Continue Reading stay in sync across browsers and CloudDrive2 apps; a show's intro and ending can be skipped, and the next episode plays when one ends.</p>
             <div class="note" id="chrome-secure-origin">
               <span class="note-title">Open it over HTTPS</span>
               <p>With default browser settings, WebCodecs hardware decoding requires a secure context such as HTTPS or localhost. At <code>http://&lt;LAN address&gt;</code>, 4K HEVC and similar videos with audio unsupported by native browser playback may fall back to software decoding, causing dropped frames or stuttering. Safari supports more audio formats natively and is usually unaffected by this limitation. HTTPS is recommended; alternatively, configure Chrome or Edge to treat a specific trusted LAN address as secure so these browser capabilities work over HTTP. See <a href="/en/web-player.html#chrome-secure-origin">hardware decoding in Chrome and Edge</a>.</p>
@@ -474,13 +474,13 @@
         <header class="band-head">
           <p class="eyebrow">Family</p>
           <h2 id="profiles-h">Profiles</h2>
-          <p>Under Users &amp; devices → Profiles, add a profile for each family member and child who shares these libraries. Each profile has its own progress and favorites and sees only the libraries chosen for it. The CloudDrive account itself is the owner, and the owner's code is the libraries' PIN. Up to 32 profiles.</p>
+          <p>Under Users &amp; devices → Profiles on the web page, or Settings → Media Server in a serving app, add a profile for each family member and child who shares these libraries. Each profile has its own progress and favorites and sees only the libraries chosen for it. The CloudDrive account itself is the owner, and the owner's code is the libraries' PIN. Up to 32 profiles.</p>
         </header>
         <div class="split">
           <div>
             <h3>A profile's settings</h3>
             <ul>
-              <li><strong>Name, colour or picture</strong>: the picture can be a JPEG or PNG of up to 2 MB.</li>
+              <li><strong>Name, colour or picture</strong>: uploaded profile avatars are scaled automatically to fit (up to 512 px, max 2 MB) and appear in CloudDrive2 apps as well as Emby and Jellyfin players.</li>
               <li><strong>Libraries</strong>: the libraries it sees, or All libraries (those added later too).</li>
               <li><strong>Private libraries open with the PIN</strong>: without it, the profile can't open private libraries.</li>
               <li><strong>Highest rating</strong>: no limit, G, PG, PG-13 or R, and whether to Show titles without a rating. When a device's own parental control sets a rating too, the stricter one applies.</li>
@@ -496,7 +496,7 @@
               <li>Quick Connect chooses which profile the player signs in as.</li>
             </ul>
             <h3>Progress and favorites</h3>
-            <p>A profile's progress, watched state and favorites are kept on the server, apart from the owner's, and never go into the owner's Sync progress. Removing a profile removes its progress, favorites and picture, and the devices that used it ask again.</p>
+            <p>For the owner, watching, listening and reading progress from the media server and Media web pages syncs through CloudDrive2 Sync alongside the apps. A profile's progress, watched state and favorites are kept on the server, apart from the owner's, and never go into the owner's Sync progress. Removing a profile removes its progress, favorites and picture, and the devices that used it ask again.</p>
           </div>
         </div>
       </div>
@@ -656,7 +656,7 @@
             <ul>
               <li><strong>MoviePilot and similar tools</strong>: only with the Emby API on, a tool holding a key reads and writes the titles and people of the libraries chosen for it.</li>
               <li><strong>The speech recognition and translation services you choose</strong>: only while AI subtitles are made. A remote recognition service is sent the video's sound, and a translation service the recognised text or the video's own subtitles. With whisper on the server, the sound never leaves the server.</li>
-              <li><strong>Your cloud storage</strong>: the Sync folder holds the libraries' settings, scanned data, picture packs, and the server's addresses and pairing details. With Save info and artwork beside the media on, or after Edit Metadata…, NFO files and pictures are written into the titles' folders; subtitle files made by AI subtitles are saved beside the videos.</li>
+              <li><strong>Your cloud storage</strong>: the Sync folder holds the libraries' settings, scanned data, picture packs, the owner's synced progress, and the server's addresses and pairing details. With Save info and artwork beside the media on, or after Edit Metadata…, NFO files and pictures are written into the titles' folders; subtitle files made by AI subtitles are saved beside the videos.</li>
               <li><strong>Your devices and players</strong>: see the libraries chosen for their profile, the titles' information and pictures, and the file paths and authenticated playback URLs needed to play. Third-party players never receive cloud-provider direct links.</li>
             </ul>
             <p>No file is ever deleted. The server only reads the libraries' folders; it writes only what you turned on with Save info and artwork beside the media, what you save with Edit Metadata…, the subtitle files AI subtitles make, and the files in the Sync folder.</p>

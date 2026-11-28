@@ -92,6 +92,7 @@
           <li><a class="chip chip-audio" href="#music">Music libraries</a></li>
           <li><a class="chip chip-audio" href="#books">Book libraries</a></li>
           <li><a class="chip" href="#index">Library data</a></li>
+          <li><a class="chip chip-cloud" href="#sync-modes">Two sync modes</a></li>
           <li><a class="chip chip-cloud" href="#sync">Sync across devices</a></li>
           <li><a class="chip chip-cloud" href="#sync-data">Sync scanned data</a></li>
           <li><a class="chip chip-disc" href="#private">Private libraries</a></li>
@@ -219,7 +220,7 @@
               <li><strong>Sync scanned data across devices</strong> and the picture packs: see <a href="#sync-data">Sync scanned data</a>.</li>
               <li><strong>Use a media server</strong>: this device shows the libraries of a media server on a computer or NAS and stops scanning itself; see <a href="/en/media-server.html#apps">Media server</a>.</li>
             </ul>
-            <p>Settings has three more media pages: Media Server serves the libraries this device scans to your other devices (see <a href="/en/media-server.html#app-serve">Libraries served by an app</a>), Emby / Jellyfin connects your Emby and Jellyfin servers, and <a href="/en/progress-sync.html">Sync progress</a>.</p>
+            <p>Settings has three more media pages: Media Server (serves the libraries this device scans to your other devices, and manages viewer profiles, Quick Connect and the <a href="#emby-api">Emby API</a>; see <a href="/en/media-server.html#app-serve">Libraries served by an app</a>), Emby / Jellyfin (connects your Emby and Jellyfin servers), and <a href="/en/progress-sync.html">Sync progress</a>.</p>
             <h4>Scanning &amp; storage</h4>
             <ul>
               <li><strong>Keep scanning when the app is in the background</strong>: whether scanning, identifying and detecting media info go on while you use other apps. On by default on Apple TV and Android TV, off on phones, tablets, Apple Vision Pro and Meta Quest, where they pause until you come back; on iPhone and iPad they also pause when the screen locks unless Keep Running When Locked is on. Macs and Windows PCs don't have it: work always goes on.</li>
@@ -230,7 +231,6 @@
             </ul>
             <h4>Advanced</h4>
             <ul>
-              <li><strong>Emby API for other apps</strong> (not on Meta Quest): see <a href="#emby-api">Emby API</a>.</li>
               <li><strong>Export and Import</strong>: Export Libraries… saves the libraries as one JSON file, which Import Libraries… loads on another device when sync is off. Private libraries are exported only while unlocked. Identify choices aren't exported. TVs don't have this.</li>
             </ul>
             <div class="note">
@@ -325,8 +325,8 @@
         <div class="split">
           <div>
             <h3>The NFO and artwork you have</h3>
-            <p>Version 1.2.0 reads <code>season.nfo</code> in season folders, including season names, overviews, air dates, ratings and artwork references. It also supports root-level artwork such as <code>season01-poster.jpg</code>. Show pages display the season posters together, keeping a season poster separate from the show poster even for a single-season show.</p>
-            <p>NFO files, posters, backdrops, logos and season posters written by Kodi, Emby, Jellyfin, tinyMediaManager and similar tools are read; on rescan or refresh, edited NFO files and updated <code>.actors</code> portraits are reread even when the folder modification time has not changed. When an NFO has a TMDB or IMDb id, the entry is fetched by that id and nothing is searched.</p>
+            <p>Version 1.2.0 reads <code>season.nfo</code> in season folders, including season names, overviews, air dates, ratings and artwork references. It also supports root-level artwork such as <code>season01-poster.jpg</code>. Multi-season show pages display the Seasons poster row together; single-season shows keep the season header, overview/tags, seasonal backdrop and episode list without a redundant single-season poster row.</p>
+            <p>NFO files, posters, backdrops, logos and season posters (including JPEG XL and AVIF images) written by Kodi, Emby, Jellyfin, tinyMediaManager and similar tools are read; on rescan or refresh, edited NFO files and updated <code>.actors</code> portraits are reread even when the folder modification time has not changed. When an NFO has a TMDB or IMDb id, the entry is fetched by that id and nothing is searched.</p>
             <p>The NFO and artwork in the folder come first, and TMDB fills only what they leave out; with the library's Prefer online info on, it is the other way round. What you save with Edit metadata… always comes first.</p>
           </div>
           <div>
@@ -784,7 +784,7 @@ tv:
           </div>
           <div>
             <h3>Covers</h3>
-            <p>A picture with the book's name or Calibre's cover.jpg, then a picture in the folder, then the cover inside the book, then Open Library. With none, a cover with the title and author is drawn.</p>
+            <p>A picture with the book's name or Calibre's cover.jpg, then a picture in the folder, then the cover inside the book, then Open Library (supporting JPEG, PNG, WebP, JPEG XL (JXL) and AVIF artwork and embedded covers). With none, a cover with the title and author is drawn.</p>
             <h3>Reading and Open Library</h3>
             <ul>
               <li>Home shows the books you are reading first; books can be marked Read or Unread (showing a checkmark badge). Reading positions and read state sync across devices with <a href="/en/progress-sync.html">progress sync</a>.</li>
@@ -867,6 +867,34 @@ tv:
           <h2 id="sync-h">Sync libraries across devices</h2>
           <p>Create a library or choose an identification on one device, and your other devices get the same. Turn on Settings → Media Libraries → Sync → Sync libraries across devices. It is an App Pro feature, off by default, and uses the same CloudDrive2 Sync folder as <a href="/en/progress-sync.html">progress sync</a>: whichever you turn on first picks the storage, and the other uses it without asking. We suggest a storage account other than the one that holds your media files; see <a href="#avoid-limits">Keep the cloud from limiting your account</a>. The data stays in your own cloud storage and never passes through CloudDrive's servers.</p>
         </header>
+        <div id="sync-modes">
+          <h3>Two sync modes</h3>
+          <p>CloudDrive2 offers two ways to keep your media libraries aligned across devices: syncing through a CloudDrive2 Sync folder in your cloud storage, or connecting client apps directly to a centralized media server.</p>
+          <div class="table-scroll">
+            <table class="matrix-table">
+              <thead>
+                <tr><th scope="col">Mode</th><th scope="col">How &amp; when it syncs</th><th scope="col">Highlights &amp; requirements</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Sync through cloud storage folder (CloudDrive2 Sync)</th>
+                  <td>Automatically checks the sync folder every 10 minutes; tapping the Refresh button on Home, a Library page, or a Detail page forces an immediate sync.</td>
+                  <td>Data stays in your own cloud storage and each device keeps a local library; requires no public IP address, router port forwarding, or reverse proxy, and works anywhere.</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/en/media-server.html#apps">Connect to a media server</a></th>
+                  <td>Syncs immediately — every client reads directly from one centralized media server on a computer or NAS, so new titles, edits, identifications, and watch progress appear at once.</td>
+                  <td>Centralized scanning and artwork storage keep client apps light; requires client devices to be able to reach the server directly.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <span class="note-title">How to choose between the two modes</span>
+            <p><strong>All clients are on your LAN (home or office network)</strong>: a centralized <strong>media server</strong> on an always-on computer or NAS is the best choice — every client sees changes immediately without duplicating artwork caches.</p>
+            <p><strong>Away from home, slow connection back home, or no public IP address / unable to configure router port forwarding or a reverse proxy</strong>: <strong>syncing through a cloud storage folder</strong> is the only choice (see <a href="/en/media-server.html#away">Using a media server away from home</a> for what remote access requires).</p>
+          </div>
+        </div>
         <div class="split">
           <div>
             <h3>What syncs</h3>
@@ -899,7 +927,7 @@ tv:
             <h3>How changes merge</h3>
             <p>Each setting merges on its own, and the latest change wins; your choice always outranks an automatic match. A deleted library never comes back. Files written by a newer version of the app are skipped, with a prompt to update.</p>
             <h3>When it syncs</h3>
-            <p>A device reads when the app starts, comes back to the front, or opens a library, and uploads a change within seconds. When the storage limits requests, it waits at least 15 minutes before trying again. On storage with a recycle bin, replaced files go to the bin; see <a href="/en/progress-sync.html#providers">storage differences</a>.</p>
+            <p>A device reads when the app starts, comes back to the front, or opens a library, checks automatically every 10 minutes, and uploads a change within seconds; tapping the Refresh button on Home, a Library page, or a Detail page forces an immediate sync from the sync folder. When the storage limits requests, it waits at least 15 minutes before trying again. On storage with a recycle bin, replaced files go to the bin; see <a href="/en/progress-sync.html#providers">storage differences</a>.</p>
           </div>
         </div>
         <div class="note">
@@ -946,7 +974,7 @@ tv:
             </div>
             <p>Each device writes only its own compressed files. About 18 MB for 24,000 titles.</p>
             <h3>When it syncs</h3>
-            <p>A device reads when the app starts and when it comes back to the front after 10 minutes or more, and writes when a scan or a lookup pass ends with something new. Packs and pictures wait for Wi-Fi or Ethernet unless Sync over mobile data is on.</p>
+            <p>A device checks automatically every 10 minutes (as well as when starting or returning to the front; tapping the Refresh button forces an immediate sync), and writes when a scan or a lookup pass ends with something new. Packs and pictures wait for Wi-Fi or Ethernet unless Sync over mobile data is on.</p>
             <h3>Turning it off</h3>
             <p>What was taken in stays on the device. You can also delete this device's packs and picture files from the storage.</p>
           </div>
@@ -1055,16 +1083,15 @@ tv:
         <header class="band-head">
           <p class="eyebrow">Other apps</p>
           <h2 id="emby-api-h">Emby API for other apps</h2>
-          <p>CloudDrive2 on a Mac, iPhone, iPad, Apple TV, Apple Vision Pro, Android phone or TV, or Windows PC can serve an Emby-compatible API, so tools such as MoviePilot connect to your libraries as they would to an Emby server: they read the titles and people, and fill in the cast's names, biographies and photos. Turn it on under Settings → Media Libraries → Advanced → Emby API for other apps; it is off by default. Meta Quest doesn't have it. The <a href="/en/media-server.html#emby-api">media server</a> on a computer or NAS can serve it too, so no device has to keep the app open.</p>
+          <p>CloudDrive2 on a Mac, iPhone, iPad, Apple TV, Apple Vision Pro, Android phone or TV, or Windows PC can serve an Emby-compatible API, so tools such as MoviePilot connect to your libraries as they would to an Emby server: they read the titles and people, and fill in the cast's names, biographies and photos. Turn it on under Settings → Media Server → Emby API for other apps (requires Media Server to be turned on); it is off by default. Meta Quest doesn't have it. The <a href="/en/media-server.html#emby-api">media server</a> on a computer or NAS serves it on the same pattern, so no device has to keep the app open.</p>
         </header>
         <div class="split">
           <div>
             <h3>Settings</h3>
             <ul>
-              <li><strong>Port</strong>: 29801 by default. On iPhone, iPad and Apple Vision Pro it runs only while the app is on the screen.</li>
-              <li><strong>This device only</strong>: only apps on this device can connect; when off, apps on your local network can.</li>
+              <li><strong>Port</strong>: shares the Media Server port (29798 by default in apps, or 29799 with HTTPS; 19798 by default in Core, or 19799 with HTTPS). On iPhone, iPad, Apple TV and Apple Vision Pro it runs only while the app is on the screen.</li>
               <li><strong>API keys</strong>: make one for each app that connects, and choose the libraries it reaches. Private libraries are reached only when "Private libraries too" was chosen after unlocking with the PIN.</li>
-              <li>In MoviePilot, choose Emby as the server type, then enter the address and a key.</li>
+              <li>In MoviePilot, choose Emby as the server type, then enter an address listed on the page and a key.</li>
             </ul>
           </div>
           <div>
@@ -1078,7 +1105,7 @@ tv:
             </ul>
             <div class="note">
               <span class="note-title">Security</span>
-              <p>The API uses plain HTTP on your local network, so keep the keys safe. It reaches only the titles and people in your libraries, never your files or your account.</p>
+              <p>The API uses the media server's HTTP or HTTPS address, so keep the keys safe. It reaches only the titles and people in your libraries, never your files or your account.</p>
             </div>
           </div>
         </div>

@@ -92,6 +92,7 @@
           <li><a class="chip chip-audio" href="#music">音乐库</a></li>
           <li><a class="chip chip-audio" href="#books">图书库</a></li>
           <li><a class="chip" href="#index">媒体库数据</a></li>
+          <li><a class="chip chip-cloud" href="#sync-modes">两种同步方式</a></li>
           <li><a class="chip chip-cloud" href="#sync">跨设备同步</a></li>
           <li><a class="chip chip-cloud" href="#sync-data">同步扫描数据</a></li>
           <li><a class="chip chip-disc" href="#private">私密媒体库</a></li>
@@ -219,7 +220,7 @@
               <li><strong>跨设备同步扫描数据</strong>和图片包：见<a href="#sync-data">同步扫描数据</a>。</li>
               <li><strong>连接媒体服务器</strong>：让这台设备直接显示电脑或 NAS 上媒体服务器的媒体库，不再自己扫描，见<a href="/media-server.html#apps">媒体服务器</a>。</li>
             </ul>
-            <p>「设置」中与媒体有关的页面还有三个：「媒体服务器」把这台设备自己扫描的媒体库提供给其他设备（见<a href="/media-server.html#app-serve">由应用提供媒体库</a>），「Emby / Jellyfin」连接你的 Emby 和 Jellyfin 服务器，以及<a href="/progress-sync.html">「同步进度」</a>。</p>
+            <p>「设置」中与媒体有关的页面还有三个：「媒体服务器」（将这台设备的媒体库提供给其他设备，管理观看用户、快速连接和 <a href="#emby-api">Emby 兼容接口</a>，见<a href="/media-server.html#app-serve">由应用提供媒体库</a>）、「Emby / Jellyfin」连接你的 Emby 和 Jellyfin 服务器，以及<a href="/progress-sync.html">「同步进度」</a>。</p>
             <h4>扫描与存储</h4>
             <ul>
               <li><strong>应用在后台时继续扫描</strong>：使用其他应用时，扫描、识别和检测媒体信息是否继续。Apple TV 和 Android TV 上默认开启，手机、平板、Apple Vision Pro 和 Meta Quest 上默认关闭，关闭时回到应用后继续；iPhone 和 iPad 锁屏后会暂停，除非打开了锁屏后继续运行。Mac 和 Windows 上没有这一项，一直进行。</li>
@@ -230,7 +231,6 @@
             </ul>
             <h4>高级</h4>
             <ul>
-              <li><strong>Emby 兼容接口</strong>（Meta Quest 没有）：见<a href="#emby-api">Emby 兼容接口</a>。</li>
               <li><strong>导出与导入</strong>：「导出媒体库…」把媒体库保存为一个 JSON 文件；不使用同步时，可以在另一台设备上用「导入媒体库…」导入。私密媒体库只在解锁时导出。手动识别的结果不导出。电视上没有这一项。</li>
             </ul>
             <div class="note">
@@ -325,8 +325,8 @@
         <div class="split">
           <div>
             <h3>已有的 NFO 和图片</h3>
-            <p>1.2.0 读取各季文件夹中的 <code>season.nfo</code>，包括季名、简介、播出日期、评分和图片引用；也支持剧集根目录中的 <code>season01-poster.jpg</code> 等季海报。剧集详情页集中显示各季海报，只有一季时也保留季海报，与整部剧的海报分别显示。</p>
-            <p>Kodi、Emby、Jellyfin、tinyMediaManager 等工具写入的 NFO、海报、背景图、标志和季海报都会读取；重新扫描或刷新时，即使文件夹修改时间未变，也会重新读取内容有更新的 NFO 和 <code>.actors</code> 演员头像。NFO 中有 TMDB 或 IMDb 编号时，按编号直接获取，不再搜索。</p>
+            <p>1.2.0 读取各季文件夹中的 <code>season.nfo</code>，包括季名、简介、播出日期、评分和图片引用；也支持剧集根目录中的 <code>season01-poster.jpg</code> 等季海报。拥有多季的剧集在详情页集中显示各季海报；只有一季时直接保留季头部信息、简介标签、季背景图与分集列表，不重复显示单季海报栏。</p>
+            <p>Kodi、Emby、Jellyfin、tinyMediaManager 等工具写入的 NFO、海报、背景图、标志和季海报（包括 JPEG XL 和 AVIF 格式的图片）都会读取；重新扫描或刷新时，即使文件夹修改时间未变，也会重新读取内容有更新的 NFO 和 <code>.actors</code> 演员头像。NFO 中有 TMDB 或 IMDb 编号时，按编号直接获取，不再搜索。</p>
             <p>文件夹中的 NFO 和图片优先显示，TMDB 只补充缺少的部分；媒体库打开「优先使用在线信息」时相反。你用「编辑元数据…」保存的内容总是优先。</p>
           </div>
           <div>
@@ -784,7 +784,7 @@ tv:
           </div>
           <div>
             <h3>封面</h3>
-            <p>依次使用同名图片或 Calibre 的 cover.jpg、文件夹中的图片、书中的封面、Open Library 的封面；都没有时，生成一张带书名和作者的封面。</p>
+            <p>依次使用同名图片或 Calibre 的 cover.jpg、文件夹中的图片、书中的封面、Open Library 的封面，均支持 JPEG、PNG、WebP、JPEG XL（JXL）和 AVIF 格式的图片与内嵌封面；都没有时，生成一张带书名和作者的封面。</p>
             <h3>阅读和 Open Library</h3>
             <ul>
               <li>首页先显示正在读的书；详情页和列表中可标记「已读 / 未读」（带已读对勾角标）。阅读位置和已读状态可以通过<a href="/progress-sync.html">同步播放进度</a>在设备之间同步。</li>
@@ -867,6 +867,34 @@ tv:
           <h2 id="sync-h">跨设备同步媒体库</h2>
           <p>在一台设备上创建媒体库、选择识别结果，其他设备自动得到同样的媒体库。打开「设置 → 媒体库 → 同步 → 跨设备同步媒体库」。这是 App Pro 功能，默认关闭，与<a href="/progress-sync.html">同步播放进度</a>使用同一个「CloudDrive2 Sync」文件夹：先开启的那个选择云盘，另一个直接使用，不再询问。建议选择与媒体文件不同的网盘账号，见<a href="#avoid-limits">避免网盘限制账号</a>。数据保存在你自己的云盘中，不经过 CloudDrive 的服务器。</p>
         </header>
+        <div id="sync-modes">
+          <h3>两种同步方式</h3>
+          <p>CloudDrive2 提供两种让多台设备保持媒体库一致的方式：通过云盘中的「CloudDrive2 Sync」文件夹同步，或直接连接一台中心媒体服务器。</p>
+          <div class="table-scroll">
+            <table class="matrix-table">
+              <thead>
+                <tr><th scope="col">方式</th><th scope="col">同步机制与时机</th><th scope="col">特点与前提</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">通过云盘文件夹同步（CloudDrive2 Sync）</th>
+                  <td>每 10 分钟自动检查一次同步文件夹中的更新；在首页、媒体库或详情页点「刷新」按钮可强制立即同步。</td>
+                  <td>数据保存在你自己的云盘中，每台设备独立运行本地媒体库；不需要公网 IP、路由器端口转发或反向代理，随时随地都能使用。</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="/media-server.html#apps">连接媒体服务器</a></th>
+                  <td>立即同步——所有客户端直接连接同一台电脑或 NAS 上的媒体服务器，新增影片、编辑、识别结果和观看进度即时可见，无需等待。</td>
+                  <td>集中扫描并保存图片，客户端轻量、省空间；需要客户端能够直接访问该服务器。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <span class="note-title">如何选择这两种模式</span>
+            <p><strong>所有客户端都在同一局域网</strong>（例如家庭或办公室内网）：以一台常开的电脑或 NAS 运行中心<strong>媒体服务器</strong>是最佳选择，所有设备直接连接它，改动立即同步，也不需要在每台设备上重复缓存图片。</p>
+            <p><strong>出门在外、连回家的网络较慢，或没有公网 IP、无法在路由器上设置端口转发或反向代理</strong>：<strong>通过云盘文件夹同步</strong>是唯一选择（可参考<a href="/media-server.html#away">出门在外使用媒体服务器</a>了解远程访问所需条件）。</p>
+          </div>
+        </div>
         <div class="split">
           <div>
             <h3>同步的内容</h3>
@@ -899,7 +927,7 @@ tv:
             <h3>如何合并</h3>
             <p>每一项设置单独合并，以最后修改的为准；你的选择总是优先于自动识别的结果。删除的媒体库不会再出现。较新版本应用写入的文件会被跳过，并提示更新应用。</p>
             <h3>什么时候同步</h3>
-            <p>应用启动、回到前台和打开媒体库时读取，修改后几秒内上传。云盘限制请求频率时，至少等待 15 分钟再试。在有回收站的云盘上，被替换的旧文件会进入回收站，见<a href="/progress-sync.html#providers">不同云盘的差别</a>。</p>
+            <p>应用启动、回到前台和打开媒体库时读取，运行时每 10 分钟自动检查一次，修改后几秒内上传；在媒体库首页、媒体库或详情页点「刷新」按钮会强制立即同步，从同步文件夹取回最新的进度和媒体库变更。云盘限制请求频率时，至少等待 15 分钟再试。在有回收站的云盘上，被替换的旧文件会进入回收站，见<a href="/progress-sync.html#providers">不同云盘的差别</a>。</p>
           </div>
         </div>
         <div class="note">
@@ -946,7 +974,7 @@ tv:
             </div>
             <p>每台设备只写自己的压缩文件。约 2.4 万个影视需要 18 MB。</p>
             <h3>什么时候同步</h3>
-            <p>应用启动时、回到前台超过 10 分钟时读取；一次扫描或一轮在线查找有新内容时写入。数据包和图片等到连上 Wi-Fi 或有线网络再同步，除非打开「使用移动数据同步」。</p>
+            <p>应用启动、回到前台或运行中每 10 分钟自动检查一次同步文件夹中的新数据包（点「刷新」按钮可强制立即同步）；一次扫描或一轮在线查找有新内容时写入。数据包和图片等到连上 Wi-Fi 或有线网络再同步，除非打开「使用移动数据同步」。</p>
             <h3>关闭同步</h3>
             <p>已取入的内容保留在这台设备上。也可以同时从云盘删除这台设备的数据包和图片文件。</p>
           </div>
@@ -1055,16 +1083,15 @@ tv:
         <header class="band-head">
           <p class="eyebrow">其他应用</p>
           <h2 id="emby-api-h">Emby 兼容接口</h2>
-          <p>Mac、iPhone、iPad、Apple TV、Apple Vision Pro、Android 手机和电视、Windows 电脑上的 CloudDrive2 可以提供 Emby 兼容接口，让 MoviePilot 等工具像连接 Emby 服务器一样连接媒体库，读取其中的影片和人物，并补全演员的名字、简介和头像。在「设置 → 媒体库 → 高级 → Emby 兼容接口」中打开，默认关闭。Meta Quest 上没有这个功能。电脑或 NAS 上的<a href="/media-server.html#emby-api">媒体服务器</a>也可以提供这个接口，不需要哪台设备一直开着应用。</p>
+          <p>Mac、iPhone、iPad、Apple TV、Apple Vision Pro、Android 手机和电视、Windows 电脑上的 CloudDrive2 可以提供 Emby 兼容接口，让 MoviePilot 等工具像连接 Emby 服务器一样连接媒体库，读取其中的影片和人物，并补全演员的名字、简介和头像。在「设置 → 媒体服务器 → Emby 兼容接口」中打开（需先开启媒体服务器），默认关闭。Meta Quest 上没有这个功能。电脑或 NAS 上的<a href="/media-server.html#emby-api">媒体服务器</a>也可以提供这个接口，不需要哪台设备一直开着应用。</p>
         </header>
         <div class="split">
           <div>
             <h3>设置</h3>
             <ul>
-              <li><strong>端口</strong>：默认 29801。iPhone、iPad 和 Apple Vision Pro 上只在应用显示在屏幕上时运行。</li>
-              <li><strong>仅限本机</strong>：只有这台设备上的应用可以连接；关闭时局域网内的应用都可以连接。</li>
+              <li><strong>端口</strong>：与媒体服务器共用端口（应用端默认 29798，开启 HTTPS 时为 29799；核心服务默认 19798，开启 HTTPS 时为 19799）。iPhone、iPad、Apple TV 和 Apple Vision Pro 上只在应用显示在屏幕上时运行。</li>
               <li><strong>API 密钥</strong>：为每个要连接的应用生成一个，并选择它可以访问的媒体库。私密媒体库只有在用 PIN 解锁后选择「包括隐私库」才能访问。</li>
-              <li>在 MoviePilot 中，服务器类型请选择 Emby，再填入地址和密钥。</li>
+              <li>在 MoviePilot 中，服务器类型请选择 Emby，再填入页面列出的地址和密钥。</li>
             </ul>
           </div>
           <div>
@@ -1078,7 +1105,7 @@ tv:
             </ul>
             <div class="note">
               <span class="note-title">安全</span>
-              <p>接口在局域网内使用普通 HTTP，请妥善保管密钥。通过它只能访问媒体库中的影片和人物，无法访问你的文件和账号。</p>
+              <p>接口使用媒体服务器的 HTTP 或 HTTPS 地址访问，请妥善保管密钥。通过它只能访问媒体库中的影片和人物，无法访问你的文件和账号。</p>
             </div>
           </div>
         </div>

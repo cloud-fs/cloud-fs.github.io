@@ -106,10 +106,10 @@
           <p>以下为 1.2.0 新增功能。连接媒体服务器时，请使用 CloudDrive2 App 1.2.0 及以上版本，并将服务器升级到 1.2.0 或更新版本。<a href="/download.html">前往下载</a>。</p>
         </header>
         <ul class="card-grid card-grid-2">
-          <li><a class="card" href="/media-server.html"><h3>连接媒体服务器</h3><p>由电脑或 NAS 统一扫描电影、剧集、音乐和图书，应用通过配对连接，使用观看用户、收藏和继续播放。也可以在应用中开启媒体服务器，提供本机整理的媒体库。</p></a></li>
-          <li><a class="card" href="/media-library.html"><h3>媒体库浏览与资料</h3><p>按视频、HDR、音频及字幕条件筛选，支持媒体库多选、上下文菜单、人物页相关作品、本地季 NFO 与各季海报（单季剧集也保留季海报）；音轨和字幕选择随标题同步。</p></a></li>
+          <li><a class="card" href="/media-server.html"><h3>连接媒体服务器</h3><p>由电脑或 NAS 统一扫描电影、剧集、音乐和图书，应用通过配对连接，使用观看用户、收藏和继续播放。也可以在应用中开启媒体服务器，提供本机整理的媒体库并管理观看用户与头像、媒体密码、快速连接和同端口 Emby 兼容接口。</p></a></li>
+          <li><a class="card" href="/media-library.html"><h3>媒体库浏览与资料</h3><p>按视频、HDR、音频及字幕条件筛选，支持媒体库多选、上下文菜单、人物页相关作品、本地季 NFO 与各季海报；音轨和字幕选择随标题同步。</p></a></li>
           <li><a class="card" href="/ai-translation.html#server-background"><h3>后台 AI 字幕</h3><p>为影片、单集或整季提交字幕生成与翻译任务，在「任务 → AI 字幕」中查看本机与媒体服务器队列、耗时、暂停、继续及调整等待顺序。</p></a></li>
-          <li><div class="card"><h3>沉浸式音频、杜比视界与阅读器</h3><p>原生杜比视界模式下支持 Profile 7 FEL 增强层合成，并全面提升 P5 / P7 / P8 / P8.4 的 RPU 动态元数据响应准确性；TrueHD Atmos 与 DTS:X 解码为 12 声道 7.1.4 PCM；视频增加 A–B 循环、音视频轨选择和总时长/剩余时间切换；宽屏音频播放器集中显示歌词、队列和专辑信息，支持大型 PGS 字幕流式加载、CBR 漫画与 JPEG XL 图片。</p></div></li>
+          <li><div class="card"><h3>沉浸式音频、杜比视界与阅读器</h3><p>原生杜比视界模式下支持 Profile 7 FEL 增强层合成，并全面提升 P5 / P7 / P8 / P8.4 的 RPU 动态元数据响应准确性；在支持的型号上提供 8K HEVC 与 8K AV1 硬件加速解码，TrueHD Atmos 与 DTS:X 解码为 12 声道 7.1.4 PCM；视频增加 A–B 循环、音视频轨选择和总时长/剩余时间切换；宽屏音频播放器集中显示歌词、队列和专辑信息，支持大型 PGS 字幕流式加载、CBR 漫画、JPEG XL 与 AVIF（含动图）图片。</p></div></li>
           <li><div class="card"><h3>遥控器与 VoiceOver</h3><p>更新视频、音乐和迷你播放器的遥控器操作，返回上级目录时恢复原本焦点的文件夹。音乐可显示较大的时间信息；VoiceOver 更完整地朗读标题、剧集与观看状态。</p></div></li>
           <li><a class="card" href="/accessibility.html"><h3>无障碍操作</h3><p>改进媒体标题、筛选和播放控件的键盘与读屏操作；如遇到操作障碍，欢迎反馈设备、系统版本和读屏软件。</p></a></li>
         </ul>
@@ -158,7 +158,7 @@
         <div class="feature-row">
           <div class="feature-text">
             <h3>影院级播放与蓝光原盘</h3>
-            <p>在支持的 Apple TV 机型上提供 H.264、H.265/HEVC 与 AV1 硬件加速解码，支持 HDR10、HDR10+ 输出信号与原生杜比视界——
+            <p>在支持的 Apple TV 机型上提供 H.264、H.265/HEVC（最高 8K）与 AV1（最高 8K）硬件加速解码，支持 HDR10、HDR10+ 输出信号与原生杜比视界——
                包括原生杜比视界模式下的 Profile 7 蓝光内容（含完整增强层 FEL）输出，以及 P5 / P7 / P8 / P8.4 逐场景准确的 RPU 动态元数据响应。帧率匹配（含 23.976 Hz 等小数帧率）消除画面抖动，进度条带缩略图预览，看到一半退出后可以断点续播。</p>
             <p class="chip-note">Profile 7 的碟片带两层画面。CloudDrive2 两层都读，并在 Apple TV 原生杜比视界模式下将完整增强层（FEL）与高精度 RPU 动态元数据实时合成进最终画面——放出来就是完整的双层杜比视界，既不会只剩基础层，也不会退回 HDR10。</p>
             <p>蓝光 ISO 直接从云存储播放，并进入原生的原盘菜单：场景选择、遥控器上的彩色快捷键、菜单内音轨与字幕设置，以及 2D+3D 合装碟。</p>
@@ -363,9 +363,9 @@
           <h2 id="get-h">如何安装</h2>
         </header>
         <ul class="store-badges">
-          <li><a class="store-badge" href="https://apps.apple.com/cn/app/id6760897168" rel="noopener">
+          <li><a class="store-badge" href="https://apps.apple.com/app/id6760897168" rel="noopener">
             <i class="fa-brands fa-app-store-ios" aria-hidden="true"></i>
-            <span><b>App Store</b><span>已上架</span></span>
+            <span><b>App Store</b><span>已上架（中国大陆区备案审核中）</span></span>
           </a></li>
           <li><a class="store-badge" href="/download.html">
             <i class="fa-solid fa-download" aria-hidden="true"></i>
