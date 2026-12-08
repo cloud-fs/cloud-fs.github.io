@@ -101,16 +101,18 @@
     <section class="band band-alt" id="new-120" aria-labelledby="new-120-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">1.2.0</p>
-          <h2 id="new-120-h">1.2.0 的新增功能</h2>
-          <p>以下为 1.2.0 新增功能。连接媒体服务器时，请使用 CloudDrive2 App 1.2.0 及以上版本，并将服务器升级到 1.2.0 或更新版本。<a href="/download.html">前往下载</a>。</p>
+          <p class="eyebrow">1.2.2 · 1.2.0</p>
+          <h2 id="new-120-h">1.2.2 与 1.2.0 的新增功能</h2>
+          <p>1.2.2 新增相册媒体库、音乐播放列表、全平台双字幕与 HDR 字幕开关、中文拼音首字母搜索、聆听室歌单与文件夹货架、HTTP/3（QUIC）支持、内置 Web 服务器设置，以及按媒体库暂停后台处理与侧边栏实时进度；同时列出 1.2.0 的核心升级。媒体服务器基础功能需要 1.2.0 及以上，1.2.2 新增功能需要应用与服务器均升级到 1.2.2 及以上。<a href="/download.html">前往下载</a>。</p>
         </header>
         <ul class="card-grid card-grid-2">
-          <li><a class="card" href="/media-server.html"><h3>连接媒体服务器</h3><p>由电脑或 NAS 统一扫描电影、剧集、音乐和图书，应用通过配对连接，使用观看用户、收藏和继续播放。也可以在应用中开启媒体服务器，提供本机整理的媒体库并管理观看用户与头像、媒体密码、快速连接和同端口 Emby 兼容接口。</p></a></li>
-          <li><a class="card" href="/media-library.html"><h3>媒体库浏览与资料</h3><p>按视频、HDR、音频、SACD 及字幕条件筛选，支持媒体库多选、上下文菜单、人物页相关作品、本地季 NFO 与各季海报；音轨和字幕选择随标题同步。</p></a></li>
-          <li><a class="card" href="/ai-translation.html#server-background"><h3>后台 AI 字幕</h3><p>为影片、单集或整季提交字幕生成与翻译任务，在「任务 → AI 字幕」中切换查看本机与媒体服务器队列、耗时、暂停、继续及调整等待顺序。</p></a></li>
-          <li><div class="card"><h3>播放器与阅读器</h3><p>完善杜比视界 P7 / P8 播放，全面提升 P5 / P7 / P8 / P8.4 逐场景 RPU 动态元数据响应准确性；视频支持 A–B 循环、视频轨切换、大型 PGS 字幕流式加载与总时长/剩余时间切换；支持 SACD 多声道曲目、CBR 漫画、JPEG XL 与 AVIF（含动图）图片。</p></div></li>
-          <li><div class="card"><h3>音乐聆听室与家庭影院</h3><p>在聆听室中浏览专辑、歌词、队列和音乐信息。家庭影院使用房间扬声器播放声音，字幕与屏幕保持对齐；沉浸式控制面板和弹出菜单更便于操作。</p></div></li>
+          <li><a class="card" href="/media-library.html#photos"><h3>相册媒体库（1.2.2 起）</h3><p>支持 18 种常见图片、29 种相机 RAW、RAW+JPG 配对（全分辨率查看与下载优先配对 JPG）、实况照片与可选家庭视频，提供时间轴、聚类地图（详情点击小地图直达定位）、支持排序与筛选的本地 AI 人物与物体识别、多选 EXIF 筛选和文件夹视图，支持沉浸查看器内直接播放家庭视频并可按相册设定默认显示人脸框。</p></a></li>
+          <li><a class="card" href="/media-library.html#music-playlists"><h3>音乐播放列表与聆听室（1.2.2 起）</h3><p>内置「喜欢的歌曲」、跨音乐库同步的自定义播放列表与外部 .m3u / .m3u8 播放列表，带四宫格封面拼图、单曲缩略图、队列另存为播放列表，以及继续收听和历史同步；Vision Pro 聆听室新增歌单与文件夹货架（带 2×2 拼图封面）。</p></a></li>
+          <li><a class="card" href="/features.html#http3"><h3>HTTP/3（QUIC）与内置 Web 服务器（1.2.2 起）</h3><p>连接 1.2.2+ 媒体服务器（含局域网内置 HTTPS 媒体服务器、不可达时自动回退纯文本 HTTP）、远程 CloudDrive 或已开启 HTTP/3 的反向代理时自动协商 HTTP/3；可在「设置 → Web 服务器」中配置本机 HTTPS 与 29799/UDP HTTP/3。</p></a></li>
+          <li><a class="card" href="/media-server.html"><h3>连接媒体服务器（1.2.0 起）</h3><p>由电脑或 NAS 统一扫描电影、剧集、混合、音乐、图书和相册（1.2.2 起）六种媒体库，应用通过配对连接，使用观看用户、收藏、播放列表和继续播放。也可以在应用中开启媒体服务器，提供本机整理的媒体库并管理观看用户与头像、媒体密码、快速连接和同端口 Emby 兼容接口。</p></a></li>
+          <li><a class="card" href="/media-library.html"><h3>媒体库浏览与管理</h3><p>1.2.2 起支持中文拼音首字母搜索（如输入 SZSS）、电影合集与分季多版本切换（跨版本共享单集进度）、同类型媒体库关联目录、实时筛选即时生效、按媒体库暂停或恢复后台处理并在侧边栏实时显示进度；音轨和双字幕选择随标题同步。</p></a></li>
+          <li><a class="card" href="/ai-translation.html#server-background"><h3>后台 AI 字幕、Apple 智能与回传</h3><p>为影片、单集或整季提交字幕生成与翻译任务，在「任务 → AI 字幕」中切换查看本机与媒体服务器队列、耗时、暂停、继续及调整等待顺序；1.2.2 起在连接媒体服务器时可选「在本设备翻译」并使用 Apple 智能完成后自动回传服务器。</p></a></li>
+          <li><div class="card"><h3>播放器、双字幕、HDR 字幕与家庭影院</h3><p>加快高码率 UHD、杜比视界与蓝光 ISO 起播定位速度，完善杜比视界 P5 / P7（FEL）/ P8 / P8.4 逐场景 RPU 动态元数据与边框纯黑掩蔽；新增主/副双字幕同屏（SRT/ASS/PGS 及原盘内嵌字幕、一键互换、独立延迟）与全局/播放器内「HDR 字幕」开关；支持 A–B 循环、视频轨切换、大型 PGS 流式加载、SACD 多声道、CBR、JPEG XL 与 AVIF；房间面板支持透视拖拽与无失真音乐回放。</p></div></li>
           <li><a class="card" href="/accessibility.html"><h3>无障碍操作</h3><p>改进媒体标题、筛选和播放控件的键盘与读屏操作；如遇到操作障碍，欢迎反馈设备、系统版本和读屏软件。</p></a></li>
         </ul>
         <p class="chip-note">连接服务器需要 App Pro；向其他设备提供本机媒体库需要 App Pro 和支持媒体服务器的核心会员（月费、年费或完整版终身会员，轻享终身会员不含）。提供服务的设备需要保持运行，后台持续运行能力取决于操作系统。 <a href="/pricing.html#media-server-h">会员要求</a></p>
@@ -175,12 +177,11 @@
         <div class="feature-row">
           <div class="feature-text">
             <h3>AI 字幕翻译</h3>
-            <p>为任何视频生成翻译字幕：优先翻译已有字幕轨（包括通过端侧 OCR 识别的 PGS 图形字幕），没有字幕时才回退到语音识别。可以使用 Apple 的端侧翻译模型——免费，音频也不出设备——
-               也可以接入你自己的 API。</p>
+            <p>为任何视频生成翻译字幕：优先翻译已有字幕轨（包括通过端侧 OCR 识别的 PGS 图形字幕），没有字幕时才回退到语音识别。在 visionOS 26 及以上系统上可使用 Apple 设备端语音识别与 Apple 智能端侧翻译——免费，且音频和文本均保留在设备端——也可以接入你自己的 API。</p>
             <p>生成的字幕保存在视频旁边，换台设备就能直接复用；在沉浸模式下同样跟随视线呈现。</p>
             <p><a class="arrow-link" href="/ai-translation.html">AI 字幕翻译的完整说明</a></p>
             <ul class="chips">
-              <li><span class="chip chip-subs">Apple 端侧模型</span></li>
+              <li><span class="chip chip-subs">Apple 智能（端侧）</span></li>
               <li><span class="chip chip-subs">PGS OCR</span></li>
               <li><span class="chip chip-subs">字幕存档复用</span></li>
             </ul>
@@ -236,25 +237,25 @@
     <section class="band band-alt" id="media-library" aria-labelledby="library-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">媒体库 · 应用 1.1.3 起</p>
-          <h2 id="library-h">把云盘中的影片整理成媒体库</h2>
-          <p>选择云盘中的文件夹，应用把其中的电影、剧集、音乐和图书整理成带海报、简介和演员的媒体库，不需要另外搭建 Emby、Jellyfin 或 Plex 服务器。媒体库是 App Pro 功能。</p>
+          <p class="eyebrow">媒体库 · 应用 1.1.3 起（相册与音乐播放列表 1.2.2 起）</p>
+          <h2 id="library-h">把云盘中的影片、音乐、图书与照片整理成媒体库</h2>
+          <p>选择云盘中的文件夹，应用把其中的电影、剧集、音乐、图书和照片整理成带海报、简介、播放列表、地图与人物的媒体库，不需要另外搭建 Emby、Jellyfin 或 Plex 服务器。媒体库是 App Pro 功能。</p>
         </header>
         <ul class="card-grid">
           <li><div class="card">
             <i class="fa-solid fa-film card-icon" aria-hidden="true"></i>
-            <h3>五种媒体库</h3>
-            <p>电影、剧集、混合、音乐和图书。首页显示精选、继续观看、接下来和每个媒体库最新的内容；在「设置 → 界面」中选择「影视」，应用启动后直接显示媒体库。</p>
+            <h3>六种媒体库</h3>
+            <p>电影、剧集、混合、音乐（含播放列表）、图书和相册。首页显示精选、继续观看、接下来和每个媒体库最新的内容；侧边栏实时显示处理进度，并支持按媒体库暂停或恢复后台处理；在「设置 → 界面」中选择「影视」，应用启动后直接显示媒体库。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-tags card-icon" aria-hidden="true"></i>
             <h3>自动识别</h3>
-            <p>文件夹里已有的 NFO 和图片优先使用，缺少的信息从 TMDB、Bangumi、MusicBrainz 和 Open Library 获取。不能确定的影片列在「待确认」中，也可以手动选择。</p>
+            <p>文件夹里已有的 NFO 和图片优先使用，缺少的信息从 TMDB、Bangumi、MusicBrainz 和 Open Library 获取；相册媒体库自动读取 EXIF 与 GPS，并可按需在本地运行人物与物体识别。不能确定的影片列在「待确认」中，也可以手动选择。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-rotate card-icon" aria-hidden="true"></i>
             <h3>一台设备扫描，其他设备直接使用</h3>
-            <p>媒体库、收藏、识别结果和扫描数据通过你自己的云盘在设备之间同步。一台设备扫描过的媒体库，其他设备直接使用，不用重新扫描。</p>
+            <p>媒体库、收藏、音乐播放列表、识别结果和扫描数据通过你自己的云盘在设备之间同步。一台设备扫描过的媒体库，其他设备直接使用，不用重新扫描。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-file-import card-icon" aria-hidden="true"></i>
@@ -346,7 +347,7 @@
           <li><a class="card" href="/progress-sync.html">
             <i class="fa-solid fa-clock-rotate-left card-icon" aria-hidden="true"></i>
             <h3>同步播放进度</h3>
-            <p>在一台设备上停止播放，在另一台设备上从同一位置继续，音轨、字幕和延迟设置一起恢复；PDF、文本和电子书同步阅读位置。进度保存在你自己的云盘中。App Pro 功能。</p>
+            <p>在一台设备上停止播放，在另一台设备上从同一位置继续，音轨、字幕和延迟设置一起恢复；PDF、文本、电子书以及音乐播放列表的继续收听和历史同步更新。进度保存在你自己的云盘中。App Pro 功能。</p>
           </a></li>
           <li><a class="card" href="/accessibility.html">
             <i class="fa-solid fa-universal-access card-icon" aria-hidden="true"></i>

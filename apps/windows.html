@@ -96,16 +96,18 @@
     <section class="band band-alt" id="new-120" aria-labelledby="new-120-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">1.2.0</p>
-          <h2 id="new-120-h">1.2.0 的新增功能</h2>
-          <p>以下为 1.2.0 新增功能。连接媒体服务器时，请使用 CloudDrive2 App 1.2.0 及以上版本，并将服务器升级到 1.2.0 或更新版本。<a href="/download.html">前往下载</a>。</p>
+          <p class="eyebrow">1.2.2 · 1.2.0</p>
+          <h2 id="new-120-h">1.2.2 与 1.2.0 的新增功能</h2>
+          <p>1.2.2 新增相册媒体库（无边框查看器与本机 AI 模型管理）、音乐播放列表、全平台双字幕与 HDR 字幕开关、文件管理器 NFO 影视简介与目录刮削横幅、最高 480 Hz 高刷匹配、中文拼音首字母搜索、HTTP/3（QUIC）支持与内置 Web 服务器设置，以及按媒体库暂停后台处理与侧边栏实时进度；同时列出 1.2.0 的核心升级。媒体服务器基础功能需要 1.2.0 及以上，1.2.2 新增功能需要应用与服务器均升级到 1.2.2 及以上。<a href="/download.html">前往下载</a>。</p>
         </header>
         <ul class="card-grid card-grid-2">
-          <li><a class="card" href="/media-server.html"><h3>连接媒体服务器</h3><p>由电脑或 NAS 统一扫描电影、剧集、音乐和图书，应用通过配对连接，使用观看用户、收藏和继续播放。也可以在应用中开启媒体服务器，提供本机整理的媒体库并管理观看用户与头像、媒体密码、快速连接和同端口 Emby 兼容接口。</p></a></li>
-          <li><a class="card" href="/media-library.html"><h3>媒体库浏览与资料</h3><p>按视频、HDR、音频、SACD 及字幕条件筛选，支持媒体库多选、上下文菜单、返回恢复滚动位置、人物页相关作品、本地季 NFO 与各季海报；音轨和字幕选择随标题同步。</p></a></li>
-          <li><a class="card" href="/ai-translation.html#server-background"><h3>后台 AI 字幕</h3><p>为影片、单集或整季提交字幕生成与翻译任务，在「任务 → AI 字幕」中切换查看本机与媒体服务器队列、耗时、暂停、继续及调整等待顺序。</p></a></li>
-          <li><div class="card"><h3>播放器与阅读器</h3><p>读取显示器 HDR 亮度参数并全面提升杜比视界 P5 / P7（FEL / MEL）/ P8 逐场景 RPU 动态元数据响应准确性；视频增加 A–B 循环、统一弹出面板、视频轨切换、大型 PGS 字幕异步加载；支持独占音频回退提示、CBR 漫画、JPEG XL 与 AVIF（含动图）图片。</p></div></li>
-          <li><div class="card"><h3>独立音乐窗口与通知区域</h3><p>音乐窗口集中显示封面、歌词（宽窗口默认展开并配模糊封面背景）、队列及专辑信息，并记住窗口大小。通知区域菜单提供播放、传输和窗口操作，媒体页面改进键盘与读屏操作。</p></div></li>
+          <li><a class="card" href="/media-library.html#photos"><h3>相册媒体库与无边框查看器（1.2.2 起）</h3><p>支持 18 种常见图片、29 种相机 RAW、RAW+JPG 配对（全分辨率查看与下载优先配对 JPG）、实况照片与可选家庭视频，提供时间轴、聚类地图（详情点击小地图直达定位）、支持排序与筛选的本地 AI 人物与物体识别、多选 EXIF 筛选和文件夹视图；配备无边框照片/视频查看器、侧边属性面板、全屏控制栏自动隐藏，并在连接远端媒体服务器时仍可下载和管理本机相册 AI 模型。</p></a></li>
+          <li><a class="card" href="/media-library.html#music-playlists"><h3>音乐播放列表（1.2.2 起）</h3><p>内置「喜欢的歌曲」、跨音乐库同步的自定义播放列表与外部 .m3u / .m3u8 播放列表，带四宫格封面拼图、单曲缩略图、队列另存为播放列表，以及继续收听和历史同步。</p></a></li>
+          <li><a class="card" href="/features.html#http3"><h3>HTTP/3（QUIC）与内置 Web 服务器（1.2.2 起）</h3><p>连接 1.2.2+ 媒体服务器（含局域网内置 HTTPS 媒体服务器、不可达时自动回退纯文本 HTTP）、远程 CloudDrive 或已开启 HTTP/3 的反向代理时自动协商 HTTP/3；在「设置 → Web 服务器」中可管理本机 HTTPS 与 HTTP/3（核心 19799/UDP，应用 29799/UDP）；本地代理拦截 IPv4 <code>127.0.0.1</code> 时自动回退 IPv6 环回（<code>[::1]</code>）。</p></a></li>
+          <li><a class="card" href="/media-server.html"><h3>连接媒体服务器（1.2.0 起）</h3><p>由电脑或 NAS 统一扫描电影、剧集、混合、音乐、图书和相册（1.2.2 起）六种媒体库，应用通过配对连接，使用观看用户、收藏、播放列表和继续播放。也可以在应用中开启媒体服务器，提供本机整理的媒体库并管理观看用户与头像、媒体密码、快速连接和同端口 Emby 兼容接口。</p></a></li>
+          <li><a class="card" href="/media-library.html"><h3>媒体库浏览与管理</h3><p>1.2.2 起支持中文拼音首字母搜索（如输入 SZSS）、电影合集与分季多版本切换（跨版本共享单集进度）、同类型媒体库关联目录、实时筛选即时生效、文件管理器直接查看 NFO 影视简介与目录刮削横幅，以及按媒体库暂停或恢复后台处理并在侧边栏实时显示进度；音轨和双字幕选择随标题同步。</p></a></li>
+          <li><a class="card" href="/ai-translation.html#server-background"><h3>后台 AI 字幕与本地回传</h3><p>为影片、单集或整季提交字幕生成与翻译任务，在「任务 → AI 字幕」中切换查看本机与媒体服务器队列、耗时、暂停、继续及调整等待顺序；1.2.2 起连接媒体服务器时可选「在本设备翻译」并自动回传服务器，大体积 MKV 内嵌文本字幕采用高速原生提取确保进度顺畅。</p></a></li>
+          <li><div class="card"><h3>播放器、双字幕、HDR 字幕与高刷匹配</h3><p>加快高码率 UHD、杜比视界与蓝光 ISO 起播定位速度，支持杜比视界 P5 / P7（FEL/MEL）/ P8 边框纯黑掩蔽及最高 480 Hz 显示器高刷匹配；新增主/副双字幕同屏（SRT/ASS/PGS 及原盘菜单字幕、一键互换、独立偏移）与全局/播放器内「HDR 字幕」开关（关闭时按标准 SDR 亮度渲染）；支持统一弹出面板、视频轨切换、大型 PGS 异步加载、独立音乐窗口与通知区域菜单。</p></div></li>
           <li><a class="card" href="/accessibility.html"><h3>无障碍操作</h3><p>改进媒体标题、筛选和播放控件的键盘与读屏操作；如遇到操作障碍，欢迎反馈设备、系统版本和读屏软件。</p></a></li>
         </ul>
         <p class="chip-note">连接服务器需要 App Pro；向其他设备提供本机媒体库需要 App Pro 和支持媒体服务器的核心会员（月费、年费或完整版终身会员，轻享终身会员不含）。提供服务的设备需要保持运行，后台持续运行能力取决于操作系统。 <a href="/pricing.html#media-server-h">会员要求</a></p>
@@ -123,7 +125,7 @@
           <div class="feature-text">
             <h3>一站式连接所有云账号</h3>
             <p>OneDrive、Google Drive、阿里云盘、百度网盘、115、123云盘、天翼云盘、迅雷云盘、光鸭云盘，以及 S3、WebDAV、SFTP、FTP、SMB 与本机文件夹，全部连到一处。跨云盘的列表、网格、分栏视图，排序、筛选与搜索，上传下载、复制移动、重命名与新建，都是跨云盘操作，而不只是在单个云盘内。</p>
-            <p>属性面板随时展开：类型、修改与创建时间、路径、所属云盘与空间占用一目了然。</p>
+            <p>属性面板随时展开：类型、修改与创建时间、路径、所属云盘与空间占用一目了然，并在文件管理器中直接展示基于 NFO 与海报的影视简介和目录刮削横幅，复用网格视图中即时加载的视频封面。</p>
             <ul class="chips">
               <li><span class="chip chip-cloud">跨云搜索</span></li>
               <li><span class="chip chip-cloud">属性检查器</span></li>
@@ -189,7 +191,7 @@
         <div class="feature-row">
           <div class="feature-text">
             <h3>内置播放器与蓝光原盘</h3>
-            <p>硬件加速解码 H.264、H.265/HEVC、AV1，支持 HDR10、HDR10+ 与杜比视界，包括 Profile 7 蓝光内容（含完整增强层 FEL）的杜比视界播放，并按显示器 HDR 亮度参数精确校准 P5 / P7 / P8 逐场景 RPU 动态元数据响应。蓝光与 DVD 的 ISO 镜像不解压直接播，
+            <p>硬件加速解码 H.264、H.265/HEVC、AV1，支持最高 480 Hz 显示器高刷匹配与 HDR10、HDR10+ 与杜比视界，包括 Profile 7 蓝光内容（含完整增强层 FEL）的杜比视界播放，优化高码率起播定位速度与边框纯黑掩蔽，并按显示器 HDR 亮度参数精确校准 P5 / P7 / P8 逐场景 RPU 动态元数据响应。同时支持主/副双字幕同屏（SRT/ASS/PGS 及光碟字幕、一键互换、独立偏移）与全局/播放器内「HDR 字幕」开关。蓝光与 DVD 的 ISO 镜像不解压直接播，
                HDMV 与 BD-J（Java）两种光碟菜单都能用：场景选择、彩色快捷键、菜单内音轨与字幕设置一应俱全。</p>
             <p class="chip-note">Profile 7 的碟片带两层画面。CloudDrive2 两层都读，并把增强层合成进最终画面，完整增强层（FEL）的片源同样如此——放出来就是完整的双层杜比视界，既不会只剩基础层，也不会退回 HDR10。</p>
             <ul class="chips">
@@ -264,25 +266,25 @@
     <section class="band band-alt" id="media-library" aria-labelledby="library-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">媒体库 · 应用 1.1.3 起</p>
-          <h2 id="library-h">把云盘中的影片整理成媒体库</h2>
-          <p>选择云盘中的文件夹，应用把其中的电影、剧集、音乐和图书整理成带海报、简介和演员的媒体库，不需要另外搭建 Emby、Jellyfin 或 Plex 服务器。媒体库是 App Pro 功能。</p>
+          <p class="eyebrow">媒体库 · 应用 1.1.3 起（相册与音乐播放列表 1.2.2 起）</p>
+          <h2 id="library-h">把云盘中的影片、音乐、图书与照片整理成媒体库</h2>
+          <p>选择云盘中的文件夹，应用把其中的电影、剧集、音乐、图书和照片整理成带海报、简介、播放列表、地图与人物的媒体库，不需要另外搭建 Emby、Jellyfin 或 Plex 服务器。媒体库是 App Pro 功能。</p>
         </header>
         <ul class="card-grid">
           <li><div class="card">
             <i class="fa-solid fa-film card-icon" aria-hidden="true"></i>
-            <h3>五种媒体库</h3>
-            <p>电影、剧集、混合、音乐和图书。首页显示精选、继续观看、接下来和每个媒体库最新的内容；在「设置 → 界面」中选择「影视」，应用启动后直接显示媒体库。</p>
+            <h3>六种媒体库</h3>
+            <p>电影、剧集、混合、音乐（含播放列表）、图书和相册。首页显示精选、继续观看、接下来和每个媒体库最新的内容；侧边栏实时显示处理进度，并支持按媒体库暂停或恢复后台处理；在「设置 → 界面」中选择「影视」，应用启动后直接显示媒体库。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-tags card-icon" aria-hidden="true"></i>
             <h3>自动识别</h3>
-            <p>文件夹里已有的 NFO 和图片优先使用，缺少的信息从 TMDB、Bangumi、MusicBrainz 和 Open Library 获取。不能确定的影片列在「待确认」中，也可以手动选择。</p>
+            <p>文件夹里已有的 NFO 和图片优先使用，缺少的信息从 TMDB、Bangumi、MusicBrainz 和 Open Library 获取；相册媒体库自动读取 EXIF 与 GPS，并可按需在本地运行人物与物体识别。不能确定的影片列在「待确认」中，也可以手动选择。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-rotate card-icon" aria-hidden="true"></i>
             <h3>一台设备扫描，其他设备直接使用</h3>
-            <p>媒体库、收藏、识别结果和扫描数据通过你自己的云盘在设备之间同步。一台设备扫描过的媒体库，其他设备直接使用，不用重新扫描。</p>
+            <p>媒体库、收藏、音乐播放列表、识别结果和扫描数据通过你自己的云盘在设备之间同步。一台设备扫描过的媒体库，其他设备直接使用，不用重新扫描。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-file-import card-icon" aria-hidden="true"></i>
@@ -330,7 +332,7 @@
           <li><div class="card">
             <i class="fa-solid fa-globe card-icon" aria-hidden="true"></i>
             <h3>浏览器管理界面</h3>
-            <p>核心同时提供网页控制台，浏览器打开 <code>http://localhost:29798</code> 就能管理，从局域网里的另一台机器访问也可以——那种情况要先让 Windows 防火墙放行这个端口。</p>
+            <p>核心同时提供网页控制台，浏览器打开 <code>http://localhost:29798</code> 就能管理（并在本地代理拦截 IPv4 <code>127.0.0.1</code> 时自动回退 IPv6 环回 <code>[::1]</code>），在「设置 → Web 服务器」中可启用本机 HTTPS 与 29799/UDP HTTP/3，从局域网里的另一台机器访问时先让 Windows 防火墙放行对应端口即可。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-shield-halved card-icon" aria-hidden="true"></i>
@@ -345,7 +347,7 @@
           <li><a class="card" href="/progress-sync.html">
             <i class="fa-solid fa-clock-rotate-left card-icon" aria-hidden="true"></i>
             <h3>同步播放进度</h3>
-            <p>在一台设备上停止播放，在另一台设备上从同一位置继续，音轨、字幕和延迟设置一起恢复；PDF、文本和电子书同步阅读位置。进度保存在你自己的云盘中。App Pro 功能。</p>
+            <p>在一台设备上停止播放，在另一台设备上从同一位置继续，音轨、字幕和延迟设置一起恢复；PDF、文本、电子书以及音乐播放列表的继续收听和历史同步更新。进度保存在你自己的云盘中。App Pro 功能。</p>
           </a></li>
           <li><div class="card">
             <i class="fa-solid fa-book-open card-icon" aria-hidden="true"></i>
@@ -393,7 +395,7 @@
 
         <div class="note">
           <span class="note-title">服务、防火墙与杀毒软件</span>
-          <p>核心服务装完注册成 Windows 系统服务，开机自启，不用登录桌面也在跑；应用则是普通应用，跟着你的账户启动。两者监听的端口不同：核心是 <strong>19798</strong>（开了 HTTPS 再加 <strong>19799</strong>），应用是 <strong>29798</strong>。要从别的设备连过来，Windows 防火墙得放行对应端口。</p>
+          <p>核心服务装完注册成 Windows 系统服务，开机自启，不用登录桌面也在跑；应用则是普通应用，跟着你的账户启动。两者监听的端口不同：核心是 <strong>19798</strong>（开了 HTTPS 再加 <strong>19799</strong>，1.2.2 起同时提供 TCP 与用于 HTTP/3 的 UDP），应用是 <strong>29798</strong>（开了 HTTPS 再加 <strong>29799</strong>，1.2.2 起同样包含 TCP 与 UDP）。要从别的设备连过来，Windows 防火墙得放行对应端口（使用 HTTP/3 需一并放行 UDP）。</p>
           <p>安装包、服务和 WinFSP 驱动都经过代码签名，但个别杀毒软件仍可能拦下其中之一——服务起不来、挂载盘出不来，或者应用被直接关掉。把 CloudDrive2 的安装目录和 WinFSP 一起加进白名单即可，详见<a href="/help.html#install">帮助页</a>。</p>
         </div>
 

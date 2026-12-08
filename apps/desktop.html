@@ -90,11 +90,11 @@
 
     <section class="band band-alt" id="media-120" aria-labelledby="media-120-h">
       <div class="container container-narrow">
-        <header class="band-head"><p class="eyebrow">1.2.0</p><h2 id="media-120-h">在 NAS 上管理媒体，在浏览器里播放</h2></header>
-        <p>1.2.0 核心可扫描并提供电影、剧集、音乐和图书媒体库。应用配对后可选择观看用户与头像，在不同设备间继续播放；可在概览中直接更换同步文件夹并迁入已有数据，支持通过反向代理在外网访问，客户端关闭后服务器仍可继续扫描和提供媒体库。</p>
-        <p>独立网页播放器在浏览器中解码几乎所有音视频格式，网页端并支持浏览包括 JPEG XL 与 AVIF（含动图）在内的图片，无需服务器端转码，也无需开启媒体服务器。实际性能及 HDR 输出取决于设备和浏览器；在浏览器默认设置下，使用 HTTPS 或 localhost 可启用更多加速能力。</p>
-        <p>可在观看前为影片、单集或整季提交后台字幕生成与翻译任务。低端电视盒子和较老的 ARM32 设备建议使用外部语音识别 API：本地 Whisper 即使使用 Base 模型仍可能很慢，识别准确率也较低。</p>
-        <p>请使用 1.2.0 及以上版本的应用和核心服务。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。</p><p><a href="/media-server.html">媒体服务器设置</a> · <a href="/web-player.html">网页播放器</a> · <a href="/ai-translation.html#server-background">后台字幕</a> · <a href="/download.html">前往下载</a></p>
+        <header class="band-head"><p class="eyebrow">1.2.0 – 1.2.2 · 媒体服务器与 HTTP/3</p><h2 id="media-120-h">在 NAS 上管理媒体，在浏览器里播放</h2></header>
+        <p>1.2.0 起核心服务可扫描并提供电影、剧集、混合、音乐和图书媒体库；1.2.2 起进一步新增<a href="/media-library.html#photos">相册媒体库</a>（EXIF、人脸聚类与物体识别在服务器本地运行）、<a href="/media-library.html#music-playlists">音乐播放列表</a>、中文拼音首字母搜索，以及按媒体库暂停或恢复后台处理与左侧边栏实时进度。应用配对后可选择观看用户与头像，在不同设备间继续播放；可在概览中直接更换同步文件夹并迁入已有数据，1.2.2 起开启内置 HTTPS 时同步支持 <code>19799/UDP</code> 上的 <a href="/features.html#http3">HTTP/3</a>（浏览器网页端启用 HTTP/3 需正式受信任的 TLS 证书，仅忽略警告不会启用），也支持通过反向代理在外网访问，客户端关闭后服务器仍可继续扫描和提供媒体库。</p>
+        <p>独立网页播放器（1.2.0 起）在浏览器中解码几乎所有音视频格式（无 WebGL/GPU 加速时自动使用 2D 画布兜底保障播放），1.2.2 起支持主、副双字幕同屏与独立延迟调节，网页端并支持浏览包括 JPEG XL 与 AVIF（含动图）在内的图片，无需服务器端转码，也无需开启媒体服务器。实际性能及 HDR 输出取决于设备和浏览器；在浏览器默认设置下，使用 HTTPS 或 localhost 可启用更多加速能力。</p>
+        <p>可在观看前为影片、单集或整季提交后台字幕生成与翻译任务（1.2.2 起连接服务器的 Apple、Android 与 Windows 应用也可选在本设备端侧翻译并回传媒体服务器）。低端电视盒子和较老的 ARM32 设备建议使用外部语音识别 API：本地 Whisper 即使使用 Base 模型仍可能很慢，识别准确率也较低。</p>
+        <p>媒体服务器与网页播放器基础功能需要 1.2.0 及以上版本的应用和核心服务；相册媒体库、音乐播放列表、按媒体库暂停后台处理与 HTTP/3 需要应用和核心服务均升级到 1.2.2 及以上。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。</p><p><a href="/media-server.html">媒体服务器设置</a> · <a href="/web-player.html">网页播放器</a> · <a href="/ai-translation.html#server-background">后台字幕</a> · <a href="/download.html">前往下载</a></p>
       </div>
     </section>
 
@@ -170,7 +170,7 @@
 
         <pre><code>http://localhost:19798          # 本机
 http://&lt;主机 IP&gt;:19798          # 局域网里的其它设备</code></pre>
-        <p class="chip-note">另有 HTTPS 端口 <strong>19799</strong>，默认关闭，要在设置里打开并配置证书。手机、平板、电视和头显上的应用自带的核心监听 <strong>29798</strong>，和这里错开，同一台机器上一起装不会撞端口。</p>
+        <p class="chip-note">另有 HTTPS 端口 <strong>19799</strong>，默认关闭，要在设置里打开并配置证书；从 1.2.2 起开启后会在同一端口的 UDP 上同时提供 <a href="/features.html#http3">HTTP/3</a>（浏览器网页端启用 HTTP/3 需正式受信任证书）。手机、平板、电视和头显上的应用自带的核心监听 <strong>29798</strong>（开启 HTTPS 时为 <strong>29799</strong> TCP/UDP，1.2.2 起支持 HTTP/3），和这里错开，同一台机器上一起装不会撞端口。</p>
 
         <div class="split">
           <div>
@@ -338,7 +338,8 @@ sudo systemctl restart docker.service</code></pre>
           <div>
             <h3>端口与目录</h3>
             <ul class="chips">
-              <li><span class="chip">端口 19798</span></li>
+              <li><span class="chip">HTTP :19798</span></li>
+              <li><span class="chip">HTTPS / HTTP/3 :19799</span></li>
               <li><span class="chip">/Config 配置</span></li>
               <li><span class="chip">/CloudNAS:shared 挂载</span></li>
               <li><span class="chip">/dev/fuse</span></li>

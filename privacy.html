@@ -11,7 +11,7 @@
 <body>
   <div class="container py-4">
     <h1>Privacy Policy</h1>
-    <p class="text-muted">Last updated: 14 November 2026</p>
+    <p class="text-muted">Last updated: 3 December 2026</p>
 
     <h2>中文版</h2>
 
@@ -45,11 +45,12 @@
 
     <h3>5. 第三方服务</h3>
     <p>5.1 <strong>你连接的云盘与存储服务</strong>：当你添加 115、阿里云盘、百度网盘、123云盘、迅雷云盘、天翼云盘、光鸭云盘、Google Drive、OneDrive、S3 / 兼容对象存储、WebDAV、SMB、FTP/SFTP 等服务时，你与这些服务之间的交互受该服务自身的隐私政策约束。</p>
-    <p>5.2 <strong>AI 字幕生成与翻译（可选功能）</strong>：本功能可完全在设备端运行，媒体服务器的后台任务则在你提供服务的设备上处理。如果你<strong>主动</strong>配置了远程语音识别或翻译服务（例如 OpenAI、Groq、Qwen，或你自建的 Speaches / MTranServer），相应的音频片段或字幕文本会使用<strong>你自己的 API 密钥</strong>发送到<strong>你指定的</strong>服务商，并受该服务商的隐私政策约束。我们不接收也不代理这些数据。</p>
+    <p>5.2 <strong>AI 字幕生成与翻译（可选功能）</strong>：本功能可完全在设备端运行（支持的 Apple 设备可选 Apple 翻译或 Apple 智能），媒体服务器的后台任务则在你提供服务的设备上处理。如果你<strong>主动</strong>配置了远程语音识别或翻译服务（例如 OpenAI、Groq、Qwen，或你自建的 Speaches / MTranServer），相应的音频片段或字幕文本会使用<strong>你自己的 API 密钥</strong>发送到<strong>你指定的</strong>服务商，并受该服务商的隐私政策约束。我们不接收也不代理这些数据。</p>
     <p>5.3 <strong>Emby / Jellyfin</strong>：你填写的媒体服务器地址与凭证仅保存在本地，用于直接连接你自己的服务器。</p>
 
     <p>5.4 <strong>CloudDrive 媒体服务器与进度</strong>：开启媒体服务器后，你的服务器向配对的客户端提供媒体库、图片和播放所需的文件，并保存观看用户的收藏、播放与阅读进度。它是你自己运行的设备，不是 CloudDrive 团队的服务器。开启应用中的进度或已扫描资料同步时，相关记录会保存到你选择的云盘同步目录；从网页「文件」页阅读图书的位置保存在当前浏览器。详见<a href="/media-server.html">媒体服务器</a>和<a href="/progress-sync.html">进度同步</a>。</p>
     <p>5.5 <strong>在线媒体资料</strong>：启用在线资料查询时，识别所需的标题、文件名中的识别信息或媒体标识会发送给所选资料服务（例如 TMDB、MusicBrainz、Open Library），并从这些服务获取简介、人物和图片。可在媒体库设置中关闭自动在线查询；私密媒体库默认不自动查询。详见<a href="/media-library.html">媒体库说明</a>。</p>
+    <p>5.6 <strong>相册本地 AI 与地名解析</strong>：相册媒体库的人脸聚类与物体/场景识别完全在你自己的设备或媒体服务器上本地运行，照片内容不会上传或发送给任何第三方 AI 服务。城市和国家名称使用内置离线地名库在本地解析；仅当你为非私密相册开启「在线查找」时，才会使用照片的经纬度查询街道级地名（私密相册默认关闭在线查找）。</p>
 
     <h3>6. 数据存储与安全</h3>
     <p>6.1 账户密码以<strong>哈希</strong>形式保存，我们不保存密码原文；与我们服务器之间的所有通信均使用 HTTPS / TLS 加密传输。</p>
@@ -137,7 +138,7 @@
       Baidu Pan, 123 Pan, Xunlei Cloud, Tianyi Cloud, GuangYaPan, Google Drive, OneDrive, S3-compatible object
       storage, WebDAV, SMB or FTP/SFTP, your interaction with those services is governed by their own privacy
       policies.</p>
-    <p>5.2 <strong>AI subtitle generation and translation (optional).</strong> This feature can run entirely on-device; media-server background jobs run on the device you use to serve your library.
+    <p>5.2 <strong>AI subtitle generation and translation (optional).</strong> This feature can run entirely on-device (including Apple Translation or Apple Intelligence on supported Apple devices); media-server background jobs run on the device you use to serve your library.
       If <strong>you</strong> configure a remote speech-recognition or translation service (for example OpenAI,
       Groq, Qwen, or your own Speaches / MTranServer instance), audio segments or subtitle text are sent to
       <strong>the provider you chose, using your own API key</strong>, and are governed by that provider's
@@ -147,6 +148,7 @@
 
     <p>5.4 <strong>CloudDrive media servers and progress.</strong> When you enable serving, your server provides library metadata, artwork and playback files to paired clients, and stores each viewer’s favorites and playback or reading progress. This is your own device, not a server operated by the CloudDrive team. App progress and scanned-data sync, when enabled, store records in your chosen cloud sync folder. Books opened from the web Files page keep their position in that browser. See <a href="/en/media-server.html">Media server</a> and <a href="/en/progress-sync.html">Progress sync</a>.</p>
     <p>5.5 <strong>Online media information.</strong> When online lookup is enabled, titles, identifying information from filenames or media identifiers needed for matching are sent to the chosen metadata services (such as TMDB, MusicBrainz and Open Library), which provide descriptions, people and artwork. Automatic online lookup can be disabled in library settings; it is off by default for private libraries. See the <a href="/en/media-library.html">media library guide</a>.</p>
+    <p>5.6 <strong>Photo Library local AI and place names.</strong> Photo Library face clustering and object/scene recognition run entirely on your own device or media server — your photos are never uploaded or sent to any third-party AI service. City and country names are resolved locally using the built-in offline place-name database; photo coordinates are sent for online street-level lookup only when you enable Look up online on a non-private photo library (online lookup is off by default for private libraries).</p>
 
     <h3>6. Storage and security</h3>
     <p>6.1 Account passwords are stored as a <strong>hash</strong> — we never store the password itself. All

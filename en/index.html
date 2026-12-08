@@ -71,9 +71,9 @@
         <div>
           <p class="eyebrow">Multi-cloud · Media · Every platform</p>
           <h1>All your clouds. One app. Every screen.</h1>
-          <p class="release-line"><strong>New in 1.2.0:</strong> the media server and web player are now available.</p>
+          <p class="release-line"><strong>New in 1.2.2:</strong> <a href="/en/media-library.html#photos">Photo Library</a>, <a href="/en/media-library.html#music-playlists">Music Playlists</a>, <a href="/en/web-player.html#video">Dual Subtitles &amp; HDR Subtitles toggle</a>, Chinese Pinyin-initial search, and <a href="/en/features.html#http3">HTTP/3</a> support, building on the 1.2.0 media server and web player.</p>
           <p class="hero-lede">
-            Manage and mount your cloud drives, and play on phones, computers, TVs and headsets. New in 1.2.0: a media server that organizes libraries on your computer or NAS, and a web player that decodes a wide range of audio and video in your browser, without plugins or server transcoding.
+            Manage and mount your cloud drives, and play on phones, computers, TVs and headsets. Building on the 1.2.0 media server and independent web player, 1.2.2 adds Photo Library, HTTP/3 (QUIC) high-speed transport, Music Playlists, cross-platform Dual Subtitles and HDR Subtitles control, Chinese Pinyin-initial search, an Apple Intelligence on-device subtitle translation option on iPhone, iPad and Mac, client-side local AI subtitle translation syncing back to your media server, and per-library pause/resume with live sidebar progress.
           </p>
           <div class="btn-row">
             <a class="btn btn-primary" href="/en/download.html">Download CloudDrive2</a>
@@ -82,7 +82,10 @@
           <ul class="chips">
             <li><a class="chip chip-cloud" href="/en/media-server.html">Media server</a></li>
             <li><a class="chip chip-video" href="/en/web-player.html">Web player</a></li>
-            <li><span class="chip chip-video">Media library</span></li>
+            <li><a class="chip chip-video" href="/en/media-library.html#photos">Photo library</a></li>
+            <li><a class="chip chip-cloud" href="/en/features.html#http3">HTTP/3 (QUIC)</a></li>
+            <li><a class="chip chip-audio" href="/en/media-library.html#music-playlists">Music playlists</a></li>
+            <li><a class="chip chip-video" href="/en/media-library.html">Media library</a></li>
             <li><span class="chip chip-video">True Dolby Vision P7 FEL</span></li>
             <li><span class="chip chip-disc">Blu-ray disc menus</span></li>
             <li><span class="chip chip-audio">DSD1024</span></li>
@@ -124,15 +127,39 @@
     <section class="band band-dark" id="new" aria-labelledby="new-h">
       <div class="container">
         <header class="band-head">
-          <p class="pill"><i class="fa-solid fa-star" aria-hidden="true"></i>New</p>
-          <h2 id="new-h">1.2.0 and recent updates</h2>
-          <p>Version 1.2.0 introduces the media server, independent web player, server-side background AI subtitles, accurate per-scene Dolby Vision RPU dynamic metadata response across platforms, and native Dolby Vision mode Profile 7 FEL on Apple TV and Android TV. Earlier releases are also listed below. For changes in each core release, see the <a href="/en/download.html#changelog">release notes</a>.</p>
+          <p class="pill"><i class="fa-solid fa-star" aria-hidden="true"></i>1.2.2 · New</p>
+          <h2 id="new-h">1.2.2 and recent updates</h2>
+          <p>Version 1.2.2 adds Photo Library (photos and optional home videos), HTTP/3 (QUIC) high-speed transport, Music Playlists, Dual Subtitles and HDR Subtitles control, Chinese Pinyin-initial search, Apple Intelligence on-device subtitle translation on iPhone, iPad and Mac, client-side local AI subtitle translation with media-server sync, and per-library background pause/resume with live sidebar progress — alongside the 1.2.0 media server, independent web player, server-side background AI subtitles and Dolby Vision Profile 7 FEL output. For changes in each core release, see the <a href="/en/download.html#changelog">release notes</a>.</p>
         </header>
         <div class="note">
           <span class="note-title">New in 1.2.0: media server and web player</span>
           <p>Core and app 1.2.0 add the <a href="/en/media-server.html">media server</a>: the core service on a computer or NAS scans your <a href="/en/media-library.html">media libraries</a> once and hands them to the CloudDrive2 App on each of your devices, and to Infuse, SenPlayer and the Emby and Jellyfin players; you can browse and play them in a browser too. Third-party players and the Media pages receive the original file through the server, without transcoding. The independent <a href="/en/web-player.html">web player</a> decodes almost all audio and video formats in your browser, without server-side transcoding or enabling the media server; open files directly from Files. Format support and performance depend on your browser and device; see the player guide for details. Serving needs an eligible core plan and App Pro; see <a href="/en/pricing.html#media-server-h">plans and pricing</a>.</p>
         </div>
         <ul class="card-grid">
+          <li><a class="card" href="/en/media-library.html#photos">
+            <i class="fa-solid fa-images card-icon" aria-hidden="true"></i>
+            <h3>Photo library</h3>
+            <p>Organize photos and optional home videos in cloud and local folders, supporting 18 standard image formats, 29 camera RAW formats, RAW+JPG pairing (preferring paired JPG for full-res viewing and download) and Live Photos. Browse by timeline, clustered map (Show on Map zooms directly to the pin), sortable/filterable People view (by count, Chinese Pinyin name or recently modified), folders and multi-select EXIF filters, with inline home video playback, a per-library “Show faces by default” toggle and on-device or server AI detection (requires downloading local models in settings).</p>
+            <p class="card-foot">1.2.2 · Apps and media server · App Pro feature</p>
+          </a></li>
+          <li><a class="card" href="/en/features.html#http3">
+            <i class="fa-solid fa-bolt card-icon" aria-hidden="true"></i>
+            <h3>HTTP/3 (QUIC) high-speed transport</h3>
+            <p>Built-in HTTPS serves HTTP/3 over UDP on the same HTTPS port (19799/UDP for Core, 29799/UDP in Apple and Windows Settings → Web Server), eliminating TCP head-of-line blocking, cutting handshake latency to 1-RTT, and supporting Wi-Fi ↔ 4G/5G connection migration across LAN HTTPS (falling back to plain LAN HTTP) and remote/lossy networks (with automatic TCP fallback; does not affect Core → cloud storage links).</p>
+            <p class="card-foot">1.2.2 · Core and native apps · Automatic TCP fallback</p>
+          </a></li>
+          <li><a class="card" href="/en/media-library.html#music-playlists">
+            <i class="fa-solid fa-headphones card-icon" aria-hidden="true"></i>
+            <h3>Music playlists</h3>
+            <p>Includes built-in Favorite Songs, user playlists synced across unlocked music libraries, and external .m3u / .m3u8 playlists. Features 2×2 album cover mosaics, song cover thumbnails, Save Queue as Playlist, multi-select and drag-and-drop editing on the web, and synced Continue Listening and playback history.</p>
+            <p class="card-foot">1.2.2 · Apps and media server · Music library</p>
+          </a></li>
+          <li><a class="card" href="/en/web-player.html#compare">
+            <i class="fa-solid fa-closed-captioning card-icon" aria-hidden="true"></i>
+            <h3>Dual Subtitles &amp; HDR Subtitles toggle</h3>
+            <p>Display simultaneous Primary and Secondary subtitle tracks (SRT/WebVTT, ASS/SSA, and Blu-ray PGS / disc subtitles) across Web, Apple, Android, Meta Quest and Windows with one-tap swap, per-track timing offsets and Top or stacked Bottom layout. Apple, Android and Windows also add a global and in-player HDR Subtitles toggle so subtitles stay at comfortable SDR brightness over HDR/Dolby Vision video.</p>
+            <p class="card-foot">1.2.2 · Every platform player</p>
+          </a></li>
           <li><a class="card" href="/en/media-server.html">
             <i class="fa-solid fa-server card-icon" aria-hidden="true"></i>
             <h3>Media server</h3>
@@ -142,75 +169,27 @@
           <li><a class="card" href="/en/web-player.html">
             <i class="fa-solid fa-display card-icon" aria-hidden="true"></i>
             <h3>Independent web player: no server transcoding</h3>
-            <p>Native browser playback and in-page decoding cover almost all audio and video formats, including MKV, HEVC, DTS, TrueHD, lossless music, DSD and SACD. Play from Files or a media library without plugins or server transcoding, with WebGPU Dolby Vision dynamic display mapping (including extended HDR on HDR displays in Chrome/Edge) and embedded MKV fonts.</p>
+            <p>Native browser playback and in-page decoding cover almost all audio and video formats, including MKV, HEVC, DTS, TrueHD, lossless music, DSD and SACD. Play from Files or a media library with simultaneous Dual Subtitles and WebGPU Dolby Vision dynamic display mapping (including extended HDR on HDR displays in Chrome/Edge), plus automatic 2D canvas fallback when WebGL/GPU is unavailable.</p>
             <p class="card-foot">1.2.0 · Basic playback free; advanced features need App Pro</p>
           </a></li>
           <li><a class="card" href="/en/media-library.html#ai-subtitles">
             <i class="fa-solid fa-closed-captioning card-icon" aria-hidden="true"></i>
             <h3>AI subtitles for a whole title</h3>
-            <p>Choose Generate AI subtitles on a title's page, or for several selected titles: the dialogue is transcribed, or the video's own subtitles are translated, and the subtitle file is saved next to the video for every device to use. With a media server, the server makes them, and apps can switch between local and server queues under Tasks → AI Subtitles.</p>
-            <p class="card-foot">1.2.0 · Server background jobs</p>
+            <p>Choose Generate AI subtitles on a title's page, or for several selected titles: the dialogue is transcribed, or the video's own subtitles are translated, and saved next to the video for every device. When connected to a media server, jobs default to the server queue, and Apple, Android and Windows apps (1.2.2+) can also switch to “Translate on this device” (automatically chosen when server AI subtitles are off) and sync finished subtitles back to the server.</p>
+            <p class="card-foot">1.2.0 · Server jobs &amp; device sync-back</p>
           </a></li>
           <li><a class="card" href="/en/media-library.html">
             <i class="fa-solid fa-photo-film card-icon" aria-hidden="true"></i>
             <h3>Media library</h3>
-            <p>Choose folders in your cloud storage, and the App turns the films, shows, music and books in them into a library with posters, plots and cast, with no Emby, Jellyfin or Plex server to set up.</p>
-            <p class="card-foot">App 1.1.3 · App Pro feature</p>
+            <p>Choose folders in your cloud storage to organize six library types — movies, shows, mixed, music, books and photos — with Chinese Pinyin-initial search (e.g., SZSS for 双子杀手), collections and multi-version season switching (sharing episode progress), overlapping folders across compatible libraries, instant-apply filters, per-library pause/resume and live sidebar progress, with no Emby, Jellyfin or Plex server to set up.</p>
+            <p class="card-foot">1.2.0 – 1.2.2 · App Pro</p>
           </a></li>
-          <li><div class="card">
-            <i class="fa-solid fa-book-open card-icon" aria-hidden="true"></i>
-            <h3>Read e-books</h3>
-            <p>EPUB, MOBI, AZW3, CBZ and CBR files open straight from the cloud, without downloading the whole book. Table of contents, font size, line spacing, margins and themes, vertical books included; reading positions and read status sync across your devices.</p>
-            <p class="card-foot">App 1.1.2 · Core 1.1.2 web interface</p>
-          </div></li>
-          <li><div class="card">
-            <i class="fa-solid fa-music card-icon" aria-hidden="true"></i>
-            <h3>Lyrics</h3>
-            <p>The audio player shows timed lyrics from a .lrc file next to the song or from the song's own tags; the line being sung follows the music, and tapping a line plays from there.</p>
-            <p class="card-foot">App 1.1.2</p>
-          </div></li>
-          <li><a class="card" href="/en/accessibility.html">
-            <i class="fa-solid fa-universal-access card-icon" aria-hidden="true"></i>
-            <h3>Screen readers read subtitles and PDFs</h3>
-            <p>The player reads each new subtitle line aloud; PDF pages are read paragraph by paragraph, and scanned pages and comics are recognised on the device first.</p>
-            <p class="card-foot">Subtitles: app 1.1.0 and later · PDFs: app 1.1.2</p>
+          <li><a class="card" href="/en/apps/">
+            <i class="fa-solid fa-film card-icon" aria-hidden="true"></i>
+            <h3>Cross-platform playback &amp; device highlights</h3>
+            <p>Dolby Vision Profile 7 FEL composition, pure-black active-area border masking, and faster high-bitrate UHD, DV and Blu-ray ISO startup &amp; seeking; Apple TV adds Top Shelf, exact 59.94 Hz DV and 7.1.4 Atmos, iPhone adds a dedicated PiP button with background continuity, Android DAPs get internal DAC output and native PCM up to 768 kHz, and Windows adds file-browser NFO Movie Info and up to 480 Hz matching.</p>
+            <p class="card-foot">1.2.0 – 1.2.2 · Native apps</p>
           </a></li>
-          <li><a class="card" href="/en/help.html#backup">
-            <i class="fa-solid fa-filter card-icon" aria-hidden="true"></i>
-            <h3>Backup filter rules by path</h3>
-            <p>Write backup filter rules as paths from the source folder to skip or keep one particular folder; Test the Rules shows whether a path is backed up and which rule skips it.</p>
-            <p class="card-foot">Core 1.1.2</p>
-          </a></li>
-          <li><a class="card" href="/en/archive-folders.html">
-            <i class="fa-solid fa-file-zipper card-icon" aria-hidden="true"></i>
-            <h3>Archive folders</h3>
-            <p>Open ISO, zip, 7z, RAR and tar archives in cloud storage as read-only folders, without downloading or extracting them; a SACD ISO shows as DSF audio files.</p>
-            <p class="card-foot">Core 1.1.1 · Core Pro feature</p>
-          </a></li>
-          <li><a class="card" href="/en/progress-sync.html">
-            <i class="fa-solid fa-clock-rotate-left card-icon" aria-hidden="true"></i>
-            <h3>Progress sync</h3>
-            <p>Stop on one device and continue on another at the same place, with the same audio, subtitles and delays; PDF, text files, e-books and music listening progress sync too, including the owner’s watching, reading and listening progress from the media server and web interface. Progress stays in your own cloud.</p>
-            <p class="card-foot">App 1.1.1 · App Pro feature</p>
-          </a></li>
-          <li><a class="card" href="/en/help.html#tv">
-            <i class="fa-solid fa-tv card-icon" aria-hidden="true"></i>
-            <h3>Set up a TV from a phone</h3>
-            <p>The TV shows a code; scan it with a phone to sign the TV in, add cloud accounts to it, and type into its text boxes from the phone.</p>
-            <p class="card-foot">App 1.1.1 · Apple TV and Android TV</p>
-          </a></li>
-          <li><a class="card" href="/en/two-way-sync.html">
-            <i class="fa-solid fa-rotate card-icon" aria-hidden="true"></i>
-            <h3>Two-way sync</h3>
-            <p>Sync local and cloud folders both ways: add, change or rename a file in any of them and the others do the same. Deletions are not synced unless you turn that on, and a file changed in two places keeps both versions.</p>
-            <p class="card-foot">Core 1.1.0</p>
-          </a></li>
-          <li><div class="card">
-            <i class="fa-solid fa-shield-halved card-icon" aria-hidden="true"></i>
-            <h3>Signed download links</h3>
-            <p>Turn on Require signed download links, and a download link opened on another device must carry a signature, so knowing a file's path is not enough. Links CloudDrive2 gives out are signed for you; links saved earlier, such as in .strm files, need copying again.</p>
-            <p class="card-foot">Core 1.1.1 · Off by default</p>
-          </div></li>
         </ul>
       </div>
     </section>
@@ -365,15 +344,15 @@
 
         <div class="feature-row">
           <div class="feature-text">
-            <h3>A media library with no server to run</h3>
-            <p>Choose folders in your cloud storage, and the CloudDrive2 App turns the films, shows, music and books in them into a library with posters, plots and cast, with no Emby, Jellyfin or Plex server to set up. NFO files and artwork already in your folders come first; what's missing comes from TMDB, Bangumi, MusicBrainz and Open Library.</p>
-            <p>Each device builds its libraries itself, and the libraries, favorites, identifications and scanned data sync through your own cloud storage: a library one device has scanned is ready on the others. If you already run Emby or Jellyfin, you can import its libraries instead. The media library arrived in app 1.1.3 and is an App Pro feature.</p>
+            <h3>A media library for video, music, books and photos — no server required</h3>
+            <p>Choose folders in your cloud storage, and the CloudDrive2 App turns the films, shows, mixed collections, music, books and photos in them into a library with posters, plots, cast, music playlists, photo timelines and maps — with no Emby, Jellyfin or Plex server to set up. NFO files and artwork already in your folders come first; what's missing comes from TMDB, Bangumi, MusicBrainz and Open Library, while photo EXIF, face and object recognition run locally.</p>
+            <p>Each device builds its libraries itself, and libraries, favorites, music playlists, identifications and scanned data sync through your own cloud storage: a library one device has scanned is ready on the others, and background processing can be paused or resumed per library at any time. If you already run Emby or Jellyfin, you can import its libraries instead. The media library arrived in app 1.1.3 (Photo Library, music playlists and per-library pause/resume from 1.2.2) and is an App Pro feature.</p>
             <p>If you have a computer or NAS that stays on, the core service on it can be your <a href="/en/media-server.html">media server</a>: it does the scanning, the App on each device simply connects, and the Emby and Jellyfin players and a browser can watch too. Serving needs an eligible core plan and App Pro.</p>
             <ul class="chips">
-              <li><span class="chip chip-video">Films · shows · music · books</span></li>
+              <li><span class="chip chip-video">Films · shows · music · books · photos</span></li>
+              <li><a class="chip chip-audio" href="/en/media-library.html#music-playlists">Music playlists</a></li>
               <li><span class="chip">NFO first</span></li>
               <li><span class="chip chip-cloud">Sync across devices</span></li>
-              <li><span class="chip chip-cloud">Import from Emby / Jellyfin</span></li>
               <li><a class="chip chip-cloud" href="/en/media-server.html">Media server</a></li>
             </ul>
             <a class="arrow-link" href="/en/media-library.html">Everything about the media library</a>
@@ -458,7 +437,9 @@
             <h3>AI subtitle translation, on your device</h3>
             <p>Transcribe a film that has no subtitles and translate it into your language, or translate an
                existing foreign-language track in full. Both steps can run entirely on the device, with no
-               audio sent to any server, or you can point them at online services you set up yourself.
+               audio sent to any server (from app 1.2.2 on supported iPhone, iPad and Mac models, as well as Vision Pro, you can also
+               choose Apple Intelligence as an on-device translation option), or you can point them at online
+               services you set up yourself.
                Generated subtitles are saved next to the video, so another device can reuse them. A title in
                your media library can get subtitles for the whole film, made on the device or by your
                <a href="/en/media-server.html#ai-subtitles">media server</a>.</p>
@@ -565,7 +546,7 @@
           <li><div class="card">
             <i class="fa-solid fa-code card-icon" aria-hidden="true"></i>
             <h3>Take the proto and start</h3>
-            <p>gRPC over HTTP/2, or gRPC-Web from a browser. Download the proto file and generate a client in whatever language you work in — the developer's guide walks through C#, Java, Go and Python.</p>
+            <p>gRPC over HTTP/2, or gRPC-Web from a browser, with HTTP/3 also supported on the built-in HTTPS port from 1.2.2. Download the proto file and generate a client in whatever language you work in — the developer's guide walks through C#, Java, Go and Python.</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-key card-icon" aria-hidden="true"></i>

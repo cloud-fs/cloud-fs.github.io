@@ -88,21 +88,21 @@
           <li><a class="card" href="/en/apps/ios.html">
             <i class="fa-solid fa-mobile-screen-button card-icon" aria-hidden="true"></i>
             <h3>iPhone and iPad</h3>
-            <p>Every cloud you own, in your pocket. Stream Blu-ray ISOs, Dolby Vision and DSD music straight from the cloud, with Files app integration and a Columns view on iPad.</p>
+            <p>Every cloud you own, in your pocket. Stream Blu-ray ISOs, Dolby Vision and DSD music straight from the cloud, with Dual Subtitles and HDR Subtitles toggle, iPhone Picture-in-Picture quick button and background continuity, Apple Intelligence translation, Files app integration and a Columns view on iPad.</p>
             <p class="card-foot">On the App Store</p>
           </a></li>
 
           <li><a class="card" href="/en/apps/macos.html">
             <i class="fa-brands fa-apple card-icon" aria-hidden="true"></i>
             <h3>Mac</h3>
-            <p>A native Mac app with a Finder-style Columns view and full keyboard control, and it can mount your clouds as local disks for everything else on the machine.</p>
+            <p>A native Mac app with a Finder-style Columns view and full keyboard control, Dual Subtitles and HDR Subtitles toggle, Apple Intelligence translation and built-in Web Server settings, while mounting your clouds as local disks for everything else on the machine.</p>
             <p class="card-foot">On the App Store · direct download available</p>
           </a></li>
 
           <li><a class="card" href="/en/apps/tvos.html">
             <i class="fa-solid fa-tv card-icon" aria-hidden="true"></i>
             <h3>Apple TV</h3>
-            <p>Your cloud media centre in the living room. No downloads and no NAS — disc menus, Dolby Vision and Dolby Atmos go straight to the big screen.</p>
+            <p>Your cloud media centre in the living room. No downloads and no NAS — disc menus, exact 59.94 Hz Dolby Vision and Dolby Atmos go straight to the big screen, with an Apple TV Top Shelf carousel, Siri Remote Dual Subtitles swap and HDR Subtitles toggle.</p>
             <p class="card-foot">On the App Store</p>
           </a></li>
 
@@ -116,7 +116,7 @@
           <li><a class="card" href="/en/apps/android.html">
             <i class="fa-brands fa-android card-icon" aria-hidden="true"></i>
             <h3>Android phone and Android TV</h3>
-            <p>All your clouds plus an audiophile-grade player: real disc menus (HDMV and BD-J), Dolby Vision, DSD and SACD. Install it on a TV box and it switches to a remote-friendly interface.</p>
+            <p>All your clouds plus an audiophile-grade player: Hi-Res DAP internal DAC direct output, USB DSD and SACD, real disc menus (HDMV and BD-J), Dolby Vision, Dual Subtitles and HDR Subtitles toggle. Install it on a TV box for a remote-friendly interface with an A–Z quick search keypad.</p>
             <p class="card-foot">On Google Play</p>
           </a></li>
 
@@ -130,7 +130,7 @@
           <li><a class="card" href="/en/apps/windows.html">
             <i class="fa-brands fa-windows card-icon" aria-hidden="true"></i>
             <h3>Windows</h3>
-            <p>A native Windows app that mounts your clouds as a drive letter in File Explorer, with full NTFS semantics and security descriptors. Blu-ray disc menus (HDMV and BD-J), true Dolby Vision and DSD1024 are here too.</p>
+            <p>A native Windows app that mounts your clouds as a drive letter in File Explorer, with full NTFS semantics and security descriptors; includes file-browser NFO Movie Info, up to 480 Hz display matching, Blu-ray disc menus (HDMV and BD-J), true Dolby Vision, Dual Subtitles, HDR Subtitles toggle and DSD1024.</p>
             <p class="card-foot">Direct download · x64 and Arm64</p>
           </a></li>
 
@@ -191,6 +191,17 @@
               </tr>
               <tr>
                 <th scope="row">Built-in WebDAV server</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="/en/features.html#http3">HTTP/3 (QUIC, 1.2.2+)</a></th>
                 <td class="c"><span class="yes">✓</span></td>
                 <td class="c"><span class="yes">✓</span></td>
                 <td class="c"><span class="yes">✓</span></td>
@@ -324,9 +335,9 @@
               <tr>
                 <th scope="row"><a href="/en/ai-translation.html">AI subtitle translation</a></th>
                 <td class="c"><span class="yes">✓</span><br><span class="cell-note">own API recommended</span></td>
-                <td class="c"><span class="yes">✓</span></td>
-                <td class="c"><span class="yes">✓</span></td>
-                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Apple Translation / Apple Intelligence</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Apple Translation / Apple Intelligence</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Apple Translation / Apple Intelligence</span></td>
                 <td class="c"><span class="yes">✓</span><br><span class="cell-note">bring your own API</span></td>
                 <td class="c"><span class="yes">✓</span><br><span class="cell-note">needs Apple Intelligence, or your own API</span></td>
                 <td class="c"><span class="yes">✓</span><br><span class="cell-note">own API recommended</span></td>
@@ -388,7 +399,7 @@
                 <td class="c"><span class="yes">✓</span></td>
               </tr>
               <tr>
-                <th scope="row">Media library</th>
+                <th scope="row"><a href="/en/media-library.html">Media library (video, music &amp; playlists, books, photos)</a></th>
                 <td class="c"><span class="yes">✓</span></td>
                 <td class="c"><span class="yes">✓</span></td>
                 <td class="c"><span class="yes">✓</span></td>
@@ -412,17 +423,19 @@
     <section class="band band-alt" id="new-120" aria-labelledby="new-120-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">1.2.0</p>
-          <h2 id="new-120-h">What’s new in App 1.2.0</h2>
-          <p>These features are new in 1.2.0. Use CloudDrive2 App 1.2.0 or later with a 1.2.0 or later media server. <a href="/en/download.html">Downloads</a>.</p>
+          <p class="eyebrow">1.2.2 · 1.2.0</p>
+          <h2 id="new-120-h">What’s new in 1.2.2 and 1.2.0</h2>
+          <p>Version 1.2.2 adds Photo Library, Music Playlists, HTTP/3 (QUIC) support, an Apple Intelligence on-device subtitle translation option on iPhone, iPad and Mac, and per-library pause/resume with live sidebar progress — alongside the 1.2.0 milestones below. Base media-server features require App and core 1.2.0 or later; 1.2.2 features require both sides to run 1.2.2 or later. <a href="/en/download.html">Downloads</a>.</p>
         </header>
         <ul class="card-grid card-grid-2">
-          <li><a class="card" href="/en/media-server.html"><h3>Connect to a media server</h3><p>Let a computer or NAS scan films, shows, music and books, then pair the app to browse with viewer profiles, favorites and Continue Watching. The app can also serve its own libraries and manage viewer profiles with avatars, media passwords, Quick Connect and the unified-port Emby API.</p></a></li>
-          <li><a class="card" href="/en/media-library.html"><h3>Library browsing and metadata</h3><p>Filter by video, HDR, audio, SACD and subtitle availability, use multi-selection and context menus, filter Favorites and Search, mark books Read or Unread, click book subjects, and read local season NFO files and posters; audio and subtitle choices follow each title.</p></a></li>
-          <li><a class="card" href="/en/ai-translation.html#server-background"><h3>Background AI subtitles</h3><p>Submit films, episodes or whole seasons for subtitle generation and translation, and switch between on-device and connected media-server queues in Tasks → AI Subtitles with timing, pause, resume and queue reordering.</p></a></li>
+          <li><a class="card" href="/en/media-library.html#photos"><h3>Photo library (1.2.2+)</h3><p>Supports 18 standard image formats, 29 camera RAW formats, RAW+JPG pairing, Live Photos and optional home videos, with timeline, cluster map, local AI people and object recognition, EXIF filters and folder views across all apps and the web interface.</p></a></li>
+          <li><a class="card" href="/en/media-library.html#music-playlists"><h3>Music playlists (1.2.2+)</h3><p>Built-in Favorite Songs, synced user playlists across unlocked music libraries, and external .m3u / .m3u8 playlists, with 2×2 cover mosaics, song cover thumbnails, Save Queue as Playlist, multi-select and drag-and-drop editing on the web, and synced Continue Listening and History.</p></a></li>
+          <li><a class="card" href="/en/features.html#http3"><h3>HTTP/3 (QUIC) support (1.2.2+)</h3><p>Built-in HTTPS ports (19799/UDP for Core, 29799/UDP for app servers) serve HTTP/3 alongside TCP TLS; native apps automatically negotiate HTTP/3 with 1.2.2+ servers, remote CloudDrive or HTTP/3 reverse proxies with automatic TCP fallback. Browser web-app HTTP/3 requires a real trusted TLS certificate.</p></a></li>
+          <li><a class="card" href="/en/media-server.html"><h3>Connect to a media server (1.2.0+)</h3><p>Let a computer or NAS scan all six library types (movies, shows, mixed, music, books, plus photos from 1.2.2), then pair the app to browse with viewer profiles, favorites, playlists and Continue Watching. The app can also serve its own libraries and manage viewer profiles with avatars, media passwords, Quick Connect and the unified-port Emby API.</p></a></li>
+          <li><a class="card" href="/en/media-library.html"><h3>Library browsing and management</h3><p>From 1.2.2, pause or resume background processing per library with live sidebar progress; filter by video, HDR, audio, SACD, EXIF and subtitles; use multi-selection, context menus, Favorites/Search filters, book Read/Unread and subjects, and local season NFO files and posters.</p></a></li>
+          <li><a class="card" href="/en/ai-translation.html#server-background"><h3>AI subtitles and Apple Intelligence</h3><p>Submit films, episodes or whole seasons for subtitle generation and translation, switching between on-device and media-server queues in Tasks → AI Subtitles; from app 1.2.2, eligible iPhone, iPad and Mac (26+) models — as well as Vision Pro — also offer Apple Intelligence on-device translation.</p></a></li>
           <li><div class="card"><h3>Players and readers</h3><p>Accurate per-scene Dolby Vision RPU dynamic metadata response across P5, P7, P8 and P8.4 on all platforms; Apple TV adds 8K HEVC / 8K AV1 hardware playback and renders TrueHD Atmos and DTS:X to 7.1.4 PCM; video adds A–B repeat, video-track switching and streaming large PGS sidecars; music brings lyrics, queues and SACD multichannel areas together; read CBR comics, JPEG XL and AVIF (still and animated) images.</p></div></li>
-          <li><div class="card"><h3>Platform updates</h3><p>Both Apple TV and Android TV support Profile 7 FEL enhancement-layer composition in native Dolby Vision mode; Android and Meta Quest add system folder picker (SAF) local storages and Upload Folder, and Android TV adds Alipay QR checkout; plus iPhone Duo fold layouts, Mac menu bar mode, a Windows music window, and immersive listening rooms and home theater on Vision Pro and Quest.</p></div></li>
-          <li><a class="card" href="/en/web-player.html"><h3>Independent web player</h3><p>The core’s browser interface adds WebGPU Dolby Vision dynamic display mapping with extended HDR output in Chrome and Edge, embedded MKV fonts and streaming large PGS subtitles without server transcoding.</p></a></li>
+          <li><a class="card" href="/en/web-player.html"><h3>Independent web player</h3><p>The core’s browser interface adds WebGPU Dolby Vision dynamic display mapping with extended HDR output in Chrome and Edge, embedded MKV fonts, streaming large PGS subtitles, music playlist editing and photo-library home video playback without server transcoding.</p></a></li>
         </ul>
         <p class="chip-note">Connecting to a server requires App Pro. Serving this device’s libraries requires App Pro and an eligible core plan (monthly, yearly or full Lifetime; Lifetime Lite is excluded). Keep the serving device running; background availability depends on the operating system. <a href="/en/pricing.html#media-server-h">Membership details</a></p>
       </div>

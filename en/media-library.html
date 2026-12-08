@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Media library — CloudDrive2</title>
-  <meta name="description" content="The media library in the CloudDrive2 apps turns the films, shows, music and books in your cloud storage into a poster wall. How folders and file names are recognized, which sites the scraper uses, what every option does, media info, people and box sets, parental control, the Emby API for other apps, how the information is stored on each device, and how libraries sync across devices.">
+  <meta name="description" content="The media library in CloudDrive2 apps and media server organizes films, shows, music, books and photos into poster walls and photo galleries, with music playlists, photo timeline/map/local AI people clustering, per-library pause/resume and cross-device sync.">
   <link rel="canonical" href="https://www.clouddrive2.com/en/media-library.html">
   <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/media-library.html">
   <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/media-library.html">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CloudDrive2">
   <meta property="og:title" content="Media library — CloudDrive2">
-  <meta property="og:description" content="The films, shows, music and books in your cloud storage as a poster wall, with no media server. The information stays on your own devices and in your own storage.">
+  <meta property="og:description" content="Turn the films, shows, music, books and photos in your cloud storage into libraries with music playlists and local AI photo organization, with no extra media server required.">
   <meta property="og:url" content="https://www.clouddrive2.com/en/media-library.html">
   <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -73,10 +73,10 @@
       <div class="container">
         <p class="eyebrow">App Pro feature</p>
         <h1>Media library</h1>
-        <p class="release-line">Local media libraries work across all apps; 1.2.0 adds media-server connections, season metadata and posters, and server background AI subtitles.</p>
-        <p class="hero-lede">Choose folders in your cloud storage, and the CloudDrive2 app turns the films, shows, music and books in them into libraries with posters, plots and cast. No Emby, Jellyfin or Plex server is needed: NFO files and artwork already in the folders come first, and what they leave out can be looked up on TMDB and other sites; if you already run an Emby or Jellyfin server, you can import its libraries. The results stay on your own devices, and can sync across them through your own cloud storage.</p>
+        <p class="release-line">1.2.2 adds Photo Library, Music Playlists, Chinese Pinyin-initial search, multi-version season switching, overlapping folders across compatible libraries, cross-platform Dual Subtitles, and per-library pause/resume with live sidebar progress — alongside 1.2.0 media-server connections, season metadata and posters, and server background AI subtitles.</p>
+        <p class="hero-lede">Choose cloud or local folders, and CloudDrive2 organizes the films, shows, music, books and photos in them into libraries with posters, plots, cast, music playlists, timelines and maps. No Emby, Jellyfin or Plex server is needed: NFO files and artwork already in the folders come first, missing video/music/book metadata can be looked up on TMDB and other sites, and photo EXIF, face and object recognition run locally; if you already run an Emby or Jellyfin server, you can import its libraries. The results stay on your own devices and can sync across them through your own cloud storage.</p>
         <ul class="chips">
-          <li><a class="chip chip-video" href="#types">Library types</a></li>
+          <li><a class="chip chip-video" href="#types">Six library types</a></li>
           <li><a class="chip" href="#create">Creating and options</a></li>
           <li><a class="chip chip-cloud" href="#import">Import from Emby or Jellyfin</a></li>
           <li><a class="chip chip-video" href="#video">How videos are recognized</a></li>
@@ -90,8 +90,11 @@
           <li><a class="chip chip-video" href="#skip">Skip intro and ending</a></li>
           <li><a class="chip chip-backup" href="#sidecars">Saving NFO and artwork</a></li>
           <li><a class="chip chip-audio" href="#music">Music libraries</a></li>
+          <li><a class="chip chip-audio" href="#music-playlists">Music playlists</a></li>
           <li><a class="chip chip-audio" href="#books">Book libraries</a></li>
+          <li><a class="chip chip-video" href="#photos">Photo libraries</a></li>
           <li><a class="chip" href="#index">Library data</a></li>
+          <li><a class="chip" href="#pause-library">Pause and progress</a></li>
           <li><a class="chip chip-cloud" href="#sync-modes">Two sync modes</a></li>
           <li><a class="chip chip-cloud" href="#sync">Sync across devices</a></li>
           <li><a class="chip chip-cloud" href="#sync-data">Sync scanned data</a></li>
@@ -113,8 +116,8 @@
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">Types</p>
-          <h2 id="types-h">Five kinds of library</h2>
-          <p>A library is one or more folders. They can be on any cloud storage, WebDAV server, NAS or local disk that CloudDrive2 can list. Different libraries' folders may overlap.</p>
+          <h2 id="types-h">Six kinds of library</h2>
+          <p>A library is one or more folders. They can be on any cloud storage, WebDAV server, NAS or local disk that CloudDrive2 can list. Compatible libraries (such as two Movie libraries or Mixed libraries; standalone Movies and TV Shows libraries stay separate) can include overlapping or nested folders — global search deduplicates items while details offer a Go to Library link for every matching library.</p>
         </header>
         <div class="table-scroll">
           <table class="matrix-table">
@@ -125,8 +128,9 @@
               <tr><th scope="row">Movies</th><td>Films, including Blu-ray and DVD folders, ISOs, films in parts and multiple versions</td><td>NFO and artwork, TMDB</td><td>Poster wall, shelves, box sets</td></tr>
               <tr><th scope="row">TV Shows</th><td>Shows, seasons and episodes, anime included</td><td>NFO and artwork, TMDB, and Bangumi for anime</td><td>Poster wall, seasons, episodes, Next Up</td></tr>
               <tr><th scope="row">Mixed</th><td>Films and shows together, told apart automatically</td><td>As above</td><td>Film and show shelves</td></tr>
-              <tr><th scope="row">Music</th><td>Albums: a folder of tracks, multi-disc albums, a cue sheet with one big file, SACD ISOs</td><td>Tags in the music files, cue sheets, a SACD's disc text, MusicBrainz</td><td>Albums, artists, folders</td></tr>
+              <tr><th scope="row">Music</th><td>Albums and playlists: a folder of tracks, multi-disc albums, a cue sheet with one big file, SACD ISOs, .m3u / .m3u8 playlists</td><td>Tags in the music files, cue sheets, a SACD's disc text, MusicBrainz</td><td>Albums, playlists, artists, folders</td></tr>
               <tr><th scope="row">Books</th><td>EPUB, MOBI, AZW3, CBZ, CBR, PDF, TXT, Calibre libraries</td><td>Calibre's metadata.opf, the book file's own metadata, Open Library</td><td>Books, authors, series, folders</td></tr>
+              <tr><th scope="row">Photos</th><td>18 standard image formats, 29 camera RAW formats, RAW+JPG pairing, Live Photos and optional home videos</td><td>EXIF / XMP / IPTC metadata, offline place-name lookup (optional online street lookup), local on-device AI face and object recognition</td><td>Timeline, map, people, folders, EXIF filters, favorites</td></tr>
             </tbody>
           </table>
         </div>
@@ -136,11 +140,11 @@
             <h3>Where libraries appear</h3>
             <p>Libraries appear in the app's Media interface as "CloudDrive Libraries", next to Emby and Jellyfin servers. Choose Media under Settings → Interface to start the app on the poster wall.</p>
             <ul>
-              <li><strong>Home</strong>: Featured, Continue Watching, Next Up, Continue Listening, Continue Reading, and a "Latest" row for each library. You can remove albums from Continue Listening and mark books Read or Unread (with a checkmark badge on the card). A library being scanned or synced shows its state, such as Scanning, Identifying or Syncing; one that another device scans shows Elsewhere or Waiting (see <a href="#one-scanner">One device scans a library</a>).</li>
+              <li><strong>Home</strong>: Featured, Continue Watching, Next Up, Continue Listening (albums and music playlists), Continue Reading, and a "Latest" row for each library. You can remove albums or playlists from Continue Listening and mark books Read or Unread (with a checkmark badge on the card). A library being scanned, identified or synced shows live progress or a Paused indicator on its status line and in the left sidebar, with a pause/resume button right beside the status line (see <a href="#pause-library">Pausing background work and sidebar progress</a>); one that another device scans shows Elsewhere or Waiting (see <a href="#one-scanner">One device scans a library</a>).</li>
               <li><strong>Featured</strong>: a carousel at the top of Home with titles from Continue Watching, Next Up and the newest in each library. Titles of a locked private library, and titles above parental control's rating limit while locked, are never featured.</li>
-              <li><strong>Search</strong>: translated and alternative titles are found too, accents and Traditional or Simplified Chinese don't matter, and search results support the same filters as libraries. A song is found once its album's page has been opened.</li>
-              <li><strong>Favorites</strong>: Favorites, between Home and Search in the sidebar (in the tab bar at the bottom on phones and iPad), lists the titles, people and expandable favorite genres, studios and tags you favorited (with filters). Favorites are kept apart from library data, so Clear library data and a rescan keep them, and they sync with <a href="#sync">Sync libraries across devices</a>.</li>
-              <li><strong>Show in Files</strong>: the page of a film, an episode, an album or a book opens the file browser in the folder that holds its file, with the file selected and scrolled into view. A film selects its video file (a disc its BDMV or VIDEO_TS folder); a show and an album folder open their own folder. Hidden while parental control is locked.</li>
+              <li><strong>Search</strong>: translated and alternative titles are found too, Chinese Pinyin-initial search is supported (for example, typing <code>SZSS</code> finds 双子杀手 across titles, people and music; Android TV adds a side-by-side A–Z / 0–9 quick keypad), accents and Traditional or Simplified Chinese don't matter, and filter selections apply immediately as you pick them without closing the filter dialog. A song is found once its album's page has been opened; photo libraries search dates, cameras, lenses, locations, people and recognized objects/scenes.</li>
+              <li><strong>Favorites</strong>: Favorites, between Home and Search in the sidebar (in the tab bar at the bottom on phones and iPad), lists the titles (including photos), people and expandable favorite genres, studios and tags you favorited (with filters). Favorites are kept apart from library data, so Clear library data and a rescan keep them, and they sync with <a href="#sync">Sync libraries across devices</a>.</li>
+              <li><strong>Show in Files</strong>: the page of a film, an episode, an album or a book, as well as the photo viewer, opens the file browser in the folder that holds its file, with the file selected and scrolled into view. A film selects its video file (a disc its BDMV or VIDEO_TS folder); a show and an album folder open their own folder. Hidden while parental control is locked or when connected to a remote media server whose paths are not mounted on this device.</li>
             </ul>
           </div>
           <div>
@@ -161,7 +165,7 @@
         <header class="band-head">
           <p class="eyebrow">Creating</p>
           <h2 id="create-h">Creating a library, and every option</h2>
-          <p>In Settings → Media Libraries, choose Add Library (needs App Pro); Home can add one too. The library editor lists these options in this order. Music and book libraries don't have Metadata language, Prefer online info, recognition words or shelves; "Save info and artwork beside the media" works for them too.</p>
+          <p>In Settings → Media Libraries, choose Add Library (needs App Pro); Home can add one too. The library editor lists these options in this order. Music, book and photo libraries don't have Metadata language, Prefer online info, recognition words or shelves; "Save info and artwork beside the media" works for video, music and book libraries, while photo libraries have their own switches for home videos, EXIF and local AI.</p>
         </header>
         <div class="table-scroll">
           <table class="matrix-table">
@@ -170,10 +174,12 @@
             </thead>
             <tbody>
               <tr><th scope="row">Name</th><td>The first folder's name</td><td>Shown in the library list, on Home and in the sidebar.</td></tr>
-              <tr><th scope="row">Type</th><td>Movies</td><td>Movies, TV Shows, Mixed, Music or Books. A Movies library never treats a folder as a show. In a TV Shows library, every folder with videos is a show. A Mixed library tells them apart.</td></tr>
+              <tr><th scope="row">Type</th><td>Movies</td><td>Movies, TV Shows, Mixed, Music, Books or Photos. A Movies library never treats a folder as a show. In a TV Shows library, every folder with videos is a show. A Mixed library tells them apart. A Photos library organizes photos and optional home videos.</td></tr>
               <tr><th scope="row">Folders</th><td>—</td><td>At least one. Add Folder picks from everything CloudDrive2 can reach, except the root / itself. A folder inside another folder of the same library is dropped. Removing a folder doesn't delete its files.</td></tr>
               <tr><th scope="row">Private Library</th><td>Off</td><td>Shown only after the PIN is entered; see <a href="#private">Private libraries</a>. The first private library asks you to set a PIN.</td></tr>
-              <tr><th scope="row">Look up online</th><td>On for a normal library, off for a private one</td><td>Titles without an NFO are looked up on TMDB; music libraries use MusicBrainz and book libraries Open Library. The matching switch under Settings → Media Libraries → Identification must be on too (it is on by default). Off: nothing about this library is sent to those sites. Only a title you pick yourself in Identify… is fetched by its id.</td></tr>
+              <tr><th scope="row">Look up online</th><td>On for a normal library, off for a private one</td><td>Titles without an NFO are looked up on TMDB; music libraries use MusicBrainz and book libraries Open Library; for photo libraries, this enables optional online street-level place-name lookup only (city/country names use the offline database, and face and object recognition always run locally). The matching switch under Settings → Media Libraries → Identification must be on too (it is on by default). Off: nothing about this library is sent to those sites. Only a title you pick yourself in Identify… is fetched by its id.</td></tr>
+              <tr><th scope="row">Photo options (photo libraries only)</th><td>EXIF and “Show faces by default” on; others individually toggleable</td><td>Independently toggle Include home videos, EXIF extraction, local AI face recognition, “Show faces by default” (synced across devices without resetting photo AI data), and local AI object/scene recognition, plus a consistent Library Settings button across platforms. See <a href="#photos">Photo libraries</a>.</td></tr>
+              <tr><th scope="row">Pause background processing</th><td>Off</td><td>Pauses scanning, metadata lookup, media info detection, EXIF extraction and photo face/object recognition for this library so another library can process immediately. Also available as a pause/resume button beside the library's status line. Kept in memory only and resumes automatically after a restart. See <a href="#pause-library">Pausing background work and sidebar progress</a>.</td></tr>
               <tr><th scope="row">Metadata language</th><td>Follow interface</td><td>The language a video library's titles, plots and people are fetched and shown in: Follow interface, English, Simplified Chinese or Traditional Chinese. With Follow interface, switching the interface language shows titles and plots in the new language at once. See <a href="#scraper">Scraping and matching</a>.</td></tr>
               <tr><th scope="row">Prefer online info</th><td>Off</td><td>Titles, plots and artwork come from TMDB even when .nfo files or pictures sit beside the media; those are used only where TMDB has nothing. An .nfo's TMDB or IMDb id still decides which title it is. Needs Look up online.</td></tr>
               <tr><th scope="row">Save info and artwork beside the media</th><td>Off</td><td>Writes .nfo files, posters and backdrops into the library's folders, for Kodi, Jellyfin, Emby and Infuse. Sub-options: Copies for Infuse, and Actor photos (.actors folder). Music libraries get album.nfo and the album cover, and book libraries an OPF and the cover. See <a href="#sidecars">Saving NFO and artwork</a>.</td></tr>
@@ -300,7 +306,7 @@
               <li>Extras and trailers belong to their title, such as <code>trailers</code> and <code>featurettes</code> folders, files whose names end in <code>-trailer</code>, and fansub <code>[NCOP]</code> and <code>[NCED]</code> files.</li>
               <li>NAS and system folders are not read, such as <code>@eaDir</code>, <code>#recycle</code> and <code>$RECYCLE.BIN</code>.</li>
               <li>Videos with words such as test, sample or demo in their names are treated as test clips and never looked up.</li>
-              <li>Several files of one film in a library become one title, with each file as a version to choose on its page.</li>
+              <li>Several files of one film in a library become one title, with each file as a version to choose on its page; TV seasons also expose a season-header version selector that preserves your chosen version across episodes and shares folded episode progress across versions, alongside bilingual season-pack grouping and quick <code>&lt;</code> / <code>&gt;</code> episode rail paging.</li>
             </ul>
           </div>
           <div>
@@ -609,11 +615,11 @@ tv:
             <h3>Search, History and Go to Library</h3>
             <ul>
               <li>A search opened from a library's page looks in that library first, with a switch to All libraries. Search also finds the artists and authors whose names hold the term.</li>
-              <li>History lists the albums of songs played to the end, beside the films and episodes watched.</li>
-              <li>Go to Library on a film, show, album or book page opens the library it is in, at that title.</li>
+              <li>History lists completed albums and music playlists beside the films and episodes watched.</li>
+              <li>Go to Library on a film, show, album or book page opens the library it is in, at that title (listing every matching library when folders overlap).</li>
             </ul>
             <h3 id="ai-subtitles">Generate AI subtitles</h3>
-            <p>A film's or show's page, and a selection of several titles in a library, have Generate AI subtitles, with the same options as background AI subtitles in the file manager; a film in several parts gets every part. On a device that organizes its own libraries the job joins that device's AI subtitles queue; connected to a <a href="/en/media-server.html#ai-subtitles">media server</a>, the server makes them. See <a href="/en/ai-translation.html">AI subtitle translation</a>.</p>
+            <p>A film's or show's page, and a selection of several titles in a library, have Generate AI subtitles, with the same options as background AI subtitles in the file manager; a film in several parts gets every part. On a device that organizes its own libraries the job joins that device's AI subtitles queue; connected to a <a href="/en/media-server.html#ai-subtitles">media server</a>, Apple, Android and Windows apps (1.2.2+) default to the server when available and also offer “Translate on this device” (used automatically when server AI subtitles are off or unavailable), syncing finished subtitles back to the server. See <a href="/en/ai-translation.html">AI subtitle translation</a>.</p>
           </div>
         </div>
       </div>
@@ -746,6 +752,25 @@ tv:
             <p>Lyrics (a matching .lrc file, or lyrics in the tags) are shown by the audio player.</p>
           </div>
         </div>
+
+        <h3 id="music-playlists">Music playlists (1.2.2 and later)</h3>
+        <p>From App and core 1.2.2, music libraries support three kinds of playlist across the web interface and all CloudDrive2 platform apps:</p>
+        <div class="split">
+          <div>
+            <ul>
+              <li><strong>Favorite Songs</strong>: a built-in playlist pinned at the top of your playlists, collecting every favorited track across visible, unlocked music libraries.</li>
+              <li><strong>User playlists</strong>: create, rename, reorder and delete playlists with tracks drawn from any visible, unlocked music library. Tracks belonging to a locked private music library stay hidden until unlocked. User playlists sync across devices with <a href="#sync">Sync libraries across devices</a>, or stay live on a <a href="/en/media-server.html">media server</a>.</li>
+              <li><strong>External <code>.m3u</code> / <code>.m3u8</code> playlists</strong>: <code>.m3u</code> and <code>.m3u8</code> files placed outside album folders in a music library are scanned as playlists automatically, including custom cover artwork via <code>#EXTIMG:</code>.</li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li><strong>Artwork and sorting</strong>: playlist cards generate 2×2 album cover mosaics, while playlist views and play queues show song cover thumbnails. Sort playlists by name, date or duration (with Favorite Songs pinned first), with duplicate-safe track ordering.</li>
+              <li><strong>Quick creation and editing</strong>: save the current audio queue directly with <strong>Save Queue as Playlist</strong>. On the web, select multiple tracks on an album page to add at once, and edit playlists with drag-and-drop, Move Up/Down and batch removal.</li>
+              <li><strong>Continue Listening and History</strong>: playlists appear in Home's Continue Listening row and in History, syncing through <a href="/en/progress-sync.html">progress sync</a> without flooding your history with every individual album in the playlist.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -797,8 +822,49 @@ tv:
       </div>
     </section>
 
+    <!-- ── photos ────────────────────────────────────────────────────── -->
+    <section class="band band-alt" id="photos" aria-labelledby="photos-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Photos · 1.2.2 and later</p>
+          <h2 id="photos-h">Photo libraries</h2>
+          <p>From App and core 1.2.2, organize photos and optional home videos in your cloud and local folders across the web interface (with a media server) and the CloudDrive2 apps on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android phones/tablets/TVs, Meta Quest and Windows. Indexing, EXIF extraction and AI face and object recognition run locally on your own device or server — your photos are never uploaded to third-party AI services.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Supported formats and grouping</h3>
+            <ul>
+              <li><strong>18 standard image formats</strong>: JPG / JPEG / JFIF, HEIC / HEIF, AVIF / AVIS, JPEG XL (JXL), PNG, WebP, GIF, TIFF / TIF, BMP, ICO, SVG, JP2 / J2K.</li>
+              <li><strong>29 camera RAW formats</strong>: ARW, CR2, CR3, CRW, NEF, NRW, DNG, RAF, ORF, ORI, RW2, RWL, PEF, SRW, SR2, SRF, MRW, X3F, 3FR, FFF, IIQ, DCR, KDC, ERF, MEF, MOS, RWZ, GPR, RAW.</li>
+              <li><strong>Automatic pairing and sidecars</strong>: pairs matching <strong>RAW+JPG</strong> shots automatically (using the paired JPG for full-resolution viewing and downloads), keeps <strong>Live Photo</strong> companion clips (<code>.mov</code> / <code>.mp4</code>) attached, and recognizes <code>.xmp</code> sidecars.</li>
+              <li><strong>Home videos (optional)</strong>: turn on <strong>Include home videos</strong> in the photo library's settings to show MP4, MOV, MKV, M4V and similar clips alongside your photos on the timeline and play them directly in the app or web video player.</li>
+            </ul>
+            <h3>Browsing views</h3>
+            <ul>
+              <li><strong>Timeline and gallery</strong>: justified aspect-ratio gallery and grid views with a proportional date scrubber and a newest-first / oldest-first sort toggle.</li>
+              <li><strong>Interactive map</strong>: zoomable map with cluster pins (supporting WGS-84 and GCJ-02 coordinates); selecting a cluster shows the photos in that area, and clicking Show on Map or the mini-map in the photo viewer zooms tightly and highlights the exact target location.</li>
+              <li><strong>People</strong>: face-cropped portraits sortable by photo count (default), name (with Chinese pinyin ordering) or recently modified, with All / Named / Unnamed filtering plus name search, inline rename, merge, hide, set cover and delete editing, manual face-box drawing and object tag editing inside the viewer, and a per-library “Show faces by default” toggle.</li>
+              <li><strong>Folders and Favorites</strong>: browse by original folder hierarchy, favorite photos alongside other media, and search across dates, cameras, lenses, places, people, Chinese Pinyin initials and recognized scenes/objects.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>EXIF metadata and filters</h3>
+            <p>Extracts EXIF, XMP and IPTC metadata including camera make and model, lens, aperture, shutter speed, ISO, focal length, 35mm equivalent, flash, rating, GPS coordinates and image dimensions. Expand the multi-select EXIF &amp; exposure filter panel (across Web, Apple, Android/TV, Quest and Windows) to combine years, countries, cities, camera make/model, lens, aperture/shutter/ISO/focal length, rating, format, favorites, people or recognized scenes and objects, with filters applying immediately.</p>
+            <h3>Local on-device AI and per-library switches</h3>
+            <ul>
+              <li><strong>Face and object recognition</strong>: uses local AI models stored on your own device or media server to cluster faces and tag scenes/objects. Models can be downloaded and managed in settings (Windows and apps let you manage local Photo AI models even while linked to a remote media server), and photo contents are never sent to external AI providers.</li>
+              <li><strong>Place-name lookup</strong>: city and country names are resolved locally using an offline place-name database; optional street-level lookup runs only when Look up online is enabled on a non-private photo library.</li>
+              <li><strong>Independent switches</strong>: each photo library can independently enable or disable Include home videos, EXIF extraction, face recognition, “Show faces by default” and object/scene recognition.</li>
+            </ul>
+            <h3>Integrated viewer</h3>
+            <p>Opening a photo launches the platform's full image viewer with auto-hiding fullscreen controls (revealed on mouse move, click or touch), zoom, rotation and flip, an expandable EXIF and face/tag-editing drawer, a clickable mini-map, Go to Library and Show in Files; home videos play inline inside the viewer using the CloudDrive player engine (with subtitles, speed, video info, faces and tags) across Web, Apple, Android/TV, Quest VR and Windows, with Windows adding a frameless viewer window and docked Properties panel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ── library data ──────────────────────────────────────────────── -->
-    <section class="band band-alt" id="index" aria-labelledby="index-h">
+    <section class="band" id="index" aria-labelledby="index-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">Library data</p>
@@ -812,9 +878,9 @@ tv:
               <tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Kept</th><th scope="col">Synced</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Library settings, PIN check, identifications</th><td>App data, one copy per CloudDrive account</td><td>Always</td><td>With sync on</td></tr>
+              <tr><th scope="row">Library settings, PIN check, identifications, user music playlists and photo people edits</th><td>App data, one copy per CloudDrive account</td><td>Always</td><td>With sync on</td></tr>
               <tr><th scope="row">Hearts (Favorites)</th><td>A file of their own beside the library database</td><td>Always; Clear library data and rescans keep them</td><td>With Sync libraries across devices</td></tr>
-              <tr><th scope="row">Folder verdicts, title and show details, music tags, book metadata, media info, people, played state</th><td>The library database, per account</td><td>Always; read again when a file's size or modified time changes, or after Clear library data</td><td>With Sync scanned data</td></tr>
+              <tr><th scope="row">Folder verdicts, title and show details, music tags, book metadata, photo EXIF / face clusters / object tags, media info, people, played state</th><td>The library database, per account</td><td>Always; read again when a file's size or modified time changes, or after Clear library data</td><td>With Sync scanned data</td></tr>
               <tr><th scope="row">Posters, backdrops, covers, people's photos</th><td>A pictures folder beside the library database</td><td>Picture limit, 1 GB by default; past it, the pictures shown longest ago go first. Logos are always kept</td><td>Posters and covers can come from your other devices as picture packs, with Sync scanned data (off by default on TVs)</td></tr>
               <tr><th scope="row">Needs review and Not found results, with candidates</th><td>The library database</td><td>Looked up again after 7 days</td><td>The Needs review list syncs, for the web page</td></tr>
               <tr><th scope="row">TMDB, MusicBrainz, Open Library and Bangumi answers</th><td>A file of their own (answers) beside the library database</td><td>3 to 30 days; forgotten after 60 days, and the oldest first above 400 MB. Clear library data keeps them</td><td>With Sync scanned data</td></tr>
@@ -839,6 +905,12 @@ tv:
               <li>A library scanned completely isn't scanned again by itself. Scan again in the library's settings sets an interval for automatic scans, and Scan now or Scan this folder scans at once. Scan this folder reads the folder and everything under it from the cloud again; Scan this title on a film's or show's page reads only that title's folder. Both find what was changed in the cloud's own app or website.</li>
               <li>A first scan that was stopped goes on from where it stopped at the next start, until it is complete.</li>
             </ul>
+            <h3 id="pause-library">Pausing background work and sidebar progress (1.2.2 and later)</h3>
+            <ul>
+              <li>From App and core 1.2.2, any library's <strong>background processing can be paused or resumed individually</strong> (folder scanning, metadata lookup, media info detection, EXIF extraction and photo face/object recognition) using the pause/resume button right beside the library's status line or the switch in its settings. Pausing a large library lets another waiting library start immediately.</li>
+              <li>The paused state stays in memory only and does not alter your saved library settings; processing resumes automatically after the app or server restarts.</li>
+              <li>The left sidebar displays live per-library background progress and paused indicators across the web interface and all platform apps.</li>
+            </ul>
           </div>
           <div>
             <h3 id="new-files">Picking up new files by itself</h3>
@@ -860,7 +932,7 @@ tv:
     </section>
 
     <!-- ── sync ──────────────────────────────────────────────────────── -->
-    <section class="band" id="sync" aria-labelledby="sync-h">
+    <section class="band band-alt" id="sync" aria-labelledby="sync-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">Sync</p>
@@ -902,7 +974,7 @@ tv:
               <li>Each library's settings, including its folders, recognition words, shelves and the device that scans it; deleting a library syncs too.</li>
               <li>The PIN check (not the PIN itself).</li>
               <li>The identifications of titles, albums and books, your choices included.</li>
-              <li>Favorites, and each season's <a href="#skip">intro and ending</a> times.</li>
+              <li>Favorites, user music playlists, photo people edits, and each season's <a href="#skip">intro and ending</a> times.</li>
               <li>The Needs review list, for the <a href="#web">web page</a>.</li>
             </ul>
             <h3>What doesn't</h3>
@@ -938,7 +1010,7 @@ tv:
     </section>
 
     <!-- ── sync-data ─────────────────────────────────────────────────── -->
-    <section class="band band-alt" id="sync-data" aria-labelledby="sync-data-h">
+    <section class="band" id="sync-data" aria-labelledby="sync-data-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">Sync</p>
@@ -949,7 +1021,7 @@ tv:
           <div>
             <h3>What a device shares</h3>
             <ul>
-              <li>What it read from the files: NFO details, <a href="#mediainfo">media info</a>, music tags, cue sheets, SACD disc text and book metadata.</li>
+              <li>What it read from the files: NFO details, <a href="#mediainfo">media info</a>, music tags, cue sheets, SACD disc text, book metadata, and photo EXIF, face clusters and object tags.</li>
               <li>Each folder's result, and the list of titles of a library scanned completely. A device that takes the list shows the whole library at once, and reads what changed only when a change is found or you ask for a scan.</li>
               <li>The results of online lookups, Needs review and Not found included, and the details of people.</li>
               <li>Private libraries' data too: private only hides those libraries on the media screens and doesn't limit access to your storage.</li>
@@ -1018,7 +1090,7 @@ tv:
     </section>
 
     <!-- ── private ───────────────────────────────────────────────────── -->
-    <section class="band" id="private" aria-labelledby="private-h">
+    <section class="band band-alt" id="private" aria-labelledby="private-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">Private</p>
@@ -1045,7 +1117,7 @@ tv:
     </section>
 
     <!-- ── parental control ──────────────────────────────────────────── -->
-    <section class="band band-alt" id="parental" aria-labelledby="parental-h">
+    <section class="band" id="parental" aria-labelledby="parental-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">Parental control</p>
@@ -1078,7 +1150,7 @@ tv:
     </section>
 
     <!-- ── emby-compatible api ───────────────────────────────────────── -->
-    <section class="band" id="emby-api" aria-labelledby="emby-api-h">
+    <section class="band band-alt" id="emby-api" aria-labelledby="emby-api-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">Other apps</p>
@@ -1113,7 +1185,7 @@ tv:
     </section>
 
     <!-- ── privacy ───────────────────────────────────────────────────── -->
-    <section class="band band-alt" id="privacy" aria-labelledby="privacy-h">
+    <section class="band" id="privacy" aria-labelledby="privacy-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">Privacy</p>
@@ -1125,6 +1197,7 @@ tv:
               <li><strong>CloudDrive's servers</strong>: receive nothing from the media library.</li>
               <li><strong>Information sources</strong>: only when their switch and the library's Look up online are both on, and only <a href="#sites">what the table lists</a>, such as a title and year. File contents, paths and accounts are never sent. Opening an artist or author page sends the MusicBrainz id or the author's name on to Wikidata and Wikipedia.</li>
               <li><strong>The AI service you choose</strong>: only with AI identification on, the chosen libraries' unidentified items' paths below their library folder, their file names, and the tags, cue sheets, SACD text or OPF read from them (Windows sends no table of contents, catalogue numbers or SACD text). Private libraries are never sent. Some services may train on what is sent under a free plan; DeepSeek stores data in mainland China.</li>
+              <li><strong>Photo local AI and place names</strong>: face clustering and object/scene recognition run entirely on your own device or media server — photo contents are never sent to any third-party AI service. City and country names are resolved locally from the built-in offline place-name database; coordinates are used for online street-level lookup only when Look up online is enabled on a non-private photo library.</li>
               <li><strong>Your Emby or Jellyfin server</strong>: only when you <a href="#import">import</a>, it is read with your sign-in: its libraries, titles, people, pictures and your watch history. Nothing is written to it.</li>
               <li><strong>Apps on your network</strong>: only with the Emby API on, apps holding a key can read the titles and people in the libraries it reaches.</li>
               <li><strong>Your storage</strong>: the sync files when sync is on; the scanned-data packs, picture files, and people's photos from other apps and imported servers when Sync scanned data is on; NFO files and artwork when saving them is on; the NFO and pictures in a film's folder when you save Edit metadata….</li>
@@ -1139,7 +1212,7 @@ tv:
     </section>
 
     <!-- ── faq ───────────────────────────────────────────────────────── -->
-    <section class="band" id="faq" aria-labelledby="faq-h">
+    <section class="band band-alt" id="faq" aria-labelledby="faq-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">FAQ</p>
@@ -1276,6 +1349,20 @@ tv:
           <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Can MoviePilot or a similar tool fill in the cast's photos?</summary>
           <div class="acc-body">
             <p>Yes, on a Mac, iPhone, iPad, Apple TV, Apple Vision Pro, Android phone or TV, or Windows PC (not on Meta Quest). Open Settings → Media Libraries → Advanced → Emby API for other apps, make a key for the tool, choose Emby as the server type in the tool, and enter the server address and the key. The names, biographies and photos the tool sends show first; see <a href="#emby-api">Emby API for other apps</a>.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Do photo face and object recognition upload my photos to a third-party service?</summary>
+          <div class="acc-body">
+            <p>No. Face clustering and object/scene recognition run locally on your own device or media server using local AI models, and your photos are never sent to any external AI provider. You can also turn off EXIF extraction, face recognition or object recognition individually per photo library. City and country names are resolved offline; coordinates are only used for street-level lookup when Look up online is enabled on a non-private photo library.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>A large library is still scanning or analyzing — how do I let another library go first?</summary>
+          <div class="acc-body">
+            <p>Click the pause button beside that library's status line, or turn on Pause background processing in the library's settings. Any waiting library starts processing right away, and the left sidebar shows live progress and paused indicators for each library. Paused state stays in memory only and resumes automatically after a restart; see <a href="#pause-library">Pausing background work and sidebar progress</a>.</p>
           </div>
         </details>
       </div>

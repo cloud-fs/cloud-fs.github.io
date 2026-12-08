@@ -85,19 +85,19 @@
 
     <section class="band band-alt" id="media-120" aria-labelledby="media-120-h">
       <div class="container container-narrow">
-        <header class="band-head"><p class="eyebrow">1.2.0</p><h2 id="media-120-h">开始使用 1.2.0 媒体功能</h2></header>
-        <p>请使用 1.2.0 及以上版本的应用和核心服务。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。</p>
+        <header class="band-head"><p class="eyebrow">1.2.0 – 1.2.2 · 媒体服务器与媒体库</p><h2 id="media-120-h">开始使用媒体服务器与媒体库</h2></header>
+        <p>媒体服务器基础功能需要 1.2.0 及以上版本的应用和核心服务；<a href="/media-library.html#photos">相册媒体库</a>、<a href="/media-library.html#music-playlists">音乐播放列表</a>、全平台双字幕、中文拼音首字母搜索、按媒体库暂停后台处理与 <a href="/features.html#http3">HTTP/3</a> 需要 1.2.2 及以上版本。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。</p>
         <ol>
-          <li>更新提供服务的设备，在设置中打开「媒体服务器」，选择或创建同步目录，添加媒体库目录并开启服务。保持该设备运行，等待首次扫描完成。</li>
+          <li>更新提供服务的设备，在设置中打开「媒体服务器」，选择或创建同步目录，添加媒体库目录并开启服务（Apple 与 Windows 应用还可在「设置 → Web 服务器」中配置本机 HTTPS 与 HTTP/3）。保持该设备运行，等待首次扫描完成。</li>
           <li>在客户端应用中打开「设置 → 媒体库 → 连接媒体服务器」，选择发现的服务器或输入地址，按提示完成配对，再选择保存进度和收藏的观看用户。</li>
           <li>在浏览器中进入核心服务的媒体界面浏览媒体库。如果只想播放文件，可直接从「文件」打开独立网页播放器，不必先创建媒体库。</li>
-          <li>需要后台字幕时，先在服务器配置语音识别和翻译服务，再从影片、单集或整季详情提交任务。任务无需播放视频；媒体服务器不提供播放中的实时 AI 字幕。</li>
+          <li>需要后台字幕时，可直接在详情页提交任务：连接媒体服务器时默认由服务器生成，1.2.2 起 Apple、Android 与 Windows 应用也可选「在本设备翻译」并自动回传媒体服务器（服务器未启用 AI 字幕时直接在本机完成）。</li>
         </ol>
         <p>用 API 令牌把另一台 CloudDrive 添加为云存储，是访问它的文件；这与媒体服务器配对不同，也不会复制所有应用设置。</p>
         <p>「任务」新增网盘请求频率统计，可查看每个账号每秒发送的请求数，还可在云存储账户设置中为每个网盘账户单独设置每秒请求频率上限（QPS）。添加旧版 SFTP 服务器时，可按需开启「允许旧算法」以兼容旧服务器，此选项默认关闭。</p>
         <h3>播放或连接异常时</h3>
         <p>在浏览器默认设置下，普通 HTTP 地址可能无法使用 WebCodecs、WebGPU 等加速，导致 4K HEVC 卡顿。建议使用 HTTPS 或 localhost；Chrome 和 Edge 也可按指南对可信地址设置例外。 <a href="/web-player.html#chrome-secure-origin">浏览器设置方法</a>。</p>
-              <p>推荐优先<a href="/web-player.html#builtin-https">启用 CloudDrive2 自带的 HTTPS 服务</a>：在 Web 服务器设置中配置证书，或生成自签名证书，再用 HTTPS 端口（默认 19799）打开网页；证书信任与端口映射的步骤见指南。</p>
+              <p>推荐优先<a href="/web-player.html#builtin-https">启用 CloudDrive2 自带的 HTTPS 服务</a>：在 Web 服务器设置中配置证书，或生成自签名证书，再用 HTTPS 端口（默认 19799）打开网页；从核心服务 1.2.2 起该端口同时支持 UDP 上的 <a href="/features.html#http3">HTTP/3</a>（浏览器网页端启用 HTTP/3 需配置正式受信任的证书，仅忽略自签名证书警告不会启用 HTTP/3）。证书信任与 TCP/UDP 端口映射步骤见指南。</p>
         <p>媒体库无法连接时，先确认服务器仍在运行、媒体服务器开关已开启、两项会员有效，且当前设备可以访问服务器地址。反馈时请提供应用和核心版本、设备与系统、复现步骤及相关日志；播放问题请同时说明音视频格式、浏览器或音频输出设备。</p>
         <p><a href="/media-server.html">媒体服务器完整指南</a> · <a href="/ai-translation.html#server-background">后台 AI 字幕说明</a> · <a href="/download.html">下载安装包</a></p>
       </div>
@@ -113,8 +113,8 @@
           </div>
           <div>
             <p>核心服务的管理界面跑在 <strong>19798</strong> 上——无论装在 Windows、Linux、macOS、Android 还是 Docker 里都一样。装在本机就用 <code>http://localhost:19798</code>。</p>
-            <p>另有一个 HTTPS 端口 <strong>19799</strong>，默认关闭，要在设置里打开并配置证书。</p>
-            <p>应用自带的核心监听 <strong>29798</strong>，和核心服务错开——同一台机器上两个一起装，端口不会冲突。</p>
+            <p>另有一个 HTTPS 端口 <strong>19799</strong>，默认关闭，要在设置里打开并配置证书；从 1.2.2 起开启后会在同一端口的 UDP 上同时提供 <a href="/features.html#http3">HTTP/3</a>（浏览器网页端启用 HTTP/3 需正式受信任证书）。</p>
+            <p>应用自带的核心监听 <strong>29798</strong>（开启 HTTPS 时为 <strong>29799</strong>，1.2.2 起同样支持 UDP 上的 HTTP/3），和核心服务错开——同一台机器上两个一起装，端口不会冲突。</p>
             <p>管理界面整个是一个 WebAssembly 应用，所以浏览器必须支持 WebAssembly，不支持的直接白屏，不是「部分功能用不了」。电脑上用较新版本的 Edge、Chrome、Safari 或 Firefox 都可以，手机和平板上的主流浏览器也可以。<strong>Internet Explorer 不行；电视自带的浏览器、以及一些机顶盒、电子书和车机上的精简浏览器也多半不行</strong>——那些设备请改用手机或电脑打开，或者直接装对应平台的应用。</p>
           </div>
         </div>
@@ -149,7 +149,7 @@
               <span class="note-title">它以系统服务的方式在跑</span>
               <p>核心服务装完就注册成 Windows 系统服务，开机自启，不用登录桌面也在跑。<a href="/download.html#app">Windows 应用</a>不一样，它是普通应用，跟着你的账户启动。</p>
               <p>安装包、服务和 WinFSP 驱动都经过代码签名，但个别杀毒软件仍可能拦下其中之一——服务起不来、挂载盘出不来，或者应用直接被关掉。遇到这种情况，把 CloudDrive2 的安装目录和 WinFSP 一起加进杀软白名单。管理界面打不开时的完整排查顺序见<a href="#faq">常见问题</a>。</p>
-              <p>要从局域网里的别的设备访问，Windows 防火墙得放行对应端口：核心服务是 <strong>19798</strong>（开了 HTTPS 再加 <strong>19799</strong>），应用是 <strong>29798</strong>。装的时候通常会弹一次「允许访问」，点掉了的话到「Windows 安全中心 → 防火墙和网络保护 → 允许应用通过防火墙」补上。</p>
+              <p>要从局域网里的别的设备访问，Windows 防火墙得放行对应端口：核心服务是 <strong>19798</strong>（开了 HTTPS 再加 <strong>19799</strong>；1.2.2 起同时包含用于 HTTP/3 的 UDP），应用是 <strong>29798</strong>（开启 HTTPS 时为 <strong>29799</strong>，1.2.2 起同样包含 TCP 与 UDP）。装的时候通常会弹一次「允许访问」，点掉了的话到「Windows 安全中心 → 防火墙和网络保护 → 允许应用通过防火墙」补上。</p>
             </div>
             <p class="chip-note">Windows 7 已停止支持——系统自带的 TLS 和运行库满足不了当前版本的要求。旧设备可以改用 Linux 或 Docker 版本。</p>
           </div>

@@ -57,7 +57,7 @@
       <div class="container">
         <p class="eyebrow">App Pro 功能</p>
         <h1>AI 字幕翻译</h1>
-        <p class="release-line">1.2.0 新增媒体服务器后台字幕生成；应用中的实时字幕仍按各平台的支持范围提供。</p>
+        <p class="release-line">支持设备端语音识别与翻译（应用 1.2.2 起在支持的 iPhone、iPad、Mac 上可选 Apple 智能，Vision Pro 同样支持）、外部 API，以及 1.2.0 起提供的媒体服务器后台字幕生成。</p>
         <p class="hero-lede">可以在 CloudDrive2 应用播放时翻译字幕，也可以提前在设备或媒体服务器上批量生成。翻译已有的字幕文字，或先识别音频再翻译；保存到视频旁边的字幕文件可以供其他设备和播放器使用。媒体服务器只在后台生成字幕，不提供播放中的实时字幕。</p>
         <ul class="chips">
           <li><a class="chip chip-subs" href="#source">翻译来源</a></li>
@@ -146,8 +146,8 @@
               <tr><th scope="col">平台</th><th scope="col">语音识别</th><th scope="col">翻译</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>iPhone 与 iPad</th><td>设备端（Apple，需要 iOS / iPadOS 26），或远程 API</td><td>设备端（Apple，需要 iOS 18），或远程 API</td></tr>
-              <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>Mac</th><td>设备端（Apple，需要 macOS 26），或远程 API</td><td>设备端（Apple，需要 macOS 15），或远程 API</td></tr>
+              <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>iPhone 与 iPad</th><td>设备端（Apple，需要 iOS / iPadOS 26），或远程 API</td><td>设备端（Apple 翻译，需要 iOS / iPadOS 18；或 Apple 智能，需要应用 1.2.2+ 及 iOS / iPadOS 26 支持机型），或远程 API</td></tr>
+              <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>Mac</th><td>设备端（Apple，需要 macOS 26），或远程 API</td><td>设备端（Apple 翻译，需要 macOS 15；或 Apple 智能，需要应用 1.2.2+ 及 macOS 26 支持机型），或远程 API</td></tr>
               <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>Apple Vision Pro</th><td>设备端（Apple，需要 visionOS 26），或远程 API</td><td>设备端（Apple 智能，需要 visionOS 26），或远程 API</td></tr>
               <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>Apple TV</th><td>设备端（Apple，需要 tvOS 26），或远程 API</td><td>仅远程 API</td></tr>
               <tr><th scope="row"><i class="fa-brands fa-windows" aria-hidden="true"></i>Windows</th><td>设备端（Whisper，模型下载到本机），或远程 API</td><td>远程 API。译为英语时可以直接由 Whisper 在本机完成</td></tr>
@@ -167,6 +167,8 @@
           <div>
             <h3>Apple 设备端模型</h3>
             <p>iPhone、iPad、Mac 与 Vision Pro 使用系统自带的语音识别和翻译模型。第一次使用某种语言时，需要下载对应的语言模型，下载进度显示在设置向导中。</p>
+            <p>从应用 1.2.2 起，在运行 iOS / iPadOS / macOS 26 或更新系统且开启 Apple 智能的支持机型上，除了 Apple 翻译和远程 API 之外，还可以在设置、首次设置向导和播放器快捷菜单中选择 <strong>Apple 智能</strong>进行设备端翻译，实时字幕翻译和整部影片后台生成均可使用。Vision Pro（visionOS 26）的设备端翻译同样使用 Apple 智能。</p>
+            <p class="chip-note"><strong>关于中国大陆版（国行）iOS 设备：</strong>即使已升级到 iOS 27.3 beta 并在系统设置中开启了 Apple 智能（写作工具、摘要等系统内置功能可用），国行设备目前仍无法在 CloudDrive2 中使用 Apple 智能翻译。原因是 Apple 在中国大陆地区尚未向第三方应用开放设备端 Apple 智能语言模型接口（系统会向第三方应用返回该设备暂不符合使用条件），因此选项会自动隐藏。国行设备仍可正常使用免费的「Apple 翻译（本机）」或配置远程 API。</p>
             <p>Apple TV 没有设备端翻译模型。可以在 Apple TV 上配置远程 API，或者先在 iPhone、iPad 或 Mac 上生成字幕，见<a href="#reuse">保存与复用</a>。</p>
           </div>
         </div>
@@ -224,18 +226,18 @@
               <tr><th scope="col">翻译服务</th><th scope="col">预设模型</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">OpenAI</th><td><code>gpt-5.6-luna</code>、<code>gpt-5.6-terra</code>、<code>gpt-5.6-sol</code>、<code>gpt-4o-mini</code></td></tr>
-              <tr><th scope="row">DeepSeek</th><td><code>deepseek-v4-flash</code>、<code>deepseek-v4-pro</code></td></tr>
-              <tr><th scope="row">Google Gemini</th><td><code>gemini-3.7-flash</code>、<code>gemini-3.5-flash-lite</code>、<code>gemini-3.6-flash</code>、<code>gemini-2.5-flash</code></td></tr>
-              <tr><th scope="row">xAI（Grok）</th><td><code>grok-4.6</code>、<code>grok-4.5</code></td></tr>
-              <tr><th scope="row">Groq</th><td><code>openai/gpt-oss-20b</code>、<code>openai/gpt-oss-120b</code>、<code>qwen/qwen3.6-27b</code></td></tr>
-              <tr><th scope="row">OpenRouter</th><td><code>google/gemini-3.7-flash</code>、<code>deepseek/deepseek-v4-flash</code>、<code>z-ai/glm-5.3-flash</code>、<code>qwen/qwen3.8-flash</code></td></tr>
+              <tr><th scope="row">OpenAI</th><td><code>gpt-6-luna</code>、<code>gpt-6.1-terra</code>、<code>gpt-6.2-sol</code>、<code>gpt-6.2-astra</code></td></tr>
+              <tr><th scope="row">DeepSeek</th><td><code>deepseek-flash</code>、<code>deepseek-v4-pro</code></td></tr>
+              <tr><th scope="row">Google Gemini</th><td><code>gemini-3.8-flash</code>、<code>gemini-3.5-flash-lite</code>、<code>gemini-4-hydrogen</code>、<code>gemini-3.7-flash</code></td></tr>
+              <tr><th scope="row">xAI（Grok）</th><td><code>grok-4.7</code>、<code>grok-4.6</code></td></tr>
+              <tr><th scope="row">Groq</th><td><code>openai/gpt-oss-20b</code>、<code>openai/gpt-oss-120b</code>、<code>qwen/qwen3.8-27b</code></td></tr>
+              <tr><th scope="row">OpenRouter</th><td><code>google/gemini-3.8-flash</code>、<code>deepseek/deepseek-v4.1-flash</code>、<code>z-ai/glm-5.3-flash</code>、<code>qwen/qwen3.8-flash</code></td></tr>
               <tr><th scope="row">Mistral</th><td><code>mistral-small-latest</code>、<code>mistral-medium-latest</code>、<code>mistral-large-latest</code></td></tr>
-              <tr><th scope="row">硅基流动（SiliconFlow）</th><td><code>deepseek-ai/DeepSeek-V4-Flash</code>、<code>Qwen/Qwen3.5-35B-A3B</code>、<code>deepseek-ai/DeepSeek-V4-Pro</code></td></tr>
-              <tr><th scope="row">Anthropic（Claude）</th><td><code>claude-haiku-4-5</code>、<code>claude-sonnet-5</code>、<code>claude-opus-5</code></td></tr>
-              <tr><th scope="row">通义千问（国际 / 中国）</th><td><code>qwen3.8-flash</code>、<code>qwen-flash</code>、<code>qwen-plus</code>、<code>qwen3.8-max</code></td></tr>
-              <tr><th scope="row">智谱（BigModel）</th><td><code>glm-4.7-flash</code>、<code>glm-5.3-flash</code>、<code>glm-4.7-flashx</code>、<code>glm-5.3</code></td></tr>
-              <tr><th scope="row">Ollama（本机）</th><td><code>qwen3.8</code>、<code>gemma3</code>、<code>glm-5.3-flash</code>、<code>llama3.2</code></td></tr>
+              <tr><th scope="row">硅基流动（SiliconFlow）</th><td><code>deepseek-ai/DeepSeek-V4.1-Flash</code>、<code>Qwen/Qwen4-35B-A3B</code>、<code>zai-org/GLM-5.3-Flash</code>、<code>deepseek-ai/DeepSeek-V4-Pro</code></td></tr>
+              <tr><th scope="row">Anthropic（Claude）</th><td><code>claude-haiku-5-5</code>、<code>claude-sonnet-5-5</code>、<code>claude-opus-5-5</code></td></tr>
+              <tr><th scope="row">通义千问（国际 / 中国）</th><td><code>qwen3.8-flash</code>、<code>qwen-flash</code>、<code>qwen-plus</code>、<code>qwen4-max</code></td></tr>
+              <tr><th scope="row">智谱（BigModel）</th><td><code>glm-4.7-flash</code>、<code>glm-5.3-flash</code>、<code>glm-4.7-flashx</code>、<code>glm-5.4</code></td></tr>
+              <tr><th scope="row">Ollama（本机）</th><td><code>qwen3.8</code>、<code>gemma4</code>、<code>qwen4</code>、<code>glm-5.3-flash</code></td></tr>
               <tr><th scope="row">LM Studio（本机）</th><td><code>local-model</code></td></tr>
               <tr><th scope="row">MTranServer（自建）</th><td>自建的翻译服务器，不需要选择模型，填写服务器地址和令牌（令牌可选）</td></tr>
             </tbody>
@@ -253,8 +255,8 @@
               <tr><th scope="row">OpenAI Whisper</th><td><code>whisper-1</code>、<code>gpt-transcribe</code>、<code>gpt-4o-transcribe</code>、<code>gpt-4o-mini-transcribe</code></td></tr>
               <tr><th scope="row">Groq</th><td><code>whisper-large-v3-turbo</code>、<code>whisper-large-v3</code></td></tr>
               <tr><th scope="row">Speaches（自建）</th><td><code>Systran/faster-whisper-base</code>、<code>deepdml/faster-whisper-large-v3-turbo-ct2</code>、<code>Systran/faster-whisper-large-v3</code>、<code>Systran/faster-whisper-small</code>、<code>Systran/faster-whisper-tiny</code></td></tr>
-              <tr><th scope="row">通义千问 Qwen3-ASR（中国）</th><td><code>qwen-audio-3.0-asr-flash</code>、<code>qwen-audio-3.1-asr-flash</code>、<code>qwen3-asr-flash</code></td></tr>
-              <tr><th scope="row">通义千问 Qwen3-ASR（国际）</th><td><code>qwen3-asr-flash</code>、<code>qwen-audio-3.0-asr-flash</code></td></tr>
+              <tr><th scope="row">通义千问 Qwen3-ASR（中国）</th><td><code>qwen-audio-3.1-asr-flash</code>、<code>qwen-audio-3.0-asr-flash</code>、<code>qwen3-asr-flash</code></td></tr>
+              <tr><th scope="row">通义千问 Qwen3-ASR（国际）</th><td><code>qwen3-asr-flash</code>、<code>qwen-audio-3.1-asr-flash</code>、<code>qwen-audio-3.0-asr-flash</code></td></tr>
               <tr><th scope="row">智谱（BigModel）</th><td><code>glm-asr-2512</code></td></tr>
             </tbody>
           </table>
@@ -430,7 +432,7 @@
         <header class="band-head">
           <p class="eyebrow">1.2.0 · 媒体服务器</p>
           <h2 id="server-background-h">由服务器在后台生成字幕</h2>
-          <p>网页和连接媒体服务器的 CloudDrive2 应用可以把影片、剧集或多个所选条目加入服务器的字幕队列。任务使用服务器自己的资源、设置和 API 密钥。提交后可以关闭浏览器或客户端，服务器保持运行即可继续生成；它不会向播放器实时发送新生成的字幕。</p>
+          <p>网页和连接媒体服务器的 CloudDrive2 应用可以把影片、剧集或多个所选条目加入服务器的字幕队列。服务器任务使用服务器自己的资源、设置和 API 密钥，提交后可关闭浏览器或客户端；服务器不向播放器实时发送字幕。从应用 1.2.2 起，Apple、Android 与 Windows 应用连接媒体服务器时，也支持选择「在本设备翻译」，使用本机能力或 Apple 智能在设备端完成后自动回传到媒体服务器。</p>
         </header>
         <div class="note note-warn" role="note" aria-labelledby="server-api-advice-h">
           <span class="note-title" id="server-api-advice-h">低性能设备：强烈建议使用外部语音识别 API</span>
@@ -442,7 +444,7 @@
           <li><h3>准备媒体服务器</h3><p>使用 1.2.0 标准核心，按<a href="/media-server.html">媒体服务器指南</a>启用服务并准备媒体库。服务器账号需要 App Pro 和包含媒体服务器的核心会员。无媒体的兼容构建不提供此功能。</p></li>
           <li><h3>打开 AI 字幕并配置服务</h3><p>在网页「媒体服务器 → AI 字幕」中打开开关，设置源语言、目标语言和翻译来源。语音识别选外部 API 或服务器上的 Whisper；翻译选 OpenAI 兼容服务、自建 MTranServer，或「不翻译（保留原话）」。在这里填写服务器使用的接口地址、模型和密钥，应用播放器的设置不会自动替代它们。</p></li>
           <li><h3>测试语音识别与翻译</h3><p>用「测试语音识别」和「测试翻译」检查服务。选择 Whisper 时，先下载模型；测试显示处理 25 秒音频所需的时间、线程数和 CPU / GPU。低于 1 倍仍可后台生成，但等候时间更长。显卡加速是否可用取决于服务器构建和驱动；ARM32 CPU 加速在支持的处理器上自动启用，<a href="/docker.html#ai-subtitles">Docker 无需额外加速参数</a>。</p></li>
-          <li><h3>从媒体库添加视频</h3><p>在影片或剧集详情页选择「生成 AI 字幕」，或选中多个条目后操作。确认语言、翻译来源、服务和输出格式，再加入队列。剧集、季会展开为分集，多段电影分别生成字幕。连接服务器的应用在此处添加的任务交给服务器执行，不在手机或电视本地执行。</p></li>
+          <li><h3>从媒体库添加视频</h3><p>在影片或剧集详情页选择「生成 AI 字幕」，或选中多个条目后操作。确认语言、翻译来源、服务和输出格式，再加入队列。剧集、季会展开为分集，多段电影分别生成字幕。在已连接的 Apple、Android 与 Windows 应用中，服务器启用 AI 字幕时默认提交到服务器队列；从 1.2.2 起也可切换为「在本设备翻译」（服务器未开启或不含 AI 字幕时自动选用本机，沿用应用自己的模型 / Apple 智能与 API 配置而不混用服务器密钥），生成完成后自动回传并保存至媒体服务器，让所有设备都能使用。</p></li>
         </ol>
         <p class="chip-note">接口地址必须能从服务器访问。在 Docker 中，<code>localhost</code> 指当前容器的网络环境；使用其他设备上的 Ollama、LM Studio、Speaches 或 MTranServer 时，请填写服务器可访问的地址。云端服务的 API 费用由服务商另行收取。</p>
 

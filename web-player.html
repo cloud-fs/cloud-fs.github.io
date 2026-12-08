@@ -60,7 +60,7 @@
       <div class="container">
         <p class="eyebrow">核心服务 · 网页管理界面</p>
         <h1>网页播放器</h1>
-        <p class="release-line">1.2.0 · 网页播放器</p>
+        <p class="release-line">1.2.0 起内置网页播放器 · 1.2.2 新增双字幕（SRT/ASS/PGS）、音乐播放列表编辑、相册家庭视频与内置 HTTPS 的 HTTP/3 支持</p>
         <p class="hero-lede">核心服务的网页管理界面自带播放器：在文件管理中点视频、音乐、光盘镜像或 CUE 整轨，就在浏览器里播放，不需要安装应用，也不需要开启媒体服务器。开启<a href="/media-server.html">媒体服务器</a>后，「媒体」页面中的影片和音乐也用它播放。浏览器能直接播放的格式交给浏览器，其他受支持的格式在页面中解封装、解码和渲染，覆盖绝大多数常见音视频格式，服务器不转码。具体格式和输出限制见下文。</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#where">在哪里使用</a></li>
@@ -94,7 +94,7 @@
           </div>
           <div>
             <h3>媒体库</h3>
-            <p>开启<a href="/media-server.html">媒体服务器</a>后，「媒体」页面中的电影、剧集、音乐和图书的观看、收听与阅读进度都会与服务器同步，所有者的进度也会同步到「CloudDrive2 Sync」，其他设备和 CloudDrive2 App 中的「继续观看」「继续收听」「继续阅读」都能看到；剧集可以跳过片头片尾，播完自动播放下一集；分成几段的电影依次播放。见<a href="/media-server.html#web">在浏览器中观看</a>。</p>
+            <p>开启<a href="/media-server.html">媒体服务器</a>后，「媒体」页面中的电影、剧集、音乐（含音乐播放列表）和图书的观看、收听与阅读进度都会与服务器同步，所有者的进度也会同步到「CloudDrive2 Sync」，其他设备和 CloudDrive2 App 中的「继续观看」「继续收听」「继续阅读」都能看到；剧集可以跳过片头片尾，播完自动播放下一集；分成几段的电影依次播放；<a href="/media-library.html#photos">相册库</a>中的家庭视频也在内置网页播放器中直接播放。见<a href="/media-server.html#web">在浏览器中观看</a>。</p>
           </div>
         </div>
         <div class="note">
@@ -118,7 +118,7 @@
               <li><strong>格式</strong>：浏览器能直接播放的由浏览器播放，其他的在页面中解码：MKV、MP4、AVI、TS、M2TS、FLV、MPG、VOB、OGG；H.264、HEVC、AV1、VP9、MPEG-2、MPEG-4；AC-3、E-AC-3、DTS、TrueHD、FLAC、Opus 等声音。两种方式能用的功能不同，见<a href="#two-ways">两种播放方式</a>。</li>
               <li><strong>蓝光 ISO</strong>：播放正片，包括它的音轨、字幕和章节，由服务器读取光盘。蓝光文件夹在文件管理中打开 index.bdmv。没有光碟菜单。</li>
               <li><strong>HDR</strong>：浏览器直接播放时，按浏览器和显示器的能力显示 HDR；在页面中解码时，支持的浏览器与 HDR 显示器可输出扩展范围 HDR，其余情况转为 SDR 显示。</li>
-              <li><strong>杜比视界</strong>：Safari 中 Profile 5 和 8 以杜比视界播放，这时 TrueHD 和 DTS 声音改用同一语言的 AC-3、E-AC-3 或 AAC 音轨。Chrome 和 Edge 中通过 WebGPU 动态显示映射处理 Profile 5（以及在页面中软件解码的 Profile 8.1 / Profile 7 基础层）：HDR 显示器支持扩展范围 HDR 输出并随窗口移动自动切换，SDR 显示器输出颜色正确的 SDR。</li>
+              <li><strong>杜比视界</strong>：Safari 中 Profile 5 和 8 以杜比视界播放，这时 TrueHD 和 DTS 声音改用同一语言的 AC-3、E-AC-3 或 AAC 音轨。Chrome 和 Edge 中通过 WebGPU 动态显示映射（含有效画面边框纯黑掩蔽）处理 Profile 5（以及在页面中软件解码的 Profile 8.1 / Profile 7 基础层）：HDR 显示器支持扩展范围 HDR 输出并随窗口移动自动切换，SDR 显示器输出颜色正确的 SDR。</li>
               <li><strong>声音</strong>：杜比全景声和 DTS:X 播放其基础声道；蓝光中的 DTS-HD MA 播放其核心部分。在页面中解码的声音以立体声输出。</li>
               <li>没有记录画面显示时间的 MP4 也能平稳播放，不会抖动。</li>
               <li>不能播放的（DVD、VC-1、RMVB、WMV 等）显示「复制链接」和「下载」，可以用 VLC、IINA、PotPlayer 或 Infuse 播放，也可以用 <a href="/apps/">CloudDrive2 App</a> 播放。</li>
@@ -127,8 +127,8 @@
           <div>
             <h3>字幕和控制</h3>
             <ul>
-              <li><strong>字幕</strong>：SRT、WebVTT 和 PGS，外挂的和文件内的都可以显示；SRT 保留粗体、斜体、下划线、删除线、颜色和位置对齐样式。外挂的 ASS/SSA 完整显示特效，文件内的 ASS 以简化的方式显示并支持加载 MKV 内嵌 TTF/OTF 字体（含大体积字体附件）。大型 .sup / PGS 外挂字幕在后台按需流式读取，不占用整文件内存。视频旁的 .srt、.vtt、.ass、.ssa、.sup 自动列出，不是 UTF-8 的文字字幕按 GB18030 读取。一次显示一条字幕。</li>
-              <li><strong>布局</strong>：控制栏和面板与 App 的播放器相同，手机浏览器中是手机布局。有章节列表、进度条上的章节标记、剧集列表，以及视频信息和影片信息面板。</li>
+              <li><strong>字幕</strong>：SRT、WebVTT 和 PGS，外挂的和文件内的（含蓝光原盘 ISO 字幕轨）都可以显示；SRT 保留粗体、斜体、下划线、删除线、颜色和位置对齐样式。外挂的 ASS/SSA 完整显示特效，文件内的 ASS 以简化的方式显示并支持加载 MKV 内嵌 TTF/OTF 字体（含大体积字体附件）。大型 .sup / PGS 外挂字幕在后台按需流式读取，不占用整文件内存。视频旁的 .srt、.vtt、.ass、.ssa、.sup 自动列出，不是 UTF-8 的文字字幕按 GB18030 读取。从 1.2.2 起支持<strong>双字幕同屏</strong>：同时开启主、副两条字幕（固定槽位标签页、一键互换、分别调节时间偏移，支持顶部 0.9× 黄色显示或底部堆叠）。</li>
+              <li><strong>布局</strong>：控制栏和面板与 App 的播放器相同，手机浏览器中是手机布局；无上一集/下一集时自动隐藏对应按钮，窄窗口下自适应收敛控制栏按钮。有章节列表、进度条上的章节标记、剧集列表，以及视频信息和影片信息面板。</li>
               <li><strong>画面</strong>：浏览器直接播放时，可以选择适应、填充或拉伸，有「裁切填满」按钮和画中画，Safari 中还可以 AirPlay；在页面中解码时没有这些。</li>
               <li><strong>倍速</strong>：浏览器播放时 0.25 至 3 倍，在页面中解码时最高 2 倍。</li>
               <li><strong>全屏</strong>：双击画面或按 F。手机上全屏时转为横屏；iPhone 上在页面中解码的视频也能全屏。</li>
@@ -191,10 +191,10 @@
             <ul>
               <li><strong>完整的播放器</strong>：封面、格式角标（DSD、Hi-Res、无损、声道、全景声），以及 MusicBrainz 的演职人员和发行信息。</li>
               <li><strong>歌词</strong>：歌曲旁的 .lrc 文件，或歌曲自带的歌词；跟着播放高亮，点一行从这里播放。</li>
-              <li><strong>队列</strong>：下一首播放、移到最后、移除、清空；随机播放，列表循环和单曲循环。</li>
+              <li><strong>队列与播放列表</strong>：每首曲目显示封面缩略图，支持下一首播放、移到最后、移除、清空、将当前队列存为播放列表，以及随机播放、列表循环和单曲循环。媒体库中支持「喜欢的歌曲」、跨音乐库同步的自定义播放列表（含四宫格封面拼图、专辑页多选添加与拖拽/上移下移编辑）和外部 <code>.m3u</code> / <code>.m3u8</code> 播放列表，见<a href="/media-library.html#music-playlists">音乐播放列表</a>。</li>
               <li><strong>迷你播放器</strong>：收起后在页面底部，浏览其他页面时继续播放；锁屏和系统的媒体控制可以暂停和切歌。离开网页后停止。</li>
               <li><strong>睡眠定时</strong>：15、30、45、60 分钟，或本首结束。由浏览器播放的歌曲可以 0.5 至 2 倍速，手机上按住为 2 倍速。</li>
-              <li>媒体库首页的「继续收听」列出最近听过的专辑。</li>
+              <li>媒体库首页的「继续收听」列出最近听过的专辑和音乐播放列表。</li>
             </ul>
           </div>
         </div>
@@ -230,7 +230,7 @@
           <div>
             <h3>电脑和手机</h3>
             <ul>
-              <li><strong>软件解码</strong>：在浏览器默认设置下用 http 局域网地址打开，或显卡不支持这种编码时，由处理器解码。近几年的电脑一般能流畅播放 1080p H.264；4K HEVC 和 AV1 优先使用硬件解码，软件解码能否流畅取决于处理器、视频码率和播放方式。</li>
+              <li><strong>软件解码</strong>：在浏览器默认设置下用 http 局域网地址打开，或显卡不支持这种编码时，由处理器解码。近几年的电脑一般能流畅播放 1080p H.264；4K HEVC 和 AV1 优先使用硬件解码，软件解码能否流畅取决于处理器、视频码率和播放方式。浏览器无 WebGPU 与 WebGL/GPU 加速时会自动切换 2D 画布渲染兜底以保障播放。</li>
               <li><strong>硬件解码 HEVC（含 10-bit）</strong>：Intel 第 7 代酷睿及以后的核显、NVIDIA GTX 10 系列及以后、AMD RX 400 系列及以后，2017 年及以后的 Mac 和所有 Apple 芯片的 Mac。</li>
               <li><strong>硬件解码 AV1</strong>：Intel 第 11 代酷睿及以后的核显、NVIDIA RTX 30 系列及以后、AMD 的多数 RX 6000 系列及以后，Apple M3 及以后的芯片。</li>
               <li><strong>Chrome 和 Edge 中的杜比视界</strong>：使用网页软件解码配合 WebGPU 动态显示映射，在支持扩展色调映射的 HDR 显示器上输出扩展范围 HDR 画面（窗口在 HDR 与 SDR 显示器之间移动时自动切换），在 SDR 显示器上输出颜色正确的 SDR。1.2.0 改进了 Windows 上的 10-bit HEVC 解码与多线程性能；是否流畅仍取决于处理器性能和视频码率，并非所有设备都能流畅播放 4K。需要 WebGPU、多线程支持和安全上下文，性能不足时仍可能退回颜色不正确的兼容播放并显示提示。</li>
@@ -256,7 +256,7 @@
         <header class="band-head">
           <p class="eyebrow">对比</p>
           <h2 id="compare-h">网页播放器与 App 对比</h2>
-          <p>网页播放器不需要安装，打开网页管理界面就能看；<a href="/apps/">CloudDrive2 App</a> 的播放器能播放的格式更多，能把声音源码输出到功放、切换电视的显示模式，并有光碟菜单和实时 AI 字幕。表中的 Apple 指 Mac、iPhone、iPad、Apple TV 和 Apple Vision Pro，Android 指 Android 手机、平板、电视盒子和 Meta Quest，以 1.2.0 为准。</p>
+          <p>网页播放器不需要安装，打开网页管理界面就能看；<a href="/apps/">CloudDrive2 App</a> 的播放器能播放的格式更多，能把声音源码输出到功放、切换电视的显示模式，并有光碟菜单和实时 AI 字幕。表中的 Apple 指 Mac、iPhone、iPad、Apple TV 和 Apple Vision Pro，Android 指 Android 手机、平板、电视盒子和 Meta Quest，以 1.2.2 为准。</p>
         </header>
         <h3>视频与 HDR</h3>
         <div class="table-scroll">
@@ -310,8 +310,10 @@
               <tr><th scope="row">SRT、WebVTT 和外挂字幕</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">ASS 特效字幕</th><td>外挂的完整显示；文件内的效果简化，支持加载 MKV 内嵌 TTF/OTF 字体</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">PGS 图形字幕</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">双字幕（主/副同屏，1.2.2 起）</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">HDR 字幕开关与亮度（1.2.2 起）</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">DVD 字幕（VobSub）</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">字幕延迟、大小和位置</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">字幕延迟、大小和位置</th><td>双字幕独立延迟与上/下位置</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">播放时实时 AI 字幕</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">为影片生成 AI 字幕</th><td>由媒体服务器生成</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">读屏软件朗读字幕</th><td class="no">—</td><td class="yes">✓</td><td>手机、电视</td><td class="yes">✓</td></tr>
@@ -366,6 +368,7 @@
               <tr><th scope="row">无缝播放</th><td>电脑上的浏览器中，在页面中解码的格式</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">同步歌词，点一行跳转</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">播放队列、随机、循环</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">音乐播放列表（喜欢的歌曲 / 自定义 / M3U，1.2.2 起）</th><td>✓ 含多选添加与拖拽编辑</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">迷你播放器和系统媒体控制</th><td class="yes">✓</td><td class="yes">✓</td><td>手机、电视</td><td>系统媒体控制和托盘</td></tr>
               <tr><th scope="row">睡眠定时</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             </tbody>
@@ -417,14 +420,15 @@
         <h3 id="builtin-https">启用 CloudDrive2 自带的 HTTPS 服务</h3>
         <p>推荐优先使用核心服务自带的 HTTPS，不必修改浏览器实验性 flags，也不必另外部署反向代理。在自己的家庭网络中，没有受信任证书时也可以先生成自签名证书，确认服务器身份后按浏览器提示继续访问，并检查安全上下文是否可用。HTTPS 会加密传输；仅放行证书警告并不等于证书已获得系统信任。网页批量上传恢复任务时所需的安全连接，也可以使用这个 HTTPS 地址。</p>
         <ol class="steps">
-          <li><h3>打开 Web 服务器设置</h3><p>进入网页管理界面的「设置 → Web 服务器设置」，打开「启用 HTTPS」。默认 HTTPS 端口为 <strong>19799</strong>；HTTP 的 19798 和 HTTPS 的 19799 是不同端口。</p></li>
+          <li><h3>打开 Web 服务器设置</h3><p>进入网页管理界面的「设置 → Web 服务器设置」，打开「启用 HTTPS」。默认 HTTPS 端口为 <strong>19799</strong>（核心 1.2.2 起同时在 <code>19799/UDP</code> 上提供 <a href="/features.html#http3">HTTP/3</a>，并在直连 HTTPS 时自动向浏览器通告 <code>Alt-Svc</code>）；HTTP 的 19798 和 HTTPS 的 19799 是不同端口。</p></li>
           <li><h3>选择一种证书方式</h3><p>可以填写核心服务所在机器上的<strong>证书文件路径和私钥文件路径</strong>，也可以粘贴<strong>PEM 格式的证书内容和私钥内容</strong>。已有证书时，请使用与访问域名或 IP 地址匹配、且客户端浏览器信任的证书，然后点「应用」。</p><p>家庭网络试用还可以点<strong>「生成自签名证书」</strong>：核心服务会生成证书、自动启用 HTTPS 并重启 Web 服务使其生效，当前网页连接可能短暂中断。之后如需修改端口，再点「应用」保存。</p></li>
-          <li><h3>用新的 HTTPS 地址打开</h3><p>使用设置页显示的 HTTPS 地址，例如 <code>https://192.168.1.20:19799</code>；不要只把原来的 19798 地址改成 https。放行服务器防火墙中的 HTTPS 端口；Docker 使用桥接网络时，还要映射该端口，例如 <code>19799:19799</code>。如果宿主机映射了不同端口，地址栏应使用宿主机端口。</p></li>
+          <li><h3>用新的 HTTPS 地址打开</h3><p>使用设置页显示的 HTTPS 地址，例如 <code>https://192.168.1.20:19799</code>；不要只把原来的 19798 地址改成 https。放行服务器防火墙中的 HTTPS 端口（核心 1.2.2 起建议同时放行 TCP 与 UDP 以启用 HTTP/3）；Docker 使用桥接网络时，同时映射 <code>19799:19799/tcp</code> 和 <code>19799:19799/udp</code>（未映射 UDP 时会自动使用 TCP）。如果宿主机映射了不同端口，地址栏应使用宿主机端口。</p></li>
           <li><h3>确认浏览器能力可用</h3><p>重新登录新的 HTTPS 地址并打开播放器。需要检查时，在浏览器控制台输入 <code>window.isSecureContext</code>，结果应为 <code>true</code>；WebCodecs 还可检查 <code>typeof VideoDecoder !== 'undefined'</code>。这表示浏览器接口可用，能否硬件解码仍取决于设备、浏览器和视频编码。</p></li>
         </ol>
         <div class="note">
-          <span class="note-title">自签名证书与浏览器提示</span>
+          <span class="note-title">自签名证书、浏览器提示与 HTTP/3</span>
           <p>内置生成器的证书只包含 <code>localhost</code>、<code>127.0.0.1</code> 和 <code>::1</code>，不会自动加入你的局域网 IP 或域名，也不会自动获得浏览器信任，因此用局域网地址访问通常会有证书警告。确认地址确实属于自己的服务器后，可按浏览器允许的方式处理证书信任或继续访问，并以上面的安全上下文检查为准；不要把“能打开 HTTPS 页面”当作所有浏览器能力都已启用。长期使用或外网访问，建议配置名称匹配且受信任的证书，也可继续使用已有的 HTTPS 反向代理。</p>
+          <p><strong>关于网页端的 HTTP/3（核心 1.2.2 起）：</strong>HTTP/3（QUIC）能消除并发加载海报、照片缩略图与视频分段时的 TCP 队头阻塞，并在高延迟、弱网或移动网络切换时保持更快的建连与更平稳的播放（仅作用于浏览器到 CloudDrive2 核心或反向代理的连接，不影响核心到第三方云存储服务商的链路）。浏览器只有在服务器提供受信任的正式 TLS 证书（例如为域名申请的 Let's Encrypt 等 CA 证书）时，才会将网页升级到 HTTP/3（QUIC）。如果使用自签名证书，<strong>仅在浏览器警告页点击「继续前往」或忽略证书警告无法启用 HTTP/3</strong>——该操作只会放行 TCP 上的 HTTPS，浏览器仍会拒绝建立 QUIC 连接并停留在 TCP（HTTP/1.1 或 HTTP/2）。如需在浏览器中启用 HTTP/3，请直接为核心服务配置受信任的域名证书并开放对应 UDP 端口，或通过已开启 QUIC/HTTP/3 的反向代理（如 nginx、Caddy）访问，配置方法见<a href="/media-server.html#reverse-proxy">反向代理配置</a>。</p>
           <p>从 HTTP 切换到 HTTPS 属于切换网站来源：可能需要重新登录，并重新选择待续传的本地文件或目录；上传恢复能力还取决于浏览器对文件访问接口的支持。</p>
         </div>
 

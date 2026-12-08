@@ -61,8 +61,8 @@
       <div class="container">
         <p class="eyebrow">核心会员 + App Pro</p>
         <h1>媒体服务器</h1>
-        <p class="release-line">1.2.0 · 媒体服务器</p>
-        <p class="hero-lede">电脑或 NAS 上的 CloudDrive2 核心服务可以作为媒体服务器：由它统一扫描你的<a href="/media-library.html">媒体库</a>，识别影片，获取海报和媒体信息，再提供给你的各台设备。CloudDrive2 应用连接后直接显示服务器上的媒体库，不再自己扫描；Infuse、SenPlayer 以及 Emby 和 Jellyfin 的播放器可以像连接 Jellyfin 服务器一样连接它；在浏览器中也可以浏览和播放。第三方播放器和媒体网页通过服务器转发原文件播放，不会收到网盘直链；CloudDrive2 应用仍可通过本机的同账号网盘播放。服务器不转码。</p>
+        <p class="release-line">1.2.0 起内置媒体服务器 · 1.2.2 新增相册媒体库、音乐播放列表、中文拼音首字母搜索、双字幕、客户端本地 AI 字幕回传、按库暂停后台处理与 HTTP/3 支持</p>
+        <p class="hero-lede">电脑或 NAS 上的 CloudDrive2 核心服务可以作为媒体服务器：由它统一扫描你的<a href="/media-library.html">媒体库</a>（电影、剧集、混合、音乐、图书与<a href="/media-library.html#photos">相册</a>），识别影片、整理音乐播放列表和本地相册，再提供给你的各台设备。CloudDrive2 应用连接后直接显示服务器上的媒体库，不再自己扫描；Infuse、SenPlayer 以及 Emby 和 Jellyfin 的播放器可以像连接 Jellyfin 服务器一样连接它；在浏览器中也可以浏览和播放。第三方播放器和媒体网页通过服务器转发原文件播放，不会收到网盘直链；CloudDrive2 应用仍可通过本机的同账号网盘播放。服务器不转码。</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#overview">概览</a></li>
           <li><a class="chip" href="#start">开始使用</a></li>
@@ -76,6 +76,7 @@
           <li><a class="chip chip-video" href="#playback">播放方式</a></li>
           <li><a class="chip chip-disc" href="#profiles">用户</a></li>
           <li><a class="chip chip-cloud" href="#away">在外使用</a></li>
+          <li><a class="chip chip-cloud" href="#http3">HTTP/3</a></li>
           <li><a class="chip chip-backup" href="#security">安全</a></li>
           <li><a class="chip" href="#privacy">隐私</a></li>
           <li><a class="chip" href="#faq">常见问题</a></li>
@@ -200,10 +201,10 @@
             </thead>
             <tbody>
               <tr><th scope="row">概览</th><td>「媒体服务器」开关、状态、账号、同步文件夹（支持选择或更换存储）、版本，以及媒体库、识别和图片用量的摘要。</td></tr>
-              <tr><th scope="row">媒体库</th><td>添加、编辑、排序和删除媒体库，每个媒体库的条目数、扫描进度和「立即扫描」；「从 Emby 或 Jellyfin 导入…」；「导出媒体库…」和「导入媒体库…」；播放位置与已看完（最小、最大续播百分比）。见<a href="#libraries">媒体库与识别</a>。</td></tr>
+              <tr><th scope="row">媒体库</th><td>添加、编辑、排序和删除六种媒体库（含相册），每个媒体库的条目数、扫描进度、「立即扫描」与按库暂停/恢复后台处理；「从 Emby 或 Jellyfin 导入…」；「导出媒体库…」和「导入媒体库…」；播放位置与已看完（最小、最大续播百分比）。见<a href="#libraries">媒体库与识别</a>。</td></tr>
               <tr><th scope="row">识别</th><td>「从 TMDB 获取影片信息」（默认开启）、TMDB 的接口地址和图片地址、「测试」；「动画也在 Bangumi 查找」（默认开启）；「从 MusicBrainz 获取音乐信息」和「从 Open Library 获取图书信息」（默认开启）；AI 辅助识别和每天调用模型的次数；每个媒体库已识别和待确认的数量。</td></tr>
-              <tr><th scope="row">用户和设备</th><td>用户、已配对的设备和配对码、Emby 和 Jellyfin 播放器的登录、快速连接、Emby 兼容接口、在外使用。见<a href="#apps">应用</a>、<a href="#players">播放器</a>、<a href="#profiles">用户</a>、<a href="#emby-api">Emby 兼容接口</a>和<a href="#away">在外使用</a>。</td></tr>
-              <tr><th scope="row">扫描和存储</th><td>「由服务器扫描」；扫描数据和图片与应用的共享情况；媒体库数据和图片占用的空间、「图片上限」（10 GB、50 GB、100 GB 或不限）、「清除媒体库数据」。</td></tr>
+              <tr><th scope="row">用户和设备</th><td>用户、已配对的设备和带一键复制的配对码、Emby 和 Jellyfin 播放器的登录、快速连接、Emby 兼容接口、在外使用。见<a href="#apps">应用</a>、<a href="#players">播放器</a>、<a href="#profiles">用户</a>、<a href="#emby-api">Emby 兼容接口</a>和<a href="#away">在外使用</a>。</td></tr>
+              <tr><th scope="row">扫描和存储</th><td>「由服务器扫描」；扫描数据和图片与应用的共享情况；相册本地 AI 模型下载与管理；媒体库数据和图片占用的空间、「图片上限」（10 GB、50 GB、100 GB 或不限）、「清除媒体库数据」。</td></tr>
               <tr><th scope="row">AI 字幕</th><td>「AI 字幕」开关、语音识别和翻译的服务与密钥、服务器上的 whisper 模型、字幕延迟，以及「测试语音识别」和「测试翻译」。见 <a href="#ai-subtitles">AI 字幕</a>。</td></tr>
             </tbody>
           </table>
@@ -224,10 +225,10 @@
           <div>
             <h3>编辑媒体库</h3>
             <ul>
-              <li>编辑窗口中的选项与应用的媒体库编辑页相同：名称、类型、文件夹、私密媒体库、在线查找、信息语言、优先使用在线信息、识别时检测媒体信息、无海报时使用视频画面、在媒体旁保存信息和图片、识别词、二级分类，以及「在本服务器上扫描此媒体库」。文件夹用网页的文件选择器从这台 CloudDrive2 中选择。</li>
+              <li>编辑窗口中的选项与应用的媒体库编辑页相同：名称、类型（电影、剧集、混合、音乐、图书、相册）、文件夹、私密媒体库、在线查找、信息语言、优先使用在线信息、识别时检测媒体信息、无海报时使用视频画面、在媒体旁保存信息和图片、识别词、二级分类、相册的家庭视频 / EXIF / 本地 AI 开关，以及「在本服务器上扫描此媒体库」。文件夹用网页的文件选择器从这台 CloudDrive2 中选择。</li>
               <li>「列目录速度」（每秒 1 至 10 次或不限制，默认每秒 2 次）和「重新扫描」是服务器自己的设置，不影响你的设备；即使「重新扫描」设为从不，向已有媒体库新添加文件夹并在保存后会自动扫描新增的文件夹。封面和「在本设备缓存文件」只在应用中设置。</li>
               <li>私密媒体库在页面上输入 PIN 之后才显示。解锁后，它们也出现在「媒体」页面的侧边栏和首页中，只对这个浏览器有效，直到你点「锁定」；关闭这个浏览器中所有的 CloudDrive 页面约 10 分钟后自动锁定。PIN 也可以在这个页面上设置、修改或移除，把媒体库设为私密时可以直接设置 PIN。</li>
-              <li>服务器一次扫描一个媒体库，完成后再扫描下一个。「立即扫描」马上重新读取这个媒体库的文件夹。</li>
+              <li>服务器一次扫描一个媒体库，完成后再扫描下一个。「立即扫描」马上重新读取这个媒体库的文件夹；也可以在媒体库状态栏旁或编辑窗口中随时<strong>暂停或恢复单个媒体库的后台处理</strong>，让等待中的其他媒体库立即开始（仅保存在内存中，重启后自动恢复）。</li>
             </ul>
             <h3>由服务器扫描</h3>
             <p>「扫描和存储」中的「由服务器扫描」默认关闭。打开后由服务器扫描所有媒体库，没有连接服务器、仍然自己整理媒体库的手机、平板和电视会等待服务器的扫描结果，不再自己扫描。打开之后如果在某台设备上设置由它扫描某个媒体库，以那台设备为准。需要设备上打开了「跨设备同步媒体库」和「跨设备同步扫描数据」，见<a href="/media-library.html#one-scanner">由一台设备扫描</a>。</p>
@@ -243,7 +244,7 @@
             <p>媒体服务器在后台为媒体库中的视频生成字幕，不需要播放视频。它识别视频中的对白，或读取视频自带的字幕，翻译后把字幕文件保存在视频旁边，你的设备和播放器都能使用。服务器不提供播放中的实时字幕。字幕的格式和选项与应用相同，见 <a href="/ai-translation.html">AI 字幕翻译</a>。</p>
             <ul>
               <li>在「媒体服务器 → AI 字幕」中打开，并选择语音识别和翻译的服务。语音识别可以使用远程服务，也可以在服务器上用 Whisper 完成。1.2.0 标准核心发行包包含本地 Whisper，包括 ARM32 Linux 和 Android 构建；首次使用需要下载模型。无媒体的兼容构建不提供此功能。密钥保存在服务器上；远程服务返回 HTTP 429 频率限制时会自动退避重试。</li>
-              <li>在影片的详情页点「生成 AI 字幕」，或在媒体库中选择多项后添加。连接服务器的 CloudDrive2 应用添加的视频，也交给服务器生成，使用服务器自己的服务和密钥；应用中可在「任务 → AI 字幕」切换查看本机队列与已连接媒体服务器的队列。</li>
+              <li>在影片的详情页点「生成 AI 字幕」，或在媒体库中选择多项后添加。连接服务器的 CloudDrive2 应用默认由服务器生成，使用服务器自己的服务和密钥；从 1.2.2 起，Apple、Android 与 Windows 应用也支持选择「在本设备翻译」（当服务器未启用或不含 AI 字幕时直接选用本机端侧翻译，如 Apple 智能），并在完成后自动将字幕回传到媒体服务器。应用中可在「任务 → AI 字幕」切换查看本机队列与已连接媒体服务器的队列。</li>
               <li>进度在「任务」页面的「AI 字幕」中：可以调整顺序、暂停或取消某个视频，并看到每个视频用了多长时间。分成几段的电影，每一段都会生成。</li>
               <li>ARM32 Linux 和 Android 核心使用优化的 Whisper CPU 运算。Linux 在处理器支持 NEON 和 VFPv4 时自动启用加速，旧处理器使用兼容实现。在 Docker 中同样自动生效，无需额外的加速参数，见<a href="/docker.html#ai-subtitles">Docker 中的 AI 字幕</a>。</li>
               <li>先运行「测试语音识别」，查看 25 秒音频的处理耗时、相对播放速度、使用的线程数，以及使用 CPU 还是 GPU。速度低于 1 倍表示生成字幕所需的时间比播放更长，仍可用于后台生成。实际速度取决于处理器、模型、线程数和可用资源；可比较不同线程数的测试结果，再选择设置。</li>
@@ -284,11 +285,11 @@
             <h3>使用服务器时</h3>
             <ul>
               <li>这台设备直接显示服务器上的媒体库，不再自己扫描。已扫描的数据会保留，点「这台设备」改回自己扫描时可以继续使用。</li>
-              <li>识别、保留匹配、重新查找、检测媒体信息、编辑媒体库、收藏、标记已看和跳过片头片尾的时间都由服务器完成和保存，所有设备都能看到。为某部影片选择的音轨和字幕，也会带到其他设备上。</li>
+              <li>识别、保留匹配、重新查找、检测媒体信息、编辑媒体库、收藏、音乐播放列表、相册人物编辑、按库暂停/恢复后台处理、标记已看和跳过片头片尾的时间都由服务器完成和保存，所有设备都能看到。为某部影片选择的音轨和字幕，也会带到其他设备上。</li>
               <li>信息语言设为「跟随界面语言」的媒体库，每台设备以自己的界面语言显示标题和简介：中文界面的手机和英文界面的电视连接同一台服务器，各自看到自己的语言。切换界面语言后，媒体库随即以新的语言显示；服务器还没有这种语言的信息时，会优先获取。</li>
               <li>播放时，这台设备用自己的 CloudDrive2 从网盘读取视频，见<a href="#playback">播放方式</a>。</li>
               <li>服务器上设置了用户时，应用会询问「谁在看？」，见<a href="#profiles">用户</a>。</li>
-              <li>配对时记下自签名 HTTPS 服务器的证书，海报与媒体图片在 HTTPS 连接下也可正常加载。</li>
+              <li>配对时记下自签名 HTTPS 服务器的证书，海报与媒体图片在 HTTPS 连接下也可正常加载；两端均为 1.2.2 及以上且开启内置 HTTPS 时，应用在局域网直连（回退纯文本 HTTP）和外网远程访问时均会自动优先尝试 <a href="#http3">HTTP/3</a>，并在 UDP 不可达或中断时自动回退；Apple 与 Windows 应用在「设置 → Web 服务器」中同样提供内置 HTTPS / HTTP/3 设置。</li>
             </ul>
           </div>
           <div>
@@ -297,13 +298,13 @@
             <h3>移除设备</h3>
             <p>在网页的「已配对的设备」中可以看到每台设备的平台、配对方式和最后连接时间，点「移除」后它要重新配对才能连接。在应用中点「移除」则删除这台设备上保存的服务器，需要新的配对码才能再次配对。</p>
             <div class="note">
-              <span class="note-title">版本</span>
-              <p>服务器需要新版本的应用时，应用会显示「服务器需要更新版本的 CloudDrive 应用」。请让服务器和应用保持最新版本。</p>
+              <span class="note-title">版本要求</span>
+              <p>媒体服务器基础功能需要应用和核心服务 1.2.0 及以上；相册媒体库、音乐播放列表、按媒体库暂停后台处理与 HTTP/3 需要两端均升级到 1.2.2 及以上。服务器需要新版本的应用时，应用会显示「服务器需要更新版本的 CloudDrive 应用」。请让服务器和应用保持最新版本。</p>
             </div>
             <h3 id="app-serve">由应用提供媒体库</h3>
             <p>没有一直开着的电脑或 NAS 时，CloudDrive2 应用也可以把这台设备自己扫描的媒体库提供给其他设备：在「设置 → 媒体服务器」中打开「将这些媒体库提供给其他设备」。需要这个账号同时拥有 App Pro 和包含媒体服务器的核心会员。</p>
             <ul>
-              <li>你的其他设备通过同步文件夹找到它，像连接服务器一样使用；Emby 和 Jellyfin 播放器以及第三方工具可以连接它的地址，端口 29798（启用 HTTPS 时为 29799）。在 Apple、Android 和 Windows 应用的「设置 → 媒体服务器」中同样可以管理「用户和设备」：包括媒体密码、快速连接审批、观看用户与头像、在外使用，以及（Meta Quest 除外）Emby 兼容接口。</li>
+              <li>你的其他设备通过同步文件夹找到它，像连接服务器一样使用；Emby 和 Jellyfin 播放器以及第三方工具可以连接它的地址，端口 29798（启用 HTTPS 时为 29799，1.2.2 起同时支持 <code>29799/UDP</code> 上的 <a href="#http3">HTTP/3</a>）。在 Apple、Android 和 Windows 应用的「设置 → 媒体服务器」中同样可以管理「用户和设备」：包括媒体密码、快速连接审批、观看用户与头像、在外使用，以及（Meta Quest 除外）Emby 兼容接口。</li>
               <li>Mac 和 Windows 电脑在应用运行时提供，包括在后台和菜单栏、托盘中；Android 手机、电视盒子和 Meta Quest 在应用的服务运行时提供，电视盒子最适合；iPhone、iPad、Apple TV 和 Apple Vision Pro 只在应用打开时提供。</li>
               <li>正在使用媒体服务器的设备不能同时提供：只有这台设备自己扫描的媒体库才能提供给其他设备。</li>
             </ul>
@@ -403,12 +404,12 @@
           <div>
             <h3>页面</h3>
             <ul>
-              <li><strong>首页</strong>：精选轮播、媒体库、继续观看、接下来、继续收听、继续阅读，以及每个媒体库的最新内容。</li>
-              <li><strong>媒体库</strong>：海报、缩略图、横幅或列表，图片大小，排序，筛选（播放状态、收藏、分辨率、HDR、声音、视频编码、文件格式、音轨语言、字幕语言、类型、标签、制片公司、状态、分级、年份，见<a href="/media-library.html#filters">筛选</a>），文件夹，二级分类和合集，选择多项，跳到某页。音乐库按专辑、艺术家和文件夹浏览，图书库按图书、作者、系列和文件夹浏览。</li>
-              <li><strong>详情页</strong>：播放或继续播放、预告片、已看、收藏，版本、视频、音频和字幕的选择，季和集，演员，合集和链接，媒体信息。「识别…」「编辑元数据…」（包括海报、背景图、Logo 和演员照片）、「检测媒体信息」「生成 AI 字幕」「转到媒体库」（打开媒体库并停在这部影片上）和「在文件中显示」（打开文件所在的文件夹，选中并滚动到这个文件；剧集和专辑文件夹打开它自己的文件夹）。</li>
+              <li><strong>首页与侧边栏</strong>：精选轮播、媒体库、继续观看、接下来、继续收听（包括专辑与音乐播放列表）、继续阅读，以及每个媒体库的最新内容；左侧边栏实时显示每个媒体库的后台处理进度或已暂停状态，状态栏旁可直接暂停或恢复。</li>
+              <li><strong>媒体库</strong>：海报、缩略图、横幅或列表，图片大小，排序，即时生效的多维度筛选（点击条件立即更新列表，见<a href="/media-library.html#filters">筛选</a>），中文拼音首字母搜索，文件夹，二级分类和合集，分季多版本切换，选择多项，跳到某页。音乐库按专辑、播放列表、艺术家和文件夹浏览；图书库按图书、作者、系列和文件夹浏览；<a href="/media-library.html#photos">相册库</a>提供自适应画廊、带日期滑块与正/倒序切换的时间轴、全宽聚类地图、人物排序与筛选编辑、右上角媒体库设置按钮、文件夹、收藏和即时生效的多选 EXIF 筛选。</li>
+              <li><strong>详情页</strong>：播放或继续播放、预告片、已看、收藏，版本、视频、音频和主/副双字幕选择，季和集，演员，合集和链接，媒体信息。「识别…」「编辑元数据…」（包括海报、背景图、Logo 和演员照片）、「检测媒体信息」「生成 AI 字幕」「转到媒体库」（打开媒体库并停在这部影片上，文件夹与多个兼容库重叠时逐一列出）和「在文件中显示」（打开文件所在的文件夹，选中并滚动到这个文件；剧集和专辑文件夹打开它自己的文件夹）。相册查看器还提供旋转/翻转、EXIF 与人脸/物体编辑抽屉、点击小地图精确定位以及内置视频播放器播放家庭视频。</li>
               <li><strong>随服务器更新</strong>：扫描新找到的影片、识别结果、后来获取的图片、收藏和已看，在打开的页面上直接出现，不需要刷新页面。</li>
-              <li><strong>搜索、收藏、历史</strong>，以及人物、专辑、艺术家、图书、作者和系列的页面。从某个媒体库的页面搜索时，先在这个媒体库中查找，可以切换到全部媒体库；历史中也列出听完的歌曲所在的专辑。人物页可以「识别」和「编辑…」，演员的影片可以像媒体库一样排序和筛选。</li>
-              <li><strong>音乐</strong>在完整的播放器中播放，显示封面、歌词、队列、格式角标和 MusicBrainz 的演职人员；收起后是页面底部的迷你播放器，浏览其他页面时继续播放。<strong>图书</strong>用网页的阅读器打开（EPUB、MOBI、AZW3、CBZ、CBR），PDF 和文本在浏览器中打开；媒体库图书的阅读位置和音乐的收听进度都会随所有者账号与服务器及应用同步。</li>
+              <li><strong>搜索、收藏、历史</strong>，以及人物、专辑、播放列表、艺术家、图书、作者和系列的页面。从某个媒体库的页面搜索时，先在这个媒体库中查找，可以切换到全部媒体库；历史中也列出听完的专辑和音乐播放列表。人物页可以「识别」和「编辑…」，演员的影片可以像媒体库一样排序和筛选。</li>
+              <li><strong>音乐与播放列表</strong>：在完整的播放器中播放，显示封面、单曲缩略图、歌词、队列（支持「将队列存为播放列表」）、格式角标和 MusicBrainz 的演职人员；支持「喜欢的歌曲」、跨库同步的自定义播放列表（带四宫格拼图、专辑页多选添加与拖拽/上移下移编辑）和外部 <code>.m3u</code> / <code>.m3u8</code> 播放列表；收起后是页面底部的迷你播放器，浏览其他页面时继续播放。<strong>图书</strong>用网页的阅读器打开（EPUB、MOBI、AZW3、CBZ、CBR），PDF 和文本在浏览器中打开；媒体库图书的阅读位置以及音乐专辑与播放列表的收听进度都会随所有者账号与服务器及应用同步。</li>
             </ul>
           </div>
           <div>
@@ -514,7 +515,7 @@
           <div>
             <h3>让服务器可以从外部访问</h3>
             <ul>
-              <li><strong>路由器端口映射</strong>：在路由器上转发 19799 端口（HTTPS），或使用核心服务的 UPnP 端口映射（路由器支持 UPnP 或 PCP 时）。页面显示当前的映射。</li>
+              <li><strong>路由器端口映射</strong>：在路由器上转发 19799 端口的 <strong>TCP 和 UDP</strong>（TCP 用于 HTTPS，UDP 用于 <a href="#http3">HTTP/3</a>），或使用核心服务的 UPnP / PCP 端口映射（自动同时映射 TCP 与 UDP）。页面显示当前的映射。</li>
               <li><strong>外部地址</strong>：从外部访问这台服务器的域名或 IPv6 地址，需带协议（使用非默认端口时请加上端口），例如 <code>https://media.example.com</code> 或 <code>https://nas.example.com:19799</code>，最多 8 个。</li>
               <li><strong>设备会尝试的地址</strong>：页面列出设备在家庭网络之外会尝试的地址。</li>
             </ul>
@@ -527,28 +528,51 @@
           </div>
         </div>
 
+        <div id="http3" style="margin-top: 2rem;">
+          <h3>HTTP/3（QUIC）支持（1.2.2 起）</h3>
+          <p>从核心服务与应用 1.2.2 起，开启内置 HTTPS 后，CloudDrive2 在同一个 HTTPS 端口的 UDP 上同时提供 HTTP/3 服务（核心服务默认 <code>19799/UDP</code>，由应用提供媒体服务器时默认 <code>29799/UDP</code>），与原有的 TCP TLS 并行运行，统一承载网页控制台、媒体服务器、文件串流、gRPC / gRPC-Web API 和 WebDAV。</p>
+          <ul>
+            <li><strong>为什么使用 HTTP/3</strong>：HTTP/3 基于 UDP 上的 QUIC，将传输握手与 TLS 1.3 合并为单次往返（1-RTT），并为每条并发流独立重传——在加载大量海报、相册缩略图、接口请求和媒体数据流时，单个丢包不会像 TCP HTTP/2 那样阻塞整条连接上的其余请求；同时支持连接迁移，在 Wi-Fi 与 4G/5G 切换、NAT 重映射、跨网高延迟或弱网丢包环境下访问与串流更流畅（低延迟局域网内与 HTTP/2 差异不大）。详见 <a href="/features.html#http3">HTTP/3 功能说明</a>。</li>
+            <li><strong>适用范围（不影响核心到云盘的链路）</strong>：HTTP/3 启用在 CloudDrive2 核心与应用服务端上，并非所有第三方云存储服务商都支持 HTTP/3。上述 HTTP/3 优势仅作用于<strong>客户端（浏览器 / CloudDrive2 应用）↔ CloudDrive2 服务端（或反代）</strong>这一段连接，<strong>不会影响 CloudDrive2 核心 → 各上游云存储服务商之间的读写链路</strong>。</li>
+            <li><strong>自动协商与 TCP 回退</strong>：1.2.2 及以上的各平台 CloudDrive2 应用在通过 HTTPS 连接 1.2.2 及以上媒体服务器（包含局域网内置 HTTPS，不可达时回退纯文本 HTTP）或已启用 HTTP/3 的反向代理时会自动优先尝试 HTTP/3；如果对端版本较旧、网络屏蔽 UDP 或会话中 UDP 无响应，会自动无缝回退到 HTTP/TCP。</li>
+            <li><strong>路由器与 Docker 端口</strong>：UPnP 和 PCP 会自动同时映射 HTTPS 端口的 TCP 与 UDP。手动在路由器上配置端口转发，或使用 Docker 桥接网络时，请同时放行该端口的 TCP 与 UDP（Docker 使用 <code>network_mode: "host"</code> 时已自动暴露 UDP）。</li>
+            <li><strong>网页界面需要正式受信任的证书</strong>：浏览器只有在服务器提供正式受信任的 TLS 证书（例如与域名匹配的 Let's Encrypt 等 CA 证书）时，才会通过 <code>Alt-Svc</code> 将网页升级到 HTTP/3。<strong>如果使用自签名证书，仅在浏览器警告页点击「继续前往」或忽略证书警告无法启用 HTTP/3</strong>——浏览器只会放行 TCP HTTPS，仍会拒绝建立 QUIC 连接并停留在 TCP（HTTP/1.1 或 HTTP/2）。各平台原生 CloudDrive2 应用在配对时会固定服务器证书，使用正式证书或内置自签名 HTTPS 均可正常使用 HTTP/3。</li>
+            <li><strong>经过反向代理时</strong>：直连内置 HTTPS 时核心服务会自动发送 <code>Alt-Svc</code> 响应头；检测到反向代理请求头（如 <code>X-Forwarded-*</code>、<code>Forwarded</code>）时会自动省略该头，避免浏览器绕过代理。经反向代理对外提供 HTTP/3 请见下方<a href="#reverse-proxy">反向代理配置</a>。</li>
+          </ul>
+        </div>
+
         <div id="reverse-proxy" style="margin-top: 2rem;">
-          <h3>使用反向代理（如 nginx）</h3>
+          <h3>使用反向代理（如 nginx / Caddy）并启用 HTTP/3</h3>
           <p>经反向代理对外开放时，请使用独立的域名或端口并反代到根路径 <code>/</code>（不支持挂在 <code>/media</code> 等子路径下），在「外部地址」中添加这个 <code>https://</code> 地址，并打开「为家庭网络之外的设备转发视频」（带有 <code>X-Forwarded-*</code> 请求头的访问一律视为在家庭网络之外）。</p>
           <ul>
-            <li><strong>WebSocket 升级</strong>：媒体网页和 Emby / Jellyfin 播放器通过 <code>/socket</code> 和 <code>/embywebsocket</code> 建立长连接接收实时更新，反向代理必须允许协议升级并保持较长超时。</li>
-            <li><strong>CloudDrive2 应用的 gRPC（HTTP/2）</strong>：CloudDrive2 应用通过 <code>/clouddrive.media.server.v1.MediaServer/</code> 上的原生 HTTP/2 gRPC 通信，nginx 需为该路径单独配置 <code>grpc_pass</code> 并开启 <code>http2</code>；网页管理界面和媒体网页使用的是 gRPC-Web，仍走普通 HTTP 的 <code>proxy_pass</code>。</li>
+            <li><strong>WebSocket 升级</strong>：媒体网页和 Emby / Jellyfin 播放器通过 <code>/socket</code> 和 <code>/embywebsocket</code> 建立长连接接收实时更新，反向代理必须允许协议升级并保持较长超时（启用 HTTP/3 时，浏览器会自动通过 TCP 建立 WebSocket，其余页面、接口和媒体流走 HTTP/3）。</li>
+            <li><strong>CloudDrive2 应用的 gRPC（HTTP/2 / HTTP/3）</strong>：CloudDrive2 应用通过 <code>/clouddrive.media.server.v1.MediaServer/</code> 通信，反向代理侧可同时对外提供 HTTP/3（QUIC）和 HTTP/2，后端到本机核心服务（<code>127.0.0.1:19798</code>）仍走本地 HTTP/2（nginx 使用 <code>grpc_pass</code>，Caddy 使用 <code>h2c://</code>）；网页管理界面和媒体网页使用的是 gRPC-Web，走普通 HTTP 反代。</li>
             <li><strong>关闭响应缓冲与加长超时</strong>：关闭代理缓冲、请求缓冲与 gRPC 缓冲，并将读写超时设长（如 <code>3600s</code>），避免大库列表、实时同步连接或长视频转发被中断。</li>
+            <li><strong>反向代理启用 HTTP/3 的条件</strong>：① 为域名配置正式受信任的 TLS 证书（且启用 TLS 1.3）；② 在反向代理上监听外部端口的 <strong>UDP</strong> 并发送 <code>Alt-Svc</code> 响应头；③ 在服务器防火墙、路由器端口转发以及反向代理的 Docker 端口映射中，<strong>同时放行该端口的 TCP 与 UDP</strong>（例如 <code>443/tcp</code> 和 <code>443/udp</code>）。满足后，现代浏览器可直接通过 HTTP/3 访问网页界面，CloudDrive2 应用从 <strong>1.2.2</strong> 起也会自动通过 HTTP/3 连接该反向代理（UDP 不通时自动回退 HTTP/2）。</li>
           </ul>
-          <p><strong>nginx 示例配置</strong>（后端核心服务在本机 HTTP <code>19798</code> 端口）：</p>
+          <p><strong>nginx 示例配置</strong>（后端核心服务在本机 HTTP <code>19798</code> 端口；启用 HTTP/3 需要 nginx 1.25.0 及以上且编译了 <code>--with-http_v3_module</code>）：</p>
           <div class="code-block">
             <pre><code>server {
+    # HTTP/3（QUIC，需开放外部 UDP 443；同一 IP:端口上 reuseport 只能在一个 server 块中写一次）
+    listen 443 quic reuseport;
+    listen [::]:443 quic reuseport;
+
+    # HTTP/2 / HTTP/1.1（TCP 回退与 WebSocket）
     listen 443 ssl;
     listen [::]:443 ssl;
     http2 on; # nginx 1.25.0 及更早版本请改用 listen 443 ssl http2;
     server_name media.example.com;
 
+    ssl_protocols       TLSv1.2 TLSv1.3; # HTTP/3（QUIC）必须启用 TLS 1.3
     ssl_certificate     /path/to/fullchain.pem;
     ssl_certificate_key /path/to/privkey.pem;
 
+    # 向浏览器通告当前端口的 HTTP/3；若在某个 location 中另行写了 add_header，需在该 location 内重复此行
+    add_header Alt-Svc 'h3=":$server_port"; ma=86400' always;
+
     client_max_body_size 64m;
 
-    # CloudDrive2 应用使用的原生 HTTP/2 gRPC（仅此路径使用 grpc_pass）
+    # CloudDrive2 应用使用的原生 gRPC（前端支持 HTTP/3 与 HTTP/2，后端经本地 HTTP/2 转发）
     location /clouddrive.media.server.v1.MediaServer/ {
         grpc_pass grpc://127.0.0.1:19798;
         grpc_set_header Host $host;
@@ -590,7 +614,8 @@
     }
 }</code></pre>
           </div>
-          <p><strong>Caddy 示例配置</strong>（自动签发 HTTPS 证书并原生支持 WebSocket 与 HTTP/2）：</p>
+          <p class="chip-note">提示：如果还通过同一反向代理对外提供 CloudDrive2 的 API 令牌 / 远程 CloudDrive 挂载（<code>/clouddrive.CloudDriveFileSrv/</code>），可按同样的 <code>grpc_pass</code> 规则放行该路径。</p>
+          <p><strong>Caddy 示例配置</strong>（Caddy 2.6+ 自动签发受信任的 HTTPS 证书，并<strong>默认已开启 HTTP/3（QUIC）和 <code>Alt-Svc</code></strong>，原生支持 WebSocket 与 HTTP/2）：</p>
           <div class="code-block">
             <pre><code>media.example.com {
     @grpc path /clouddrive.media.server.v1.MediaServer/*
@@ -602,6 +627,7 @@
     }
 }</code></pre>
           </div>
+          <p class="chip-note">使用 Caddy 启用 HTTP/3 不需要额外改写上面的站点配置，只需确保防火墙、路由器以及 Caddy 容器映射中同时放行 <strong><code>443/tcp</code> 和 <code>443/udp</code></strong>（自定义端口同理），且全局配置中没有用 <code>servers { protocols ... }</code> 禁用 <code>h3</code>。</p>
         </div>
       </div>
     </section>
@@ -648,6 +674,7 @@
               <li><strong>TMDB 和 Bangumi</strong>：开启查找时，发送影片的名称和年份。</li>
               <li><strong>MusicBrainz</strong>：开启时，发送专辑的名称、艺术家、条码和目录号，CD 抓轨的各曲时长。</li>
               <li><strong>Open Library</strong>：开启时，用于开启了在线查找的图书库，发送书名、作者和 ISBN。</li>
+              <li><strong>相册的本地 AI 与地名解析</strong>：相册的人脸聚类与物体/场景识别在服务器本地运行，照片不会发送给任何第三方 AI 服务。城市和国家由离线地名库解析；仅在非私密相册开启「在线查找」时，才会用经纬度查询街道级地名。</li>
               <li><strong>你选择的 AI 服务</strong>：只在打开 AI 辅助识别时，发送所选媒体库中未识别项目在媒体库文件夹以下的路径、文件名，以及从文件中读到的标签、CUE 表、SACD 文本或 OPF。私密媒体库的内容不发送。部分服务可能会用免费套餐下发送的内容训练模型；DeepSeek 将数据存储在中国大陆。</li>
               <li><strong>你的 Emby 或 Jellyfin 服务器</strong>：只在导入时，用你的登录读取媒体库、影片、人物、图片和你的观看记录，不写入任何内容。</li>
             </ul>
@@ -754,6 +781,13 @@
           <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>家里的孩子能看到所有内容吗</summary>
           <div class="acc-body">
             <p>为孩子添加一个用户，只选择适合的媒体库，设置最高分级和代码，再把孩子的设备设为这个用户，或设为「每次询问」。见<a href="#profiles">用户</a>。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>使用 HTTP/3 需要什么版本、证书和端口？如果网络屏蔽 UDP 会怎样？</summary>
+          <div class="acc-body">
+            <p>内置 HTTP/3 从核心服务与应用 <strong>1.2.2</strong> 起提供。启用内置 HTTPS 时，HTTP/3 使用与 HTTPS 相同的端口号的 UDP（核心默认 <code>19799/UDP</code>，应用服务器默认 <code>29799/UDP</code>）。开启 UPnP / PCP 时会自动映射 UDP；手动配置路由器端口转发或 Docker 桥接模式时，需要同时放行 TCP 和 UDP。如果要在浏览器网页界面中使用 HTTP/3，必须使用受信任的正式 TLS 证书（仅在浏览器中忽略自签名证书警告不会启用 HTTP/3），或通过已开启 HTTP/3 的反向代理（如 nginx、Caddy）访问。注意 HTTP/3 仅作用于客户端到 CloudDrive2 服务端的连接，不会影响 CloudDrive2 核心到上游云存储服务商的链路。如果当前网络不支持或屏蔽了 UDP，浏览器和 CloudDrive2 应用会自动回退到 TCP HTTPS，不影响正常使用。见 <a href="#http3">HTTP/3（QUIC）支持</a>与<a href="#reverse-proxy">反向代理配置</a>。</p>
           </div>
         </details>
       </div>

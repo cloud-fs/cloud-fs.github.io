@@ -60,7 +60,7 @@
       <div class="container">
         <p class="eyebrow">Core service · web interface</p>
         <h1>The web player</h1>
-        <p class="release-line">1.2.0 · Web player</p>
+        <p class="release-line">Web player introduced in 1.2.0 · 1.2.2 adds Dual Subtitles (SRT/ASS/PGS), music playlist editing, photo-library home videos and HTTP/3 on built-in HTTPS</p>
         <p class="hero-lede">The core service's web interface has a player of its own: click a video, a song, a disc image or a CUE sheet in the file manager and it plays right in the browser, with no app to install and no media server needed. With the <a href="/en/media-server.html">media server</a> on, films and music on the Media pages play in it too. The browser handles formats it can play directly; other supported formats are demuxed, decoded and rendered in the page. This covers most common audio and video formats without server transcoding; supported formats and output limits are detailed below.</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#where">Where it plays</a></li>
@@ -94,7 +94,7 @@
           </div>
           <div>
             <h3>Media libraries</h3>
-            <p>With the <a href="/en/media-server.html">media server</a> on, watching films/shows, listening to music and reading books on the Media pages syncs progress and watched marks with the server (and into CloudDrive2 Sync for the owner), so Continue Watching, Continue Listening and Continue Reading stay aligned across other devices and CloudDrive2 apps; a show's intro and ending can be skipped and the next episode plays when one ends; a film in several parts plays them in turn. See <a href="/en/media-server.html#web">watching in a browser</a>.</p>
+            <p>With the <a href="/en/media-server.html">media server</a> on, watching films/shows, listening to music (including music playlists) and reading books on the Media pages syncs progress and watched marks with the server (and into CloudDrive2 Sync for the owner), so Continue Watching, Continue Listening and Continue Reading stay aligned across other devices and CloudDrive2 apps; a show's intro and ending can be skipped and the next episode plays when one ends; a film in several parts plays them in turn; and home videos in <a href="/en/media-library.html#photos">photo libraries</a> play directly in the built-in web video player. See <a href="/en/media-server.html#web">watching in a browser</a>.</p>
           </div>
         </div>
         <div class="note">
@@ -118,7 +118,7 @@
               <li><strong>Formats</strong>: what the browser can play itself goes to the browser, and the rest is decoded in the page: MKV, MP4, AVI, TS, M2TS, FLV, MPG, VOB and OGG; H.264, HEVC, AV1, VP9, MPEG-2 and MPEG-4 pictures; AC-3, E-AC-3, DTS, TrueHD, FLAC, Opus and other sound. The two ways offer different features; see <a href="#two-ways">two ways to play</a>.</li>
               <li><strong>Blu-ray ISOs</strong> play their main title, with its audio tracks, subtitles and chapters; the server reads the disc. A Blu-ray folder opens from its index.bdmv in the file manager. There are no disc menus.</li>
               <li><strong>HDR</strong>: when the browser plays the video itself, HDR shows as far as the browser and the display allow; when decoded in the page, supported browsers and HDR displays can output extended-range HDR, otherwise it is shown as SDR.</li>
-              <li><strong>Dolby Vision</strong>: Safari plays profiles 5 and 8 as Dolby Vision, switching TrueHD and DTS sound to an AC-3, E-AC-3 or AAC track in the same language. Chrome and Edge apply WebGPU dynamic display mapping for profile 5 (and software-decoded profile 8.1 / profile 7 base layer): outputting extended-range HDR on supported HDR displays (updating automatically when moving between HDR and SDR monitors) and correctly coloured SDR on SDR displays.</li>
+              <li><strong>Dolby Vision</strong>: Safari plays profiles 5 and 8 as Dolby Vision, switching TrueHD and DTS sound to an AC-3, E-AC-3 or AAC track in the same language. Chrome and Edge apply WebGPU dynamic display mapping (including active-area border masking) for profile 5 (and software-decoded profile 8.1 / profile 7 base layer): outputting extended-range HDR on supported HDR displays (updating automatically when moving between HDR and SDR monitors) and correctly coloured SDR on SDR displays.</li>
               <li><strong>Sound</strong>: Dolby Atmos and DTS:X play their base channels, and DTS-HD MA on a Blu-ray plays its core. Sound decoded in the page comes out in stereo.</li>
               <li>An MP4 whose pictures carry no display times plays smoothly instead of shaking.</li>
               <li>What it can't play (DVDs, VC-1, RMVB, WMV and so on) shows Copy link and Download, for VLC, IINA, PotPlayer or Infuse, or play it in the <a href="/en/apps/">CloudDrive2 App</a>.</li>
@@ -127,8 +127,8 @@
           <div>
             <h3>Subtitles and controls</h3>
             <ul>
-              <li><strong>Subtitles</strong>: SRT, WebVTT and PGS, both beside the video and inside the file; SRT keeps bold, italic, underline, strikethrough, colour and alignment formatting. ASS/SSA files beside the video show with all their effects; ASS inside the file is drawn in a simpler way and loads embedded MKV TTF/OTF fonts (including large font attachments). Large .sup / PGS sidecars stream in a background worker without loading the whole file into memory. .srt, .vtt, .ass, .ssa and .sup files beside the video are listed by themselves, and text subtitles that aren't UTF-8 are read as GB18030. One subtitle shows at a time.</li>
-              <li><strong>Layout</strong>: the control bar and panels are the apps' player's, with a phone layout in a phone's browser. There is a chapter list, chapter ticks on the seek bar, an episode list, and Video Info and title panels.</li>
+              <li><strong>Subtitles</strong>: SRT, WebVTT and PGS, both beside the video and inside the file (including Blu-ray ISO tracks); SRT keeps bold, italic, underline, strikethrough, colour and alignment formatting. ASS/SSA files beside the video show with all their effects; ASS inside the file is drawn in a simpler way and loads embedded MKV TTF/OTF fonts (including large font attachments). Large .sup / PGS sidecars stream in a background worker without loading the whole file into memory. .srt, .vtt, .ass, .ssa and .sup files beside the video are listed by themselves, and text subtitles that aren't UTF-8 are read as GB18030. From 1.2.2, <strong>Dual Subtitles</strong> allow simultaneous Primary and Secondary tracks (pinned slot tabs, one-tap swap, per-track timing offsets, and Top 0.9× yellow or stacked Bottom placement).</li>
+              <li><strong>Layout</strong>: the control bar and panels match the apps' player, with a phone layout in a phone's browser; unavailable Previous/Next buttons hide automatically and narrow windows adapt transport controls cleanly. Includes a chapter list, chapter ticks on the seek bar, an episode list, and Video Info and title panels.</li>
               <li><strong>Picture</strong>: when the browser plays the video itself you can choose Fit, Fill or Stretch, and there is a Pan &amp; Scan button, picture-in-picture, and AirPlay in Safari; decoded in the page, none of these are there.</li>
               <li><strong>Speed</strong>: 0.25× to 3× when the browser plays it, up to 2× when decoded in the page.</li>
               <li><strong>Full screen</strong>: double-click the picture or press F. A phone turns to landscape in full screen, and on iPhone videos decoded in the page go full screen too.</li>
@@ -191,10 +191,10 @@
             <ul>
               <li><strong>A full player</strong>: cover, format badges (DSD, Hi-Res, lossless, channels, Atmos), and MusicBrainz credits and release details.</li>
               <li><strong>Lyrics</strong>: an .lrc file beside the song, or lyrics in the song's tags; the current line follows the music, and clicking a line plays from there.</li>
-              <li><strong>Queue</strong>: play next, move to the end, remove, clear; shuffle, repeat all and repeat one.</li>
+              <li><strong>Queue and playlists</strong>: shows song cover thumbnails, play next, move to the end, remove, clear, Save Queue as Playlist, shuffle, repeat all and repeat one. Media libraries also support Favorite Songs, synced user playlists (2×2 cover mosaics, multi-select track adding from albums, and drag-and-drop / Move Up-Down editing) and external <code>.m3u</code> / <code>.m3u8</code> playlists; see <a href="/en/media-library.html#music-playlists">music playlists</a>.</li>
               <li><strong>Mini player</strong>: collapsed, it sits at the bottom of the page and keeps playing while you browse; the lock screen and the system's media controls can pause and change songs. It stops when you leave the page.</li>
               <li><strong>Sleep timer</strong>: 15, 30, 45 or 60 minutes, or the end of the song. Songs played by the browser can go from 0.5× to 2×, and holding on a phone plays at 2×.</li>
-              <li>Continue Listening on the library home lists the albums you played lately.</li>
+              <li>Continue Listening on the library home lists the albums and music playlists you played lately.</li>
             </ul>
           </div>
         </div>
@@ -230,7 +230,7 @@
           <div>
             <h3>Computers and phones</h3>
             <ul>
-              <li><strong>Software decoding</strong>, at an http LAN address or when the graphics chip lacks the codec, runs on the processor. Recent computers usually play 1080p H.264 smoothly. Hardware decoding is preferred for 4K HEVC and AV1; software-decoding performance depends on the processor, video bitrate and playback path.</li>
+              <li><strong>Software decoding</strong>, at an http LAN address or when the graphics chip lacks the codec, runs on the processor. Recent computers usually play 1080p H.264 smoothly. Hardware decoding is preferred for 4K HEVC and AV1; software-decoding performance depends on the processor, video bitrate and playback path. When both WebGPU and WebGL/GPU rendering are unavailable in a browser, the player automatically falls back to a 2D canvas renderer so video playback continues smoothly.</li>
               <li><strong>HEVC in hardware (10-bit included)</strong>: Intel 7th-generation Core graphics or later, NVIDIA GTX 10 series or later, AMD RX 400 series or later, Macs from 2017 on and every Mac with Apple silicon.</li>
               <li><strong>AV1 in hardware</strong>: Intel 11th-generation Core graphics or later, NVIDIA RTX 30 series or later, most AMD RX 6000 series cards and later, Apple M3 and later.</li>
               <li><strong>Dolby Vision in Chrome and Edge</strong> uses software decoding in the page and WebGPU dynamic display mapping, outputting extended-range HDR on HDR displays that support extended tone mapping (switching automatically as the window moves between HDR and SDR monitors) and correctly coloured SDR on SDR displays. Version 1.2.0 improves 10-bit HEVC decoding and threading on Windows; smooth 4K playback still depends on processor performance and bitrate and is not guaranteed on every device. WebGPU, multithreading and a secure context are required; insufficient performance can still trigger a warned fallback with incorrect colours.</li>
@@ -256,7 +256,7 @@
         <header class="band-head">
           <p class="eyebrow">Comparison</p>
           <h2 id="compare-h">The web player and the apps</h2>
-          <p>The web player needs nothing installed: open the web interface and watch. The <a href="/en/apps/">CloudDrive2 App</a>'s player plays more formats, can bitstream sound to an AV receiver and switch the TV's display mode, and has disc menus and live AI subtitles. Apple here means Mac, iPhone, iPad, Apple TV and Apple Vision Pro; Android means Android phones, tablets, TV boxes and Meta Quest. As of 1.2.0.</p>
+          <p>The web player needs nothing installed: open the web interface and watch. The <a href="/en/apps/">CloudDrive2 App</a>'s player plays more formats, can bitstream sound to an AV receiver and switch the TV's display mode, and has disc menus and live AI subtitles. Apple here means Mac, iPhone, iPad, Apple TV and Apple Vision Pro; Android means Android phones, tablets, TV boxes and Meta Quest. As of 1.2.2.</p>
         </header>
 
         <h3>Video and HDR</h3>
@@ -311,8 +311,10 @@
               <tr><th scope="row">SRT, WebVTT, subtitles beside the video</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">ASS with effects</th><td>Full beside the video; simpler inside the file, using embedded MKV TTF/OTF fonts</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">PGS picture subtitles</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Dual subtitles (Primary &amp; Secondary, 1.2.2+)</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">HDR Subtitles toggle &amp; brightness (1.2.2+)</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">DVD subtitles (VobSub)</th><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><th scope="row">Subtitle delay, size and position</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Subtitle delay, size and position</th><td>Dual-subtitle delay &amp; Top/Bottom position</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Live AI subtitles while playing</th><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Generate AI subtitles for a title</th><td>Made by the media server</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Screen reader reads subtitles</th><td class="no">—</td><td class="yes">✓</td><td>Phone, TV</td><td class="yes">✓</td></tr>
@@ -367,6 +369,7 @@
               <tr><th scope="row">Gapless</th><td>In a browser on a computer, for formats decoded in the page</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Synced lyrics, click a line to play from it</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Queue, shuffle, repeat</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><th scope="row">Music playlists (Favorite Songs / user / M3U; 1.2.2+)</th><td>✓ incl. multi-select &amp; drag-and-drop editing</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Mini player and system media controls</th><td class="yes">✓</td><td class="yes">✓</td><td>Phone, TV</td><td>System media controls and the tray</td></tr>
               <tr><th scope="row">Sleep timer</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             </tbody>
@@ -418,14 +421,15 @@
         <h3 id="builtin-https">Enable CloudDrive2’s built-in HTTPS server</h3>
         <p>Prefer the core service’s own HTTPS server: no experimental browser flags or separate reverse proxy are needed. On your own home network, you can start with a generated self-signed certificate if you do not have a trusted one. Confirm the server’s identity, proceed as your browser permits, and check that a secure context is available. HTTPS encrypts the connection; bypassing a certificate warning does not make the certificate trusted by the operating system. The same HTTPS address can provide the secure connection needed when restoring browser batch-upload tasks.</p>
         <ol class="steps">
-          <li><h3>Open Web Server Settings</h3><p>In the web interface, open Settings → Web Server Settings and turn on Enable HTTPS. The default HTTPS port is <strong>19799</strong>; HTTP port 19798 and HTTPS port 19799 are separate listeners.</p></li>
+          <li><h3>Open Web Server Settings</h3><p>In the web interface, open Settings → Web Server Settings and turn on Enable HTTPS. The default HTTPS port is <strong>19799</strong> (from core 1.2.2, it also serves <a href="/en/features.html#http3">HTTP/3</a> on <code>19799/UDP</code> and advertises <code>Alt-Svc</code> on direct HTTPS connections); HTTP port 19798 and HTTPS port 19799 are separate listeners.</p></li>
           <li><h3>Choose a certificate option</h3><p>Enter the <strong>certificate and private-key file paths</strong> on the machine running the core, or paste their <strong>PEM contents</strong>. For an existing certificate, use one that matches the domain or IP address you visit and is trusted by the client browser, then click Apply.</p><p>For a home-network trial, you can also click <strong>Generate Self-Signed Certificate</strong>. The core generates the certificate, enables HTTPS and restarts its web listeners automatically; the current page connection may briefly disconnect. If you change the port afterward, click Apply to save it.</p></li>
-          <li><h3>Open the new HTTPS address</h3><p>Use the HTTPS address shown in settings, for example <code>https://192.168.1.20:19799</code>; do not just replace http with https while keeping port 19798. Allow the HTTPS port through the server firewall. With Docker bridge networking, also publish the port, for example <code>19799:19799</code>. If the mapped host port differs, use that host port in the address.</p></li>
+          <li><h3>Open the new HTTPS address</h3><p>Use the HTTPS address shown in settings, for example <code>https://192.168.1.20:19799</code>; do not just replace http with https while keeping port 19798. Allow the HTTPS port through the server firewall (both TCP and UDP for HTTP/3 from core 1.2.2). With Docker bridge networking, publish both <code>19799:19799/tcp</code> and <code>19799:19799/udp</code> (clients fall back to TCP if UDP is not mapped). If the mapped host port differs, use that host port in the address.</p></li>
           <li><h3>Check browser capabilities</h3><p>Sign in again at the HTTPS address and open the player. To check, enter <code>window.isSecureContext</code> in the browser console: it should return <code>true</code>. For WebCodecs, also check <code>typeof VideoDecoder !== 'undefined'</code>. API availability does not guarantee hardware decoding; that still depends on the device, browser and codec.</p></li>
         </ol>
         <div class="note">
-          <span class="note-title">Self-signed certificates and browser warnings</span>
+          <span class="note-title">Self-signed certificates, browser warnings and HTTP/3</span>
           <p>The built-in generator includes only <code>localhost</code>, <code>127.0.0.1</code> and <code>::1</code>. It does not add your LAN IP or domain, or automatically gain browser trust, so a LAN address will normally produce a certificate warning. After confirming it is your own server, handle certificate trust or proceed as your browser permits, then check the secure context as above. Being able to open an HTTPS page alone does not confirm every browser capability is enabled. For ongoing or remote access, use a trusted certificate matching the address, or keep using an existing HTTPS reverse proxy.</p>
+          <p><strong>HTTP/3 in the browser web app (core 1.2.2 and later):</strong> HTTP/3 (QUIC) eliminates TCP head-of-line blocking when loading posters, photo thumbnails and video range chunks concurrently, and improves handshake speed and playback stability on high-latency, lossy or changing networks (this applies only to the browser ↔ CloudDrive2 Core or reverse-proxy path, not the Core → third-party cloud storage provider path). Browsers only upgrade the web app to HTTP/3 (QUIC) when the server presents a real trusted TLS certificate (such as a CA-issued Let's Encrypt certificate matching your domain). With a self-signed certificate, <strong>simply clicking through or ignoring the browser’s HTTPS certificate warning will not enable HTTP/3</strong> — that override only permits TCP HTTPS, while browsers refuse QUIC connections to untrusted certificates and stay on HTTP/1.1 or HTTP/2 over TCP. To use HTTP/3 in a browser, configure a trusted CA certificate directly on Core with UDP open on the HTTPS port, or serve CloudDrive2 behind a reverse proxy (such as nginx or Caddy) configured for HTTP/3 — see <a href="/en/media-server.html#reverse-proxy">reverse-proxy setup</a>.</p>
           <p>Switching from HTTP to HTTPS changes the website origin. You may need to sign in again and reselect local files or folders for upload recovery. Upload recovery also depends on the browser’s file-access API support.</p>
         </div>
 

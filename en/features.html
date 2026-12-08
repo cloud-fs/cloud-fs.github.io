@@ -58,7 +58,7 @@
         <div>
           <p class="eyebrow">On every platform</p>
           <h1>Core features</h1>
-          <p class="release-line"><strong>New in 1.2.0:</strong> the <a href="/en/media-server.html">media server</a> organizes libraries on your computer or NAS for your devices; the <a href="/en/web-player.html">web player</a> decodes a wide range of audio and video formats in the browser, without plugins or server transcoding.</p>
+          <p class="release-line"><strong>New in 1.2.2:</strong> the built-in HTTPS port supports <a href="#http3">HTTP/3 (QUIC)</a>, and libraries add <a href="/en/media-library.html#photos">Photo Library</a>, <a href="/en/media-library.html#music-playlists">music playlists</a>, Dual Subtitles, Chinese Pinyin-initial search and per-library pause/resume; building on 1.2.0’s <a href="/en/media-server.html">media server</a> and <a href="/en/web-player.html">independent web player</a>.</p>
           <p class="hero-lede">
             Managing every cloud account from one interface, cross-cloud copying, encryption, backup and
             WebDAV. This is the background service you install on a computer, NAS or Docker host, and it
@@ -78,6 +78,7 @@
             <li><a class="chip chip-cloud" href="#service-vendor-friendly">Fair to providers</a></li>
             <li><a class="chip chip-backup" href="#multicloud-backup">Multi-cloud backup</a></li>
             <li><a class="chip" href="#archive-folders">Archive folders</a></li>
+            <li><a class="chip chip-cloud" href="#http3">HTTP/3 (QUIC)</a></li>
           </ul>
           <p class="chip-note">The core here is <b>CloudDrive2 Core</b> — the original CloudDrive2, still under active development.</p>
         </div>
@@ -434,7 +435,7 @@
           <li><strong>Password</strong>: your CloudDrive2 password.</li>
           <li><strong>Anonymous access</strong>: when it is on, an empty user name and <code>anonymous</code> both sign in.</li>
         </ul>
-        <p>When CloudDrive2 runs in Docker or another container, the container's own address usually can't be reached: use the host's IP address and the port mapped to the host. The WebDAV page also explains access from outside your network, over HTTPS, and through a reverse proxy.</p>
+        <p>When CloudDrive2 runs in Docker or another container, the container's own address usually can't be reached: use the host's IP address and the port mapped to the host. The WebDAV page also explains access from outside your network, over HTTPS (with <a href="#http3">HTTP/3</a> from 1.2.2), and through a reverse proxy.</p>
       </div>
     </section>
 
@@ -454,7 +455,8 @@
           <div class="feature-text">
             <p>Once connected, every cloud on that machine looks like an ordinary cloud storage to the client:
                browsing, playback, copying and backup all take the same path as a directly connected
-               cloud.</p>
+               cloud. From 1.2.2, when both ends run 1.2.2 or later over built-in HTTPS, remote CloudDrive connections use <a href="#http3">HTTP/3</a>
+               automatically and fall back to TCP if UDP is blocked or interrupted.</p>
             <p>What differs is how far the resemblance goes. WebDAV is a universal protocol, and the price
                of that is that only the file survives the trip — list a directory, read and write bytes, and
                there it ends. Over a CloudDrive token both ends speak the same language, so a cloud's
@@ -1054,6 +1056,57 @@
         </ul>
         <p class="chip-note">Archive folders are a Core Pro feature: the Monthly, Yearly, Lifetime Lite and Lifetime plans all include it, the free Basic plan does not. See <a href="/en/pricing.html">plans and pricing</a> for what each plan covers.</p>
         <p><a class="arrow-link" href="/en/archive-folders.html">Everything about archive folders</a></p>
+      </div>
+    </section>
+
+    <section class="band" id="http3" aria-labelledby="http3-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Transport · Core &amp; App 1.2.2 and later</p>
+          <h2 id="http3-h">HTTP/3 (QUIC) support</h2>
+          <p>From Core and App 1.2.2, when built-in HTTPS is enabled, CloudDrive2 also serves HTTP/3 over QUIC (UDP) on the same HTTPS port alongside TCP TLS. Compared with TCP-based HTTP/1.1 and HTTP/2, HTTP/3 noticeably improves browsing and streaming responsiveness on away-from-home, cellular, high-latency and lossy networks.</p>
+        </header>
+        <ul class="card-grid">
+          <li><div class="card">
+            <i class="fa-solid fa-layer-group card-icon" aria-hidden="true"></i>
+            <h3>No head-of-line blocking</h3>
+            <p>HTTP/2 multiplexes all requests onto a single TCP byte stream, so one dropped packet stalls every concurrent request until it is retransmitted. HTTP/3 delivers each QUIC stream independently — a lost packet on one photo thumbnail, poster, API call or media range request does not block other streams in flight.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-gauge-high card-icon" aria-hidden="true"></i>
+            <h3>Faster handshakes and loss recovery</h3>
+            <p>QUIC combines transport setup and TLS 1.3 into a single 1-RTT handshake instead of separate TCP and TLS round trips, making pages, folder listings and playback start faster on high-latency links. Independent per-packet acknowledgments also keep throughput steadier under packet loss and jitter.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-wifi card-icon" aria-hidden="true"></i>
+            <h3>Smoother network and IP switches</h3>
+            <p>TCP ties each connection to a client IP and port, so switching between Wi-Fi and cellular or hitting a NAT rebinding drops active streams. QUIC identifies connections by a Connection ID and supports connection migration, keeping browsing, transfers and playback more resilient across IP changes.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-bolt card-icon" aria-hidden="true"></i>
+            <h3>Covers all built-in HTTPS services</h3>
+            <p>Core listens on <code>19799/UDP</code> by default (app servers on <code>29799/UDP</code>), matching the TCP HTTPS port, carrying the web console, gRPC / gRPC-Web API, media server, file streaming and WebDAV.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-arrows-rotate card-icon" aria-hidden="true"></i>
+            <h3>Automatic negotiation and TCP fallback</h3>
+            <p>Native CloudDrive2 apps (1.2.2 and later) and remote CloudDrive storage connections added via API token automatically prefer HTTP/3 over HTTPS against a 1.2.2 or later server — including a home-network HTTPS media server before falling back to plain LAN HTTP. If the other side is older, UDP is blocked, or UDP stops responding, they fall back to plain HTTP (on LAN) or TCP TLS automatically. Apple and Windows apps also expose built-in Web Server settings under Settings → Web Server.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-network-wired card-icon" aria-hidden="true"></i>
+            <h3>Browser discovery and port forwarding</h3>
+            <p>Direct HTTPS connections advertise HTTP/3 to browsers with an <code>Alt-Svc</code> header; behind a reverse proxy that header is omitted so traffic stays on the proxy. UPnP and PCP map UDP alongside TCP on the HTTPS port; when forwarding ports manually on a router or using Docker bridge networking, forward both TCP and UDP on that port.</p>
+          </div></li>
+        </ul>
+        <div class="note">
+          <span class="note-title">Scope: applies only between clients and CloudDrive2, not to upstream cloud storage</span>
+          <p>HTTP/3 is enabled on <strong>CloudDrive2 Core (and apps serving libraries)</strong>, not on all third-party cloud storage providers. All benefits of enabling HTTP/3 apply only to the <strong>browser / CloudDrive2 app / WebDAV client / remote CloudDrive client ↔ CloudDrive2 server</strong> path; they <strong>do not affect the CloudDrive2 Core → third-party cloud storage provider path</strong> (such as 115, Aliyun Drive, Baidu Pan, OneDrive, Google Drive, S3, etc.) and do not change upstream provider protocols, rate limits or network bottlenecks.</p>
+        </div>
+        <div class="note">
+          <span class="note-title">A real trusted TLS certificate is required for HTTP/3 in the web app</span>
+          <p>Browsers only upgrade the web app to HTTP/3 (QUIC) via <code>Alt-Svc</code> when the server presents a genuinely trusted TLS certificate (such as a CA-issued Let's Encrypt certificate matching the hostname you visit). With a self-signed certificate, <strong>simply clicking through or ignoring the browser’s HTTPS certificate warning will not enable HTTP/3</strong>: that override only permits TCP HTTPS, while browsers refuse to open QUIC connections to untrusted certificates and quietly stay on HTTP/1.1 or HTTP/2 over TCP. Native CloudDrive2 apps pin the paired server’s certificate during pairing, so they can use HTTP/3 with either a CA certificate or the built-in self-signed HTTPS certificate.</p>
+        </div>
+        <p class="chip-note">Requires Core (and the client app, when connecting from a native app) 1.2.2 or later. On a clean, low-latency LAN, HTTP/3 and HTTP/2 perform similarly; HTTP/3’s advantages show up most over remote access, cellular connections, cross-ISP links and lossy Wi-Fi (if an ISP throttles UDP, forward only TCP on your router so clients stay on TCP). See <a href="/en/media-server.html#http3">HTTP/3 in the media-server guide</a>, <a href="/en/media-server.html#reverse-proxy">reverse-proxy HTTP/3 setup</a>, <a href="/en/web-player.html#builtin-https">built-in HTTPS setup</a> and the <a href="/en/docker.html#media-120">Docker deployment guide</a>.</p>
       </div>
     </section>
 

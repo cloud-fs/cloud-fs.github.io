@@ -57,7 +57,7 @@
       <div class="container">
         <p class="eyebrow">An App Pro feature</p>
         <h1>AI subtitle translation</h1>
-        <p class="release-line">New in 1.2.0: media-server background subtitle generation. Live subtitles in the apps remain available on supported platforms.</p>
+        <p class="release-line">Supports on-device transcription and translation (including Apple Intelligence on supported iPhone, iPad and Mac models from app 1.2.2, as well as Vision Pro), remote APIs, and media-server background generation introduced in 1.2.0.</p>
         <p class="hero-lede">Translate subtitles while playing in a CloudDrive2 app, or generate them ahead of time on your device or media server. Translate existing subtitle text, or transcribe audio and then translate it. Subtitle files saved beside the video can be used by other devices and players. The media server generates subtitles in the background; it does not provide live subtitles during playback.</p>
         <ul class="chips">
           <li><a class="chip chip-subs" href="#source">Translate from</a></li>
@@ -146,8 +146,8 @@
               <tr><th scope="col">Platform</th><th scope="col">Transcription</th><th scope="col">Translation</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>iPhone and iPad</th><td>On-device (Apple, iOS / iPadOS 26), or a remote API</td><td>On-device (Apple, iOS 18), or a remote API</td></tr>
-              <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>Mac</th><td>On-device (Apple, macOS 26), or a remote API</td><td>On-device (Apple, macOS 15), or a remote API</td></tr>
+              <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>iPhone and iPad</th><td>On-device (Apple, iOS / iPadOS 26), or a remote API</td><td>On-device (Apple Translation, iOS / iPadOS 18; or Apple Intelligence, app 1.2.2+ and iOS / iPadOS 26 on supported devices), or a remote API</td></tr>
+              <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>Mac</th><td>On-device (Apple, macOS 26), or a remote API</td><td>On-device (Apple Translation, macOS 15; or Apple Intelligence, app 1.2.2+ and macOS 26 on supported devices), or a remote API</td></tr>
               <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>Apple Vision Pro</th><td>On-device (Apple, visionOS 26), or a remote API</td><td>On-device (Apple Intelligence, visionOS 26), or a remote API</td></tr>
               <tr><th scope="row"><i class="fa-brands fa-apple" aria-hidden="true"></i>Apple TV</th><td>On-device (Apple, tvOS 26), or a remote API</td><td>Remote API only</td></tr>
               <tr><th scope="row"><i class="fa-brands fa-windows" aria-hidden="true"></i>Windows</th><td>On-device (Whisper, model downloaded to the PC), or a remote API</td><td>A remote API. Translation into English can be done on the PC by Whisper itself</td></tr>
@@ -167,6 +167,8 @@
           <div>
             <h3>Apple on-device models</h3>
             <p>iPhone, iPad, Mac and Vision Pro use the speech recognition and translation models built into the system. The first time you use a language, its language model is downloaded; progress shows in the setup wizard.</p>
+            <p>From app 1.2.2, on supported iPhone, iPad and Mac models running iOS / iPadOS / macOS 26 or later with Apple Intelligence enabled, you can also select <strong>Apple Intelligence</strong> alongside Apple Translation and remote APIs in Settings, the setup wizard and the in-player quick picker, for both live translation and whole-file background generation. Vision Pro (visionOS 26) also uses Apple Intelligence for on-device translation.</p>
+            <p class="chip-note"><strong>Mainland China iOS devices:</strong> even on iOS 27.3 beta with Apple Intelligence enabled in System Settings (where Apple’s built-in Writing Tools and summaries work), Apple Intelligence subtitle translation is still unavailable in CloudDrive2 on mainland China devices. Apple has not yet opened its on-device Apple Intelligence language model API to third-party apps on mainland China devices (the system reports the device as ineligible to third-party apps), so CloudDrive2 hides the option automatically. Free on-device Apple Translation and remote APIs remain available as usual.</p>
             <p>Apple TV has no on-device translation model. Set up a remote API on the Apple TV, or generate the subtitles on an iPhone, iPad or Mac first — see <a href="#reuse">saving and reuse</a>.</p>
           </div>
         </div>
@@ -224,18 +226,18 @@
               <tr><th scope="col">Translate provider</th><th scope="col">Preset models</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">OpenAI</th><td><code>gpt-5.6-luna</code>, <code>gpt-5.6-terra</code>, <code>gpt-5.6-sol</code>, <code>gpt-4o-mini</code></td></tr>
-              <tr><th scope="row">DeepSeek</th><td><code>deepseek-v4-flash</code>, <code>deepseek-v4-pro</code></td></tr>
-              <tr><th scope="row">Google Gemini</th><td><code>gemini-3.7-flash</code>, <code>gemini-3.5-flash-lite</code>, <code>gemini-3.6-flash</code>, <code>gemini-2.5-flash</code></td></tr>
-              <tr><th scope="row">xAI (Grok)</th><td><code>grok-4.6</code>, <code>grok-4.5</code></td></tr>
-              <tr><th scope="row">Groq</th><td><code>openai/gpt-oss-20b</code>, <code>openai/gpt-oss-120b</code>, <code>qwen/qwen3.6-27b</code></td></tr>
-              <tr><th scope="row">OpenRouter</th><td><code>google/gemini-3.7-flash</code>, <code>deepseek/deepseek-v4-flash</code>, <code>z-ai/glm-5.3-flash</code>, <code>qwen/qwen3.8-flash</code></td></tr>
+              <tr><th scope="row">OpenAI</th><td><code>gpt-6-luna</code>, <code>gpt-6.1-terra</code>, <code>gpt-6.2-sol</code>, <code>gpt-6.2-astra</code></td></tr>
+              <tr><th scope="row">DeepSeek</th><td><code>deepseek-flash</code>, <code>deepseek-v4-pro</code></td></tr>
+              <tr><th scope="row">Google Gemini</th><td><code>gemini-3.8-flash</code>, <code>gemini-3.5-flash-lite</code>, <code>gemini-4-hydrogen</code>, <code>gemini-3.7-flash</code></td></tr>
+              <tr><th scope="row">xAI (Grok)</th><td><code>grok-4.7</code>, <code>grok-4.6</code></td></tr>
+              <tr><th scope="row">Groq</th><td><code>openai/gpt-oss-20b</code>, <code>openai/gpt-oss-120b</code>, <code>qwen/qwen3.8-27b</code></td></tr>
+              <tr><th scope="row">OpenRouter</th><td><code>google/gemini-3.8-flash</code>, <code>deepseek/deepseek-v4.1-flash</code>, <code>z-ai/glm-5.3-flash</code>, <code>qwen/qwen3.8-flash</code></td></tr>
               <tr><th scope="row">Mistral</th><td><code>mistral-small-latest</code>, <code>mistral-medium-latest</code>, <code>mistral-large-latest</code></td></tr>
-              <tr><th scope="row">SiliconFlow</th><td><code>deepseek-ai/DeepSeek-V4-Flash</code>, <code>Qwen/Qwen3.5-35B-A3B</code>, <code>deepseek-ai/DeepSeek-V4-Pro</code></td></tr>
-              <tr><th scope="row">Anthropic (Claude)</th><td><code>claude-haiku-4-5</code>, <code>claude-sonnet-5</code>, <code>claude-opus-5</code></td></tr>
-              <tr><th scope="row">Qwen (Intl / China)</th><td><code>qwen3.8-flash</code>, <code>qwen-flash</code>, <code>qwen-plus</code>, <code>qwen3.8-max</code></td></tr>
-              <tr><th scope="row">Zhipu (BigModel)</th><td><code>glm-4.7-flash</code>, <code>glm-5.3-flash</code>, <code>glm-4.7-flashx</code>, <code>glm-5.3</code></td></tr>
-              <tr><th scope="row">Ollama (local)</th><td><code>qwen3.8</code>, <code>gemma3</code>, <code>glm-5.3-flash</code>, <code>llama3.2</code></td></tr>
+              <tr><th scope="row">SiliconFlow</th><td><code>deepseek-ai/DeepSeek-V4.1-Flash</code>, <code>Qwen/Qwen4-35B-A3B</code>, <code>zai-org/GLM-5.3-Flash</code>, <code>deepseek-ai/DeepSeek-V4-Pro</code></td></tr>
+              <tr><th scope="row">Anthropic (Claude)</th><td><code>claude-haiku-5-5</code>, <code>claude-sonnet-5-5</code>, <code>claude-opus-5-5</code></td></tr>
+              <tr><th scope="row">Qwen (Intl / China)</th><td><code>qwen3.8-flash</code>, <code>qwen-flash</code>, <code>qwen-plus</code>, <code>qwen4-max</code></td></tr>
+              <tr><th scope="row">Zhipu (BigModel)</th><td><code>glm-4.7-flash</code>, <code>glm-5.3-flash</code>, <code>glm-4.7-flashx</code>, <code>glm-5.4</code></td></tr>
+              <tr><th scope="row">Ollama (local)</th><td><code>qwen3.8</code>, <code>gemma4</code>, <code>qwen4</code>, <code>glm-5.3-flash</code></td></tr>
               <tr><th scope="row">LM Studio (local)</th><td><code>local-model</code></td></tr>
               <tr><th scope="row">MTranServer (self-hosted)</th><td>Your own translation server; no model to choose — enter the server URL and token (the token is optional)</td></tr>
             </tbody>
@@ -253,8 +255,8 @@
               <tr><th scope="row">OpenAI Whisper</th><td><code>whisper-1</code>, <code>gpt-transcribe</code>, <code>gpt-4o-transcribe</code>, <code>gpt-4o-mini-transcribe</code></td></tr>
               <tr><th scope="row">Groq</th><td><code>whisper-large-v3-turbo</code>, <code>whisper-large-v3</code></td></tr>
               <tr><th scope="row">Speaches (self-hosted)</th><td><code>Systran/faster-whisper-base</code>, <code>deepdml/faster-whisper-large-v3-turbo-ct2</code>, <code>Systran/faster-whisper-large-v3</code>, <code>Systran/faster-whisper-small</code>, <code>Systran/faster-whisper-tiny</code></td></tr>
-              <tr><th scope="row">Qwen3-ASR (China)</th><td><code>qwen-audio-3.0-asr-flash</code>, <code>qwen-audio-3.1-asr-flash</code>, <code>qwen3-asr-flash</code></td></tr>
-              <tr><th scope="row">Qwen3-ASR (Intl)</th><td><code>qwen3-asr-flash</code>, <code>qwen-audio-3.0-asr-flash</code></td></tr>
+              <tr><th scope="row">Qwen3-ASR (China)</th><td><code>qwen-audio-3.1-asr-flash</code>, <code>qwen-audio-3.0-asr-flash</code>, <code>qwen3-asr-flash</code></td></tr>
+              <tr><th scope="row">Qwen3-ASR (Intl)</th><td><code>qwen3-asr-flash</code>, <code>qwen-audio-3.1-asr-flash</code>, <code>qwen-audio-3.0-asr-flash</code></td></tr>
               <tr><th scope="row">Zhipu (BigModel)</th><td><code>glm-asr-2512</code></td></tr>
             </tbody>
           </table>
@@ -430,7 +432,7 @@
         <header class="band-head">
           <p class="eyebrow">1.2.0 · Media server</p>
           <h2 id="server-background-h">Generate subtitles in the background on the server</h2>
-          <p>The web interface and connected CloudDrive2 apps can add films, shows or multiple selected titles to the server’s subtitle queue. Jobs use the server’s resources, settings and API keys. You can close the browser or client after submitting them; generation continues while the server runs. The server does not stream newly generated live subtitles to a player.</p>
+          <p>The web interface and connected CloudDrive2 apps can add films, shows or multiple selected titles to the server’s subtitle queue. Server jobs use the server’s resources, settings and API keys, and keep running if you close the browser or client; the server does not stream newly generated live subtitles to a player. From app 1.2.2, connected Apple, Android and Windows apps can also choose “Translate on this device” and automatically sync finished subtitles back to the server.</p>
         </header>
         <div class="note note-warn" role="note" aria-labelledby="server-api-advice-h">
           <span class="note-title" id="server-api-advice-h">Low-end devices: external speech-recognition APIs strongly recommended</span>
@@ -442,7 +444,7 @@
           <li><h3>Prepare the media server</h3><p>Use the standard 1.2.0 core and follow the <a href="/en/media-server.html">media-server guide</a> to enable the service and prepare libraries. The server account needs App Pro and an eligible core plan. Legacy no-media builds do not include this feature.</p></li>
           <li><h3>Enable AI subtitles and configure services</h3><p>Open Media Server → AI subtitles in the web interface, turn it on, and choose spoken language, target language and source. Transcription uses an external API or Whisper on the server. Translation uses an OpenAI-compatible service, self-hosted MTranServer, or None (keep the spoken lines). Enter the server’s endpoint addresses, models and keys here; the app player’s settings do not automatically replace them.</p></li>
           <li><h3>Test recognition and translation</h3><p>Use Test recognition and Test translation to check the services. Download a model first if using Whisper; its test reports the time for 25 seconds of audio, thread count and CPU / GPU. Speeds below 1× still work for background jobs, with a longer wait. GPU availability depends on the server build and drivers. ARM32 CPU acceleration is automatic on supported processors, with <a href="/en/docker.html#ai-subtitles">no extra acceleration options for Docker</a>.</p></li>
-          <li><h3>Add videos from the library</h3><p>Choose Generate AI subtitles on a film or show page, or select several titles and use the action. Confirm languages, source, services and output format before adding them. Shows and seasons expand into episodes; multipart films get subtitles for each part. Jobs added here from a connected app run on the server, not on the phone or TV.</p></li>
+          <li><h3>Add videos from the library</h3><p>Choose Generate AI subtitles on a film or show page, or select several titles and use the action. Confirm languages, source, services and output format before adding them. Shows and seasons expand into episodes; multipart films get subtitles for each part. Connected Apple, Android and Windows apps default to the server queue when server AI subtitles are enabled, and from 1.2.2 can also switch to “Translate on this device” (auto-selected when the server lacks or disables AI subtitles, using your device’s local models / Apple Intelligence and API settings without exposing server keys) and automatically sync the finished subtitles back to the media server.</p></li>
         </ol>
         <p class="chip-note">The endpoint must be reachable from the server. In Docker, <code>localhost</code> refers to the container’s network environment. For Ollama, LM Studio, Speaches or MTranServer on another device, use an address the server can reach. External providers bill their own API charges.</p>
 

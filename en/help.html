@@ -87,19 +87,19 @@
 
     <section class="band band-alt" id="media-120" aria-labelledby="media-120-h">
       <div class="container container-narrow">
-        <header class="band-head"><p class="eyebrow">1.2.0</p><h2 id="media-120-h">Set up the 1.2.0 media features</h2></header>
-        <p>Use App and core 1.2.0 or later. Serving libraries requires App Pro and a Monthly, Yearly or full Lifetime core plan; Lifetime Lite is excluded. A client app needs App Pro.</p>
+        <header class="band-head"><p class="eyebrow">1.2.0 – 1.2.2 · Media server &amp; libraries</p><h2 id="media-120-h">Set up the media server and libraries</h2></header>
+        <p>Base media-server features require App and core 1.2.0 or later; <a href="/en/media-library.html#photos">Photo Library</a>, <a href="/en/media-library.html#music-playlists">music playlists</a>, cross-platform Dual Subtitles, Chinese Pinyin-initial search, per-library pause/resume and <a href="/en/features.html#http3">HTTP/3</a> require 1.2.2 or later. Serving libraries requires App Pro and a Monthly, Yearly or full Lifetime core plan; Lifetime Lite is excluded. A client app needs App Pro.</p>
         <ol>
-          <li>Update the serving device, then open Media Server in its settings. Select or create the sync folder, add library folders and enable serving. Keep that device running and allow the initial scan to finish.</li>
+          <li>Update the serving device, then open Media Server in its settings. Select or create the sync folder, add library folders and enable serving (Apple and Windows apps also offer built-in HTTPS and HTTP/3 controls under Settings → Web Server). Keep that device running and allow the initial scan to finish.</li>
           <li>In a client app, open Settings → Media Libraries → Use a media server, select the discovered server or enter its address, then complete pairing. Choose the viewer whose progress and favorites you want to use.</li>
           <li>In the browser, open the core’s Media interface to browse its library. To play a file without a media library, open it from Files using the independent web player.</li>
-          <li>For background subtitles, configure speech recognition and translation on the server, then submit a film, episode or season from its detail page. These jobs do not require playback; the media server does not provide live AI subtitles during playback.</li>
+          <li>For background subtitles, queue a film, episode or season from its detail page: connected Apple, Android and Windows apps (1.2.2+) default to the server queue when available, or can choose “Translate on this device” (used automatically when server AI subtitles are off) and sync finished subtitles back to the server.</li>
         </ol>
         <p>Adding another CloudDrive instance as a storage provider with an API token exposes its files. This is separate from pairing with its media server, and does not copy all app settings.</p>
         <p>Tasks now includes cloud API request rates, showing each account’s requests per second, and you can set a per-account API request-rate limit (QPS) in each cloud account’s settings. When adding an older SFTP server, the optional Allow legacy algorithms setting can improve compatibility; it is off by default.</p>
         <h3>Playback or connection problems</h3>
         <p>With default browser settings, an ordinary HTTP address may lack WebCodecs and WebGPU acceleration, causing 4K HEVC to stutter. Prefer HTTPS or localhost; Chrome and Edge also support a trusted-address workaround described in the guide. <a href="/en/web-player.html#chrome-secure-origin">Browser setup</a>.</p>
-              <p>We recommend <a href="/en/web-player.html#builtin-https">enabling CloudDrive2’s built-in HTTPS server</a> first: configure a certificate or generate a self-signed one in Web Server Settings, then open the HTTPS port (19799 by default). See the guide for certificate trust and port mapping.</p>
+              <p>We recommend <a href="/en/web-player.html#builtin-https">enabling CloudDrive2’s built-in HTTPS server</a> first: configure a certificate or generate a self-signed one in Web Server Settings, then open the HTTPS port (19799 by default; from core 1.2.2 it also serves <a href="/en/features.html#http3">HTTP/3</a> over UDP on the same port — note that browser HTTP/3 requires a real trusted TLS certificate, and simply ignoring a certificate warning will not enable HTTP/3). See the guide for certificate trust and TCP/UDP port mapping.</p>
         <p>If a library cannot connect, check that the serving device is running, Media Server is enabled, both required memberships are active and the address is reachable from this device. Report the app/core versions, device and OS, steps to reproduce, and relevant logs. For playback, include the video/audio format and browser or audio output device.</p>
         <p><a href="/en/media-server.html">Detailed media-server guide</a> · <a href="/en/ai-translation.html#server-background">Background AI subtitles</a> · <a href="/en/download.html">Downloads</a></p>
       </div>
@@ -118,8 +118,8 @@
                Linux, macOS, Android and inside Docker. On the machine itself, use
                <code>http://localhost:19798</code>.</p>
             <p>There is an HTTPS port too, <strong>19799</strong>. It is off by default — turn it on and
-               configure a certificate under Settings.</p>
-            <p>The core inside the apps listens on <strong>29798</strong> instead. The two are deliberately
+               configure a certificate under Settings; from 1.2.2, when enabled, it also serves <a href="/en/features.html#http3">HTTP/3</a> over UDP on the same port (browser HTTP/3 requires a real trusted certificate).</p>
+            <p>The core inside the apps listens on <strong>29798</strong> instead (and <strong>29799</strong> TCP/UDP when HTTPS is enabled, with HTTP/3 from 1.2.2). The two are deliberately
                different, so a machine running both the core service and an app has no port conflict.</p>
             <p>The whole interface is a WebAssembly application, so the browser has to support WebAssembly.
                One that does not shows a blank page — this is not a matter of losing a few features. Any
@@ -178,8 +178,8 @@
                  directory and WinFSP to your antivirus allowlist. If the console will not open at all,
                  <a href="#faq">common problems</a> has the full checklist.</p>
               <p>To reach it from another machine on the network, Windows Firewall has to allow the port:
-                 <strong>19798</strong> for the core service (plus <strong>19799</strong> if you enable
-                 HTTPS), and <strong>29798</strong> for the app. Windows usually prompts once during
+                 <strong>19798</strong> for the core service (plus <strong>19799</strong> TCP, and UDP for HTTP/3 from 1.2.2, if you enable
+                 HTTPS), and <strong>29798</strong> for the app (plus <strong>29799</strong> TCP, and UDP from 1.2.2, if HTTPS is enabled). Windows usually prompts once during
                  installation; if that prompt was dismissed, add it under Windows Security → Firewall &amp;
                  network protection → Allow an app through firewall.</p>
             </div>

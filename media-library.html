@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>媒体库 — CloudDrive2</title>
-  <meta name="description" content="CloudDrive2 应用的媒体库：把云盘中的电影、剧集、音乐和图书整理成海报墙。说明文件夹和文件名如何识别、刮削从哪些网站获取信息、所有选项的作用、媒体信息、人物和合集、家长控制、Emby 兼容接口、信息在设备上如何保存，以及媒体库如何在多台设备之间同步。">
+  <meta name="description" content="CloudDrive2 应用与媒体服务器的媒体库：把云盘中的电影、剧集、音乐、图书和相册整理成海报墙与图库，支持音乐播放列表、相册时间轴/地图/本地 AI 人物识别、按库暂停后台处理与跨设备同步。">
   <link rel="canonical" href="https://www.clouddrive2.com/media-library.html">
   <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/media-library.html">
   <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/media-library.html">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CloudDrive2">
   <meta property="og:title" content="媒体库 — CloudDrive2">
-  <meta property="og:description" content="把云盘中的电影、剧集、音乐和图书整理成海报墙，不需要媒体服务器。信息保存在你自己的设备和云盘中。">
+  <meta property="og:description" content="把云盘中的电影、剧集、音乐、图书和相册整理成海报墙与图库，支持音乐播放列表和本地 AI 相册整理，不需要额外搭建媒体服务器。信息保存在你自己的设备和云盘中。">
   <meta property="og:url" content="https://www.clouddrive2.com/media-library.html">
   <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -73,10 +73,10 @@
       <div class="container">
         <p class="eyebrow">App Pro 功能</p>
         <h1>媒体库</h1>
-        <p class="release-line">本地媒体库已全面提供；1.2.0 新增媒体服务器连接、季资料与海报读取，以及服务器后台 AI 字幕生成。</p>
-        <p class="hero-lede">选择云盘中的文件夹，CloudDrive2 应用就把其中的电影、剧集、音乐和图书整理成带海报、简介和演员的媒体库。不需要另外搭建 Emby、Jellyfin 或 Plex 服务器：文件夹里已有的 NFO 和图片优先使用，缺少的信息可以从 TMDB 等网站获取；已经有 Emby 或 Jellyfin 服务器的，可以直接导入它的媒体库。整理结果保存在你自己的设备上，并可以通过你自己的云盘在多台设备之间同步。</p>
+        <p class="release-line">1.2.2 新增相册媒体库、音乐播放列表、中文拼音首字母搜索、分季多版本切换、同类型媒体库关联目录、全平台双字幕与按媒体库暂停后台处理；同时包含 1.2.0 的媒体服务器连接、季资料与海报读取，以及服务器后台 AI 字幕生成。</p>
+        <p class="hero-lede">选择云盘或本地文件夹，CloudDrive2 把其中的电影、剧集、音乐、图书和相册整理成带海报、简介、演员、播放列表、时间轴和地图的媒体库。不需要另外搭建 Emby、Jellyfin 或 Plex 服务器：文件夹里已有的 NFO 和图片优先使用，缺少的信息可以从 TMDB 等网站获取，相册的 EXIF、人脸与物体识别在本地完成；已经有 Emby 或 Jellyfin 服务器的，可以直接导入它的媒体库。整理结果保存在你自己的设备上，并可以通过你自己的云盘在多台设备之间同步。</p>
         <ul class="chips">
-          <li><a class="chip chip-video" href="#types">媒体库类型</a></li>
+          <li><a class="chip chip-video" href="#types">六种媒体库</a></li>
           <li><a class="chip" href="#create">创建与选项</a></li>
           <li><a class="chip chip-cloud" href="#import">从 Emby 或 Jellyfin 导入</a></li>
           <li><a class="chip chip-video" href="#video">视频如何识别</a></li>
@@ -90,8 +90,11 @@
           <li><a class="chip chip-video" href="#skip">跳过片头片尾</a></li>
           <li><a class="chip chip-backup" href="#sidecars">保存 NFO 和图片</a></li>
           <li><a class="chip chip-audio" href="#music">音乐库</a></li>
+          <li><a class="chip chip-audio" href="#music-playlists">音乐播放列表</a></li>
           <li><a class="chip chip-audio" href="#books">图书库</a></li>
+          <li><a class="chip chip-video" href="#photos">相册库</a></li>
           <li><a class="chip" href="#index">媒体库数据</a></li>
+          <li><a class="chip" href="#pause-library">暂停与进度</a></li>
           <li><a class="chip chip-cloud" href="#sync-modes">两种同步方式</a></li>
           <li><a class="chip chip-cloud" href="#sync">跨设备同步</a></li>
           <li><a class="chip chip-cloud" href="#sync-data">同步扫描数据</a></li>
@@ -113,8 +116,8 @@
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">类型</p>
-          <h2 id="types-h">五种媒体库</h2>
-          <p>一个媒体库由一个或多个文件夹组成，可以来自任何云盘、WebDAV、NAS 或本地文件夹，只要 CloudDrive2 能列出它们。不同媒体库的文件夹可以重叠。</p>
+          <h2 id="types-h">六种媒体库</h2>
+          <p>一个媒体库由一个或多个文件夹组成，可以来自任何云盘、WebDAV、NAS 或本地文件夹，只要 CloudDrive2 能列出它们。同类型（如两个电影库）或可兼容的媒体库之间允许添加重叠或子级文件夹，全局搜索会合并去重并保留每个所属媒体库的直达入口；纯电影库与纯剧集库仍保持独立。</p>
         </header>
         <div class="table-scroll">
           <table class="matrix-table">
@@ -125,8 +128,9 @@
               <tr><th scope="row">电影</th><td>电影，包括蓝光和 DVD 原盘、ISO、分段文件和多个版本</td><td>NFO 和图片，TMDB</td><td>海报墙、二级分类、合集</td></tr>
               <tr><th scope="row">剧集</th><td>剧集、季和集，包括动画</td><td>NFO 和图片，TMDB，动画还使用 Bangumi</td><td>海报墙、季、集、接下来</td></tr>
               <tr><th scope="row">混合</th><td>电影和剧集放在一起，自动区分</td><td>同上</td><td>电影和剧集的二级分类</td></tr>
-              <tr><th scope="row">音乐</th><td>专辑：一个文件夹的音轨、多碟专辑、CUE 整轨、SACD ISO</td><td>音乐文件的标签，CUE，SACD 的光盘信息，MusicBrainz</td><td>专辑、艺术家、文件夹</td></tr>
+              <tr><th scope="row">音乐</th><td>专辑与播放列表：一个文件夹的音轨、多碟专辑、CUE 整轨、SACD ISO、.m3u / .m3u8 播放列表</td><td>音乐文件的标签，CUE，SACD 的光盘信息，MusicBrainz</td><td>专辑、播放列表、艺术家、文件夹</td></tr>
               <tr><th scope="row">图书</th><td>EPUB、MOBI、AZW3、CBZ、CBR、PDF、TXT，Calibre 书库</td><td>Calibre 的 metadata.opf，图书文件自带的信息，Open Library</td><td>图书、作者、系列、文件夹</td></tr>
+              <tr><th scope="row">相册</th><td>18 种常见图片、29 种相机 RAW、RAW+JPG 配对、实况照片与可选的家庭视频</td><td>EXIF / XMP / IPTC 元数据、离线地名库（可选街道级在线查询）、本地 AI 人脸与物体识别</td><td>时间轴、地图、人物、文件夹、EXIF 筛选、收藏</td></tr>
             </tbody>
           </table>
         </div>
@@ -136,11 +140,11 @@
             <h3>在哪里显示</h3>
             <p>媒体库显示在应用的「影视」界面中，名为「CloudDrive 媒体库」，与 Emby、Jellyfin 服务器并列。在「设置 → 界面」中选择「影视」，应用启动后先显示海报墙。</p>
             <ul>
-              <li><strong>首页</strong>：精选、继续观看、接下来、继续收听、继续阅读，以及每个媒体库的「最新」一行。支持从「继续收听」移除专辑，并为图书标记「已读 / 未读」（带已读对勾角标）。正在扫描或同步的媒体库显示状态，例如「扫描中」「识别中」「同步中」；由另一台设备扫描时显示「他处扫描」或「等待中」，见<a href="#one-scanner">由一台设备扫描</a>。</li>
+              <li><strong>首页</strong>：精选、继续观看、接下来、继续收听（包括专辑与音乐播放列表）、继续阅读，以及每个媒体库的「最新」一行。支持从「继续收听」移除专辑或播放列表，并为图书标记「已读 / 未读」（带已读对勾角标）。正在扫描、识别或同步的媒体库在页面和左侧边栏中显示实时进度或「已暂停」状态，并可直接在状态栏旁暂停或恢复，见<a href="#pause-library">暂停后台处理与侧边栏进度</a>；由另一台设备扫描时显示「他处扫描」或「等待中」，见<a href="#one-scanner">由一台设备扫描</a>。</li>
               <li><strong>精选</strong>：首页顶部的轮播，显示继续观看、接下来和各媒体库最新的影片。私密媒体库锁定时，以及家长控制锁定时超过最高分级的影片，不会出现在精选中。</li>
-              <li><strong>搜索</strong>：片名的译名和别名也能搜到，繁体和简体、重音符号不影响结果，并支持与媒体库相同的筛选条件。歌曲在所在专辑的页面打开过之后才能搜到。</li>
-              <li><strong>收藏</strong>：侧边栏中「首页」和「搜索」之间的「收藏」列出你收藏的内容、人物和可展开的收藏类型/制片/标签列表（支持筛选），手机和 iPad 上在底部的标签栏中。收藏与媒体库数据分开保存，「清除媒体库数据」和重新扫描不会删除，并随<a href="#sync">跨设备同步媒体库</a>同步。</li>
-              <li><strong>在文件中显示</strong>：电影、单集、专辑和图书的详情页可以打开文件管理器，进入文件所在的文件夹，选中并滚动到这个文件；电影选中它的视频文件（原盘选中 BDMV 或 VIDEO_TS 文件夹），剧集和专辑文件夹打开它自己的文件夹。家长控制锁定时不显示。</li>
+              <li><strong>搜索</strong>：片名的译名和别名也能搜到，支持中文拼音首字母搜索（如输入 <code>SZSS</code> 搜索「双子杀手」，覆盖影片、剧集、音乐、图书与人物；Android TV 提供侧边 A–Z / 0–9 快速检索键盘），繁体和简体、重音符号不影响结果，并支持即时生效的筛选条件（点击筛选项立即更新列表，无需先关闭筛选框）。歌曲在所在专辑的页面打开过之后才能搜到；相册支持按日期、相机、镜头、地点、人物和识别出的物体/场景搜索。</li>
+              <li><strong>收藏</strong>：侧边栏中「首页」和「搜索」之间的「收藏」列出你收藏的内容（包括照片）、人物和可展开的收藏类型/制片/标签列表（支持筛选），手机和 iPad 上在底部的标签栏中。收藏与媒体库数据分开保存，「清除媒体库数据」和重新扫描不会删除，并随<a href="#sync">跨设备同步媒体库</a>同步。</li>
+              <li><strong>在文件中显示</strong>：电影、单集、专辑、图书的详情页和相册查看器可以打开文件管理器，进入文件所在的文件夹，选中并滚动到这个文件；电影选中它的视频文件（原盘选中 BDMV 或 VIDEO_TS 文件夹），剧集和专辑文件夹打开它自己的文件夹。家长控制锁定或连接无法直接访问对应路径的远端媒体服务器时不显示。</li>
             </ul>
           </div>
           <div>
@@ -161,7 +165,7 @@
         <header class="band-head">
           <p class="eyebrow">创建</p>
           <h2 id="create-h">创建媒体库与所有选项</h2>
-          <p>在「设置 → 媒体库」中点「添加媒体库」（需要 App Pro），也可以在首页添加。媒体库编辑页面中的选项按下面的顺序排列；音乐库和图书库没有信息语言、优先使用在线信息、识别词和二级分类，「在媒体旁保存信息和图片」也用于音乐库和图书库。</p>
+          <p>在「设置 → 媒体库」中点「添加媒体库」（需要 App Pro），也可以在首页添加。媒体库编辑页面中的选项按下面的顺序排列；音乐库、图书库和相册库没有信息语言、优先使用在线信息、识别词和二级分类，「在媒体旁保存信息和图片」适用于视频、音乐和图书库，相册库有独立的家庭视频、EXIF 与本地 AI 开关。</p>
         </header>
         <div class="table-scroll">
           <table class="matrix-table">
@@ -170,10 +174,12 @@
             </thead>
             <tbody>
               <tr><th scope="row">名称</th><td>第一个文件夹的名称</td><td>显示在媒体库列表、首页和侧边栏中。</td></tr>
-              <tr><th scope="row">类型</th><td>电影</td><td>电影、剧集、混合、音乐、图书。电影库不会把文件夹识别成剧集；剧集库中有视频的文件夹都按剧集处理；混合库自动区分。</td></tr>
+              <tr><th scope="row">类型</th><td>电影</td><td>电影、剧集、混合、音乐、图书、相册。电影库不会把文件夹识别成剧集；剧集库中有视频的文件夹都按剧集处理；混合库自动区分；相册库按照片与可选家庭视频整理。</td></tr>
               <tr><th scope="row">文件夹</th><td>—</td><td>至少一个。「添加文件夹」从 CloudDrive2 能访问的所有位置中选择，不能选根目录 /。同一个媒体库中，位于另一个已选文件夹内的文件夹会被去掉。移除文件夹不会删除其中的文件。</td></tr>
               <tr><th scope="row">私密媒体库</th><td>关闭</td><td>输入 PIN 后才显示，见<a href="#private">私密媒体库</a>。第一次打开时要求设置 PIN。</td></tr>
-              <tr><th scope="row">在线查找</th><td>普通媒体库开启，私密媒体库关闭</td><td>没有 NFO 的影片在 TMDB 上查找；音乐库在 MusicBrainz 上查找，图书库在 Open Library 上查找。还需要「设置 → 媒体库 → 识别」中对应的开关打开（默认打开）。关闭后，这个媒体库的任何信息都不会发送到这些网站；只有你在「识别…」中手动选择的条目会按编号获取。</td></tr>
+              <tr><th scope="row">在线查找</th><td>普通媒体库开启，私密媒体库关闭</td><td>没有 NFO 的影片在 TMDB 上查找；音乐库在 MusicBrainz 上查找，图书库在 Open Library 上查找；相册库仅用于可选的街道级地名查询（城市和国家使用本地离线地名库，人脸与物体识别始终在本地运行）。还需要「设置 → 媒体库 → 识别」中对应的开关打开（默认打开）。关闭后，这个媒体库的任何信息都不会发送到这些网站；只有你在「识别…」中手动选择的条目会按编号获取。</td></tr>
+              <tr><th scope="row">相册选项（仅相册库）</th><td>EXIF 与「默认显示人脸框」开启，其余可单独开关</td><td>每个相册库可以分别开关「包含家庭视频」、EXIF 提取、本地 AI 人脸识别、「默认显示人脸框」（跨设备同步，不影响图片查看器内单次切换）和本地 AI 物体/场景识别，并在相册页右上角提供一致的「媒体库设置」按钮，见<a href="#photos">相册库</a>。</td></tr>
+              <tr><th scope="row">暂停后台处理</th><td>关闭</td><td>暂停该媒体库的扫描、元数据查找、媒体信息检测、EXIF 提取以及相册人脸/物体识别，以便优先处理其他媒体库；也可直接在媒体库状态栏旁点击暂停/恢复按钮。仅保存在内存中，应用或服务器重启后自动恢复。见<a href="#pause-library">暂停后台处理与侧边栏进度</a>。</td></tr>
               <tr><th scope="row">信息语言</th><td>跟随界面语言</td><td>视频媒体库的标题、简介和人物以哪种语言获取和显示：跟随界面语言、English、简体中文、繁體中文。跟随界面语言时，切换界面语言后标题和简介随即以新的语言显示。见<a href="#scraper">刮削与匹配</a>。</td></tr>
               <tr><th scope="row">优先使用在线信息</th><td>关闭</td><td>即使媒体旁有 .nfo 文件或图片，也优先使用 TMDB 的标题、简介和图片；TMDB 没有的，才用这些文件。.nfo 里的 TMDB 或 IMDb 编号仍用来确定是哪部影片。需要先打开在线查找。</td></tr>
               <tr><th scope="row">在媒体旁保存信息和图片</th><td>关闭</td><td>把 .nfo、海报和背景图写入媒体库的文件夹，供 Kodi、Jellyfin、Emby 和 Infuse 使用。子选项「Infuse 兼容副本」和「演员头像（.actors 文件夹）」。音乐库写入 album.nfo 和专辑封面，图书库写入 OPF 和封面。见<a href="#sidecars">保存 NFO 和图片</a>。</td></tr>
@@ -300,7 +306,7 @@
               <li>花絮和预告片属于所在的影片，例如 <code>trailers</code>、<code>featurettes</code> 文件夹，名称以 <code>-trailer</code> 结尾的文件，以及字幕组的 <code>[NCOP]</code>、<code>[NCED]</code>。</li>
               <li>NAS 和系统的文件夹不读取，例如 <code>@eaDir</code>、<code>#recycle</code>、<code>$RECYCLE.BIN</code>。</li>
               <li>名称带「测试」「样片」「demo」等词的视频按测试片段处理，不在线查找。</li>
-              <li>同一个媒体库中同一部电影的几个文件合并为一部电影，在详情页的版本中选择。</li>
+              <li>同一个媒体库中同一部电影的几个文件合并为一部电影，在详情页的版本中选择；剧集同样支持分季与多版本切换（季栏版本选择器会在换集与连播时保留所选版本，折叠的分集跨版本共享观看进度），并支持中英双语合集分季归并以及剧集横向列表左右快速翻页（<code>&lt;</code> / <code>&gt;</code>）。</li>
             </ul>
           </div>
           <div>
@@ -609,11 +615,11 @@ tv:
             <h3>搜索、历史和转到媒体库</h3>
             <ul>
               <li>从某个媒体库的页面打开搜索时，先在这个媒体库中查找，可以切换到「全部媒体库」。搜索也能找到名字中有这个词的艺术家和作者。</li>
-              <li>「历史」除了看过的电影和剧集，也列出听完的歌曲所在的专辑。</li>
-              <li>电影、剧集、专辑和图书详情页的「转到媒体库」，打开它所在的媒体库并停在这一项上。</li>
+              <li>「历史」除了看过的电影和剧集，也列出听完的歌曲所在的专辑与音乐播放列表。</li>
+              <li>电影、剧集、专辑和图书详情页的「转到媒体库」，打开它所在的媒体库并停在这一项上；当文件夹与多个兼容媒体库重叠时，会逐一列出每个所属媒体库直达入口。</li>
             </ul>
             <h3 id="ai-subtitles">生成 AI 字幕</h3>
-            <p>电影和剧集的详情页，以及在媒体库中选择多项后，可以「生成 AI 字幕」，选项与文件管理中的后台 AI 字幕相同，分成几段的电影每一段都会生成。这台设备自己整理媒体库时，任务加入这台设备的 AI 字幕队列；连接<a href="/media-server.html#ai-subtitles">媒体服务器</a>时，交给服务器生成。见 <a href="/ai-translation.html">AI 字幕翻译</a>。</p>
+            <p>电影和剧集的详情页，以及在媒体库中选择多项后，可以「生成 AI 字幕」，选项与文件管理中的后台 AI 字幕相同，分成几段的电影每一段都会生成。这台设备自己整理媒体库时，任务加入这台设备的 AI 字幕队列；连接<a href="/media-server.html#ai-subtitles">媒体服务器</a>时默认由服务器生成，1.2.2 起 Apple、Android 与 Windows 应用也提供「在本设备翻译」选项（服务器未开启或不支持 AI 字幕时直接走本机），生成完成后自动回传到媒体服务器。见 <a href="/ai-translation.html">AI 字幕翻译</a>。</p>
           </div>
         </div>
       </div>
@@ -746,6 +752,25 @@ tv:
             <p>歌词（同名的 .lrc 文件或标签中的歌词）由音频播放器显示。</p>
           </div>
         </div>
+
+        <h3 id="music-playlists">音乐播放列表（1.2.2 起）</h3>
+        <p>从应用与核心服务 1.2.2 起，音乐库支持三种播放列表，在网页界面及各平台 CloudDrive2 应用中均可浏览、播放和管理：</p>
+        <div class="split">
+          <div>
+            <ul>
+              <li><strong>喜欢的歌曲</strong>：内置播放列表，固定排在播放列表最前面，汇集当前可见且已解锁音乐库中所有标星收藏的曲目。</li>
+              <li><strong>自定义播放列表</strong>：可以新建、重命名、调整顺序和删除，曲目可以跨所有已解锁的音乐库添加；私密音乐库锁定时，其中的曲目会自动隐藏，不会在列表中泄露。开启<a href="#sync">跨设备同步媒体库</a>后自动同步到其他设备，连接<a href="/media-server.html">媒体服务器</a>时由服务器即时同步。</li>
+              <li><strong>外部 <code>.m3u</code> / <code>.m3u8</code> 播放列表</strong>：音乐库文件夹中位于专辑文件夹之外的 <code>.m3u</code> 和 <code>.m3u8</code> 文件会被自动识别为播放列表，并支持通过 <code>#EXTIMG:</code> 指定自定义封面。</li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li><strong>封面与排序</strong>：播放列表卡片自动生成四宫格专辑封面拼图，列表内和播放队列中逐曲显示歌曲封面缩略图；播放列表可按名称、创建/更新日期或时长排序（「喜欢的歌曲」固定置顶），曲目支持允许重复的安全顺序管理。</li>
+              <li><strong>快捷创建与编辑</strong>：在音频播放器的播放队列中可以直接「将队列存为播放列表」；网页端还支持在专辑页多选曲目批量添加到播放列表，以及拖拽排序、上移/下移和批量移除编辑。</li>
+              <li><strong>继续收听与收听历史</strong>：播放列表会自动出现在首页的「继续收听」和「历史」中，并随<a href="/progress-sync.html">同步播放进度</a>跨设备同步，不会把列表里每一首曲目所属的单张专辑全部刷进历史记录。</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -797,8 +822,49 @@ tv:
       </div>
     </section>
 
+    <!-- ── photos ────────────────────────────────────────────────────── -->
+    <section class="band band-alt" id="photos" aria-labelledby="photos-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">相册 · 1.2.2 起</p>
+          <h2 id="photos-h">相册库</h2>
+          <p>从应用与核心服务 1.2.2 起，可把云盘和本地文件夹中的照片以及可选的家庭视频整理成完整相册，在网页界面（开启媒体服务器时）和 iPhone、iPad、Mac、Apple TV、Apple Vision Pro、Android 手机/平板/电视、Meta Quest 与 Windows 应用上都可以浏览。所有整理、EXIF 读取和 AI 人脸与物体识别都在你自己的设备或服务器上本地完成，照片不会上传到第三方 AI 服务。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>支持的格式与分组</h3>
+            <ul>
+              <li><strong>18 种常见图片格式</strong>：JPG / JPEG / JFIF、HEIC / HEIF、AVIF / AVIS、JPEG XL（JXL）、PNG、WebP、GIF、TIFF / TIF、BMP、ICO、SVG、JP2 / J2K。</li>
+              <li><strong>29 种相机 RAW 格式</strong>：ARW、CR2、CR3、CRW、NEF、NRW、DNG、RAF、ORF、ORI、RW2、RWL、PEF、SRW、SR2、SRF、MRW、X3F、3FR、FFF、IIQ、DCR、KDC、ERF、MEF、MOS、RWZ、GPR、RAW。</li>
+              <li><strong>自动配对与附属文件</strong>：自动识别同名的 <strong>RAW+JPG 配对</strong>（全分辨率查看与下载优先使用配对的 JPG，避免反复拉取大体积 RAW）、实况照片（Live Photo）伴随视频（<code>.mov</code> / <code>.mp4</code>）以及 <code>.xmp</code> 附属文件。</li>
+              <li><strong>家庭视频（可选）</strong>：在相册库设置中开启「包含家庭视频」后，同一目录中的 MP4、MOV、MKV、M4V 等家庭视频会与照片一起按拍摄时间排入时间轴，在应用或网页播放器中直接播放。</li>
+            </ul>
+            <h3>多种浏览视图</h3>
+            <ul>
+              <li><strong>时间轴与画廊</strong>：支持自适应宽高比瀑布流画廊和网格视图，带按日期比例定位的侧边时间轴滑块，以及「最新优先 / 最早优先」排序切换。</li>
+              <li><strong>交互式地图</strong>：在可缩放的地图上按聚类图钉查看照片拍摄位置（兼容 WGS-84 与 GCJ-02 坐标）；点击聚类即可浏览该区域的照片，查看照片详情时点击「在地图上显示」或小地图会自动放大并高亮定位到对应位置。</li>
+              <li><strong>人物</strong>：自动按人脸聚类生成人物头像墙，支持按照片数量（默认）、中文拼音姓名或最近修改排序，支持「全部 / 已命名 / 未命名」筛选与姓名搜索，以及重命名、合并人物、隐藏、设为封面和删除等快捷编辑；在图片查看器中支持手动框选人脸并编辑物体/场景标签，同时可按相册开关「默认显示人脸框」。</li>
+              <li><strong>文件夹与收藏</strong>：可随时切回原始文件夹层级浏览，或收藏喜欢的照片；搜索支持按拍摄日期、相机、镜头、地点、人物、识别出的物体/场景以及中文拼音首字母查找。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>EXIF 信息与筛选</h3>
+            <p>相册会自动读取照片的 EXIF、XMP 和 IPTC 信息，包括相机品牌和型号、镜头、光圈、快门速度、ISO、焦距、等效 35mm 焦距、闪光灯、评分、GPS 坐标和图片尺寸。浏览时可以展开可折叠的多选 EXIF 与曝光筛选面板（覆盖网页端、Apple、Android/TV、Quest 与 Windows），按年份、国家、城市、相机、镜头、曝光参数、格式、收藏、人物或识别出的场景/物体组合筛选，选项点击即时生效。</p>
+            <h3>本地 AI 识别与独立开关</h3>
+            <ul>
+              <li><strong>人脸与物体识别</strong>：使用保存在本设备或媒体服务器上的本地 AI 模型完成人脸聚类和物体/场景标签识别，模型可在设置中按需下载或管理（Windows 与各应用支持在连接远端媒体服务器时同时管理本机相册 AI 模型），照片内容不会发送给外部 AI 服务。</li>
+              <li><strong>地名解析</strong>：城市与国家名称使用内置的离线地名库在本地解析；仅在非私密相册开启「在线查找」时，才会进一步查询街道级地名。</li>
+              <li><strong>按相册独立开关</strong>：每个相册库可以分别开启或关闭「包含家庭视频」、EXIF 提取、人脸识别、「默认显示人脸框」和物体/场景识别，按设备和需要决定后台处理范围。</li>
+            </ul>
+            <h3>与各平台查看器打通</h3>
+            <p>在相册中点击照片会直接调用各平台完整的图片查看器，支持全屏控制栏自动隐藏（鼠标移动、点击或触控时呼出）、缩放、旋转与翻转、可展开的 EXIF 与人物编辑抽屉、可点击的小地图、转到媒体库和在文件中显示；全平台与网页端均支持在查看器内直接播放家庭视频（复用播放器内核、字幕、倍速与视频信息）；Windows 端配备无边框照片/视频查看器与侧边属性面板。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ── library data ──────────────────────────────────────────────── -->
-    <section class="band band-alt" id="index" aria-labelledby="index-h">
+    <section class="band" id="index" aria-labelledby="index-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">媒体库数据</p>
@@ -812,9 +878,9 @@ tv:
               <tr><th scope="col">内容</th><th scope="col">保存在</th><th scope="col">保留</th><th scope="col">同步</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">媒体库的设置、PIN 校验信息、识别结果</th><td>应用数据，每个 CloudDrive 账号一份</td><td>一直保留</td><td>开启同步时同步</td></tr>
+              <tr><th scope="row">媒体库的设置、PIN 校验信息、识别结果、自定义音乐播放列表与相册人物编辑</th><td>应用数据，每个 CloudDrive 账号一份</td><td>一直保留</td><td>开启同步时同步</td></tr>
               <tr><th scope="row">收藏</th><td>媒体库数据库旁的单独文件</td><td>一直保留；「清除媒体库数据」和重新扫描不删除</td><td>开启「跨设备同步媒体库」时同步</td></tr>
-              <tr><th scope="row">文件夹的整理结果、影片和剧集的信息、音乐标签、图书信息、媒体信息、人物、观看状态</th><td>媒体库数据库，每个账号一份</td><td>一直保留；文件的大小或修改时间改变时重新读取；「清除媒体库数据」后重新读取</td><td>开启「跨设备同步扫描数据」时同步</td></tr>
+              <tr><th scope="row">文件夹的整理结果、影片和剧集的信息、音乐标签、图书信息、相册 EXIF / 人脸聚类 / 物体标签、媒体信息、人物、观看状态</th><td>媒体库数据库，每个账号一份</td><td>一直保留；文件的大小或修改时间改变时重新读取；「清除媒体库数据」后重新读取</td><td>开启「跨设备同步扫描数据」时同步</td></tr>
               <tr><th scope="row">海报、背景图、封面、人物照片</th><td>媒体库数据库旁的图片文件夹</td><td>「图片上限」默认 1 GB，超过时先删除最久没有显示的；标志一直保留</td><td>可以用图片包从其他设备取得海报和封面（需要开启同步扫描数据，电视上默认关闭）</td></tr>
               <tr><th scope="row">待确认、未找到的结果和候选</th><td>媒体库数据库</td><td>7 天后重新查找</td><td>待确认的列表同步，供网页使用</td></tr>
               <tr><th scope="row">TMDB、MusicBrainz、Open Library、Bangumi 的查询结果</th><td>媒体库数据库旁的单独文件（answers）</td><td>3 至 30 天；超过 60 天后清除，总量超过 400 MB 时先清除最旧的；「清除媒体库数据」不删除</td><td>开启「跨设备同步扫描数据」时同步</td></tr>
@@ -839,6 +905,12 @@ tv:
               <li>完整扫描过的媒体库不会再自动扫描。可以在媒体库设置的「重新扫描」中设置自动扫描的间隔，或用「立即扫描」「扫描此文件夹」手动扫描。「扫描此文件夹」从网盘重新读取这个文件夹和其中的全部内容；影片和剧集详情页的「重新扫描」只读取这部影片的文件夹。两者都能找出在网盘自己的应用或网页上做的改动。</li>
               <li>第一次扫描被中断时，下次启动从中断处继续，直到完成。</li>
             </ul>
+            <h3 id="pause-library">暂停后台处理与侧边栏进度（1.2.2 起）</h3>
+            <ul>
+              <li>从应用与核心服务 1.2.2 起，可以按媒体库随时<strong>暂停或恢复后台处理</strong>（涵盖目录扫描、元数据查找、媒体信息检测、EXIF 提取以及相册人脸与物体识别）。在媒体库状态栏旁直接点击暂停/恢复按钮，或在媒体库设置中切换即可。某个大媒体库正在处理时，暂停它即可让等待中的其他媒体库立即开始。</li>
+              <li>暂停状态仅保存在内存中，不会修改媒体库配置；应用或服务器重启后会自动恢复处理。</li>
+              <li>左侧边栏会在每个媒体库旁显示实时后台处理进度与已暂停标记，在网页界面与各平台应用上都可随时查看。</li>
+            </ul>
           </div>
           <div>
             <h3 id="new-files">自动发现新文件</h3>
@@ -860,7 +932,7 @@ tv:
     </section>
 
     <!-- ── sync ──────────────────────────────────────────────────────── -->
-    <section class="band" id="sync" aria-labelledby="sync-h">
+    <section class="band band-alt" id="sync" aria-labelledby="sync-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">同步</p>
@@ -902,7 +974,7 @@ tv:
               <li>每个媒体库的全部设置，包括文件夹、识别词、二级分类和扫描它的设备；删除媒体库也会同步。</li>
               <li>PIN 校验信息（不是 PIN 本身）。</li>
               <li>影片、专辑和图书的识别结果，包括你的选择。</li>
-              <li>收藏，以及每一季<a href="#skip">跳过片头片尾</a>的时间。</li>
+              <li>收藏、自定义音乐播放列表、相册人物编辑，以及每一季<a href="#skip">跳过片头片尾</a>的时间。</li>
               <li>待确认的列表，供<a href="#web">网页</a>使用。</li>
             </ul>
             <h3>不同步的内容</h3>
@@ -938,7 +1010,7 @@ tv:
     </section>
 
     <!-- ── sync-data ─────────────────────────────────────────────────── -->
-    <section class="band band-alt" id="sync-data" aria-labelledby="sync-data-h">
+    <section class="band" id="sync-data" aria-labelledby="sync-data-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">同步</p>
@@ -949,7 +1021,7 @@ tv:
           <div>
             <h3>设备分享的内容</h3>
             <ul>
-              <li>从文件中读取的信息：NFO、<a href="#mediainfo">媒体信息</a>、音乐标签、CUE、SACD 光盘文本和图书的元数据。</li>
+              <li>从文件中读取的信息：NFO、<a href="#mediainfo">媒体信息</a>、音乐标签、CUE、SACD 光盘文本、图书元数据，以及相册的 EXIF、人脸聚类与物体标签。</li>
               <li>每个文件夹的整理结果，以及完整扫描过的媒体库的影片列表。取得列表的设备直接显示整个媒体库，只在发现变化或你要求扫描时，才重新读取变化的部分。</li>
               <li>在线查找的结果，包括待确认和未找到的，以及人物的详情。</li>
               <li>私密媒体库的数据也会同步：「私密」只在媒体界面中隐藏这些媒体库，不限制对云盘的访问。</li>
@@ -1018,7 +1090,7 @@ tv:
     </section>
 
     <!-- ── private ───────────────────────────────────────────────────── -->
-    <section class="band" id="private" aria-labelledby="private-h">
+    <section class="band band-alt" id="private" aria-labelledby="private-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">私密</p>
@@ -1045,7 +1117,7 @@ tv:
     </section>
 
     <!-- ── parental control ──────────────────────────────────────────── -->
-    <section class="band band-alt" id="parental" aria-labelledby="parental-h">
+    <section class="band" id="parental" aria-labelledby="parental-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">家长控制</p>
@@ -1078,7 +1150,7 @@ tv:
     </section>
 
     <!-- ── emby-compatible api ───────────────────────────────────────── -->
-    <section class="band" id="emby-api" aria-labelledby="emby-api-h">
+    <section class="band band-alt" id="emby-api" aria-labelledby="emby-api-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">其他应用</p>
@@ -1113,7 +1185,7 @@ tv:
     </section>
 
     <!-- ── privacy ───────────────────────────────────────────────────── -->
-    <section class="band band-alt" id="privacy" aria-labelledby="privacy-h">
+    <section class="band" id="privacy" aria-labelledby="privacy-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">隐私</p>
@@ -1125,6 +1197,7 @@ tv:
               <li><strong>CloudDrive 的服务器</strong>：不接收媒体库的任何内容。</li>
               <li><strong>信息来源网站</strong>：只在对应开关和媒体库的「在线查找」都打开时，发送<a href="#sites">表格中列出的内容</a>，例如片名和年份。不发送文件内容、路径和账号。打开艺术家或作者页时，MusicBrainz 编号或作者姓名会发送给 Wikidata 和维基百科。</li>
               <li><strong>你选择的 AI 服务</strong>：只在打开「AI 辅助识别」时，发送所选媒体库中未识别项目在媒体库文件夹以下的路径、文件名，以及从文件中读到的标签、CUE、SACD 文本或 OPF（Windows 不发送目录表、目录编号和 SACD 文本）。私密媒体库的内容不发送。部分服务可能会用免费套餐下发送的内容训练模型；DeepSeek 将数据存储在中国大陆。</li>
+              <li><strong>相册的本地 AI 与地名解析</strong>：人脸聚类与物体/场景识别完全在你的设备或媒体服务器上本地运行，照片内容不会发送给任何第三方 AI 服务。城市和国家名称由内置离线地名库解析；仅在非私密相册开启「在线查找」时，才会用照片经纬度查询街道级地名。</li>
               <li><strong>你的 Emby 或 Jellyfin 服务器</strong>：只在<a href="#import">导入</a>时用你的登录读取媒体库、影片、人物、图片和你的观看记录，不写入任何内容。</li>
               <li><strong>局域网中的应用</strong>：只在打开 Emby 兼容接口时，持有密钥的应用可以读取所选媒体库中的影片和人物。</li>
               <li><strong>你的云盘</strong>：开启同步时，保存同步文件；开启同步扫描数据时，保存数据包、图片文件，以及其他应用和导入的服务器给出的人物照片；开启保存信息和图片时，保存 NFO 和图片；用「编辑元数据…」保存时，写入影片文件夹的 NFO 和图片。</li>
@@ -1139,7 +1212,7 @@ tv:
     </section>
 
     <!-- ── faq ───────────────────────────────────────────────────────── -->
-    <section class="band" id="faq" aria-labelledby="faq-h">
+    <section class="band band-alt" id="faq" aria-labelledby="faq-h">
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">FAQ</p>
@@ -1276,6 +1349,20 @@ tv:
           <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>能用 MoviePilot 等工具补全演员头像吗</summary>
           <div class="acc-body">
             <p>可以，在 Mac、iPhone、iPad、Apple TV、Apple Vision Pro、Android 手机和电视、Windows 电脑上（Meta Quest 上没有）。打开「设置 → 媒体库 → 高级 → Emby 兼容接口」，为工具生成一个密钥，在工具中把服务器类型选为 Emby，填入服务器地址和密钥。工具写入的名字、简介和头像会优先显示，见 <a href="#emby-api">Emby 兼容接口</a>。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>相册的人脸和物体识别会把照片上传到第三方服务吗</summary>
+          <div class="acc-body">
+            <p>不会。相册的人脸聚类和物体/场景识别都使用保存在本设备或媒体服务器上的本地 AI 模型运行，照片不会上传到任何第三方 AI 服务；每个相册库也可以独立关闭 EXIF 提取、人脸识别或物体识别。城市和国家名称使用本地离线地名库解析，仅在非私密相册开启「在线查找」时才会按经纬度查询街道级地名。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>某个大媒体库一直在扫描或识别，怎么先处理另一个媒体库</summary>
+          <div class="acc-body">
+            <p>点击这个媒体库状态栏旁的暂停按钮，或在媒体库设置中打开「暂停后台处理」。暂停后，等待中的其他媒体库会立即开始处理，左侧边栏也会显示各库的实时进度和已暂停状态。暂停状态仅保存在内存中，重启后自动恢复，见<a href="#pause-library">暂停后台处理与侧边栏进度</a>。</p>
           </div>
         </details>
       </div>

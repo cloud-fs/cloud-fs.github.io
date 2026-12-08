@@ -96,16 +96,18 @@
     <section class="band band-alt" id="new-120" aria-labelledby="new-120-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">1.2.0</p>
-          <h2 id="new-120-h">What’s new in 1.2.0</h2>
-          <p>These features are new in 1.2.0. Use CloudDrive2 App 1.2.0 or later with a 1.2.0 or later media server. <a href="/en/download.html">Downloads</a>.</p>
+          <p class="eyebrow">1.2.2 · 1.2.0</p>
+          <h2 id="new-120-h">What’s new in 1.2.2 and 1.2.0</h2>
+          <p>Version 1.2.2 adds Photo Library, Music Playlists, cross-platform Dual Subtitles and HDR Subtitles toggle, Hi-Res DAP internal DAC direct output and &gt;192 kHz native PCM, Chinese Pinyin-initial search with an Android TV quick keypad, HTTP/3 (QUIC) support, and per-library pause/resume with live sidebar progress — alongside the 1.2.0 milestones below. Base media-server features require 1.2.0 or later; 1.2.2 features require both the app and media server to run 1.2.2 or later. <a href="/en/download.html">Downloads</a>.</p>
         </header>
         <ul class="card-grid card-grid-2">
-          <li><a class="card" href="/en/media-server.html"><h3>Connect to a media server</h3><p>Let a computer or NAS scan films, shows, music and books, then pair the app to browse with viewer profiles, favorites and Continue Watching. The app can also serve its own libraries and manage viewer profiles with avatars, media passwords, Quick Connect and the unified-port Emby API.</p></a></li>
-          <li><a class="card" href="/en/media-library.html"><h3>Library browsing and metadata</h3><p>Filter by video, HDR, audio, SACD and subtitle availability, use multi-selection and long-press/Menu context menus, browse related works on people pages, and read local season NFO files and posters. Audio and subtitle choices follow each title.</p></a></li>
-          <li><a class="card" href="/en/ai-translation.html#server-background"><h3>Background AI subtitles</h3><p>Submit films, episodes or whole seasons for subtitle generation and translation, and switch between on-device and connected media-server queues in Tasks → AI Subtitles with timing, pause, resume and queue reordering.</p></a></li>
-          <li><div class="card"><h3>Players and readers</h3><p>Accurate per-scene Dolby Vision RPU dynamic metadata response across P5, P7, P8 and P8.4, plus Profile 7 FEL enhancement-layer composition in native Dolby Vision mode on supported Android TVs. Video adds A–B repeat, video-track switching, orientation lock when controls are locked on mobile, and streaming large PGS subtitles; music brings lyrics, queues and SACD multichannel areas together, with CBR comics, JPEG XL and AVIF (still and animated) images.</p></div></li>
-          <li><div class="card"><h3>Storage access, foldables and TVs</h3><p>Add USB drives and local folders via the system folder picker (SAF) without All files access and use Upload Folder. TV builds add a wide audio player layout, updated remote navigation, and Alipay QR checkout (direct APK).</p></div></li>
+          <li><a class="card" href="/en/media-library.html#photos"><h3>Photo library (1.2.2+)</h3><p>Supports 18 standard image formats, 29 camera RAW formats, RAW+JPG pairing (preferring paired JPG for full-res viewing and download), Live Photos and optional home videos, with timeline, cluster map, sortable/filterable local AI people and object recognition, multi-select EXIF filters, folders, inline home video playback and a per-library “Show faces by default” toggle across phones, tablets and Android TV.</p></a></li>
+          <li><a class="card" href="/en/media-library.html#music-playlists"><h3>Music playlists (1.2.2+)</h3><p>Built-in Favorite Songs, synced user playlists across unlocked music libraries, and external .m3u / .m3u8 playlists, with 2×2 cover mosaics, song cover thumbnails, Save Queue as Playlist, and synced Continue Listening and History.</p></a></li>
+          <li><a class="card" href="/en/features.html#http3"><h3>HTTP/3 (QUIC) support (1.2.2+)</h3><p>Automatically negotiates HTTP/3 when connecting to 1.2.2+ media servers, remote CloudDrive storage or HTTP/3 reverse proxies with seamless TCP fallback; when the app serves HTTPS libraries, 29799/UDP also serves HTTP/3.</p></a></li>
+          <li><a class="card" href="/en/media-server.html"><h3>Connect to a media server (1.2.0+)</h3><p>Let a computer or NAS scan all six library types (movies, shows, mixed, music, books, plus photos from 1.2.2), then pair the app to browse with viewer profiles, favorites, playlists and Continue Watching. The app can also serve its own libraries and manage viewer profiles with avatars, media passwords, Quick Connect and the unified-port Emby API.</p></a></li>
+          <li><a class="card" href="/en/media-library.html"><h3>Library browsing and management</h3><p>From 1.2.2, search with Chinese Pinyin initials (e.g., SZSS), use the Android TV A–Z / 0–9 quick keypad, browse movie collections and multi-version seasons with shared episode progress, use overlapping folders across compatible libraries, apply filters live, and pause/resume background work per library with live sidebar progress; audio and Dual Subtitles follow each title.</p></a></li>
+          <li><a class="card" href="/en/ai-translation.html#server-background"><h3>Background AI subtitles &amp; local sync-back</h3><p>Submit films, episodes or whole seasons for subtitle generation and translation, and switch between on-device and connected media-server queues in Tasks → AI Subtitles; from 1.2.2, connected setups can also choose “Translate on this device” (used automatically if server AI subtitles are off) and automatically sync finished subtitles back to the server.</p></a></li>
+          <li><div class="card"><h3>Players, Hi-Res DAP DACs &amp; Dual Subtitles</h3><p>Faster high-bitrate UHD, Dolby Vision and Blu-ray ISO startup and seeking, pure black active-area border masking on Dolby Vision, and Profile 7 FEL composition on supported Android TVs; simultaneous Dual Subtitles (SRT/ASS/PGS and disc menus, D-pad swap, independent offsets) and global/in-player HDR Subtitles toggle; Hi-Res DAP internal DAC direct modes and native PCM up to 768 kHz, plus fixes for high-rate USB DSD stuttering, 768 kHz WAV, multichannel Atmos/DFF, edge-to-edge status bar padding and TV Back navigation.</p></div></li>
           <li><a class="card" href="/en/accessibility.html"><h3>Accessible controls</h3><p>Improved keyboard and screen-reader access to media titles, filters and playback controls. Include your device, OS and screen reader when reporting a barrier.</p></a></li>
         </ul>
         <p class="note">Low-end TV boxes and older ARM32 devices can still be slow even with Whisper Base, which also has low recognition accuracy. We strongly recommend external speech-recognition APIs on these devices.</p>
@@ -219,17 +221,19 @@
 
         <div class="feature-row">
           <div class="feature-text">
-            <h3>USB DACs, DSD and SACD</h3>
+            <h3>Hi-Res DAP internal DACs, USB DACs, DSD and SACD</h3>
             <p>Plug in a USB DAC and the app reads what it can actually do: sample-rate range, bit depth,
                and how far DoP goes. A dedicated USB audio driver (USBFS) and DST decoder bypass Android's
-               mixer and deliver a bit-perfect signal.</p>
-            <p>DSF, DFF and SACD ISO stream straight from the cloud, with DoP output, native DSD to the DAC
-               and multichannel DSD. Over HDMI you get Dolby Atmos and TrueHD passthrough plus multichannel
+               mixer and deliver a bit-perfect signal. On dedicated Hi-Res DAPs (iBasso, FiiO, HiBy, Shanling, Cayin and more), 1.2.2 adds Internal DAC Output mode controls (Auto, Direct DSD-DoP, High-Res Direct PCM, Standard Android) and preserves native 352.8 / 384 / 768 kHz PCM without decimation.</p>
+            <p>DSF, DFF, 768 kHz WAV and SACD ISO stream straight from the cloud, with DoP output, native DSD to the DAC
+               and multichannel DSD and Atmos/DFF audio. Over HDMI you get Dolby Atmos and TrueHD passthrough plus multichannel
                output.</p>
-            <p class="chip-note">DSD64 through DSD1024 are all supported. How far DoP and Native DSD actually go is set by the DAC you connect — the app outputs to what the DAC itself reports, and anything beyond that is converted to PCM.</p>
+            <p class="chip-note">DSD64 through DSD1024 are all supported. How far DoP and Native DSD actually go is set by the DAC you connect or your DAP’s internal DAC hardware — the app outputs to what the DAC reports, and anything beyond that is converted to high-res PCM.</p>
             <ul class="chips">
               <li><span class="chip chip-audio">DSD64 → DSD1024</span></li>
               <li><span class="chip chip-audio">USBFS bit-perfect</span></li>
+              <li><span class="chip chip-audio">DAP internal DAC</span></li>
+              <li><span class="chip chip-audio">384 / 768 kHz native PCM</span></li>
               <li><span class="chip chip-audio">SACD ISO · DST</span></li>
               <li><span class="chip chip-audio">Atmos / TrueHD passthrough</span></li>
             </ul>
@@ -264,25 +268,25 @@
     <section class="band band-alt" id="media-library" aria-labelledby="library-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">Media library · App 1.1.3 and later</p>
-          <h2 id="library-h">Your cloud's films, organized into a library</h2>
-          <p>Choose folders in your cloud storage, and the app turns the films, shows, music and books in them into a library with posters, plots and cast, with no Emby, Jellyfin or Plex server to set up. The media library is an App Pro feature.</p>
+          <p class="eyebrow">Media library · App 1.1.3+ (Photos &amp; playlists 1.2.2+)</p>
+          <h2 id="library-h">Your cloud's films, music, books and photos, organized into a library</h2>
+          <p>Choose folders in your cloud storage, and the app turns the films, shows, music, books and photos in them into a library with posters, plots, playlists, map clusters and people, with no Emby, Jellyfin or Plex server to set up. The media library is an App Pro feature.</p>
         </header>
         <ul class="card-grid">
           <li><div class="card">
             <i class="fa-solid fa-film card-icon" aria-hidden="true"></i>
-            <h3>Five kinds of library</h3>
-            <p>Films, TV shows, mixed, music and books. Home shows Featured, Continue Watching, Next Up and the newest in each library; choose Media under Settings → Interface to start the app on it.</p>
+            <h3>Six kinds of library</h3>
+            <p>Films, TV shows, mixed, music (with playlists), books and photos. Home shows Featured, Continue Watching, Next Up and the newest in each library; the sidebar shows live processing progress with per-library pause and resume; choose Media under Settings → Interface to start the app on it.</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-tags card-icon" aria-hidden="true"></i>
             <h3>Identified for you</h3>
-            <p>NFO files and artwork already in your folders come first; what's missing comes from TMDB, Bangumi, MusicBrainz and Open Library. Titles the app isn't sure about wait in Needs review, and you can pick the entry yourself.</p>
+            <p>NFO files and artwork already in your folders come first; what's missing comes from TMDB, Bangumi, MusicBrainz and Open Library. Photo libraries read EXIF and GPS and can optionally run local on-device AI for people and object search. Titles the app isn't sure about wait in Needs review, and you can pick the entry yourself.</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-rotate card-icon" aria-hidden="true"></i>
             <h3>Scanned once, used on every device</h3>
-            <p>Libraries, favorites, identifications and scanned data sync through your own cloud storage. A library one device has scanned is ready on your other devices without scanning it again.</p>
+            <p>Libraries, favorites, music playlists, identifications and scanned data sync through your own cloud storage. A library one device has scanned is ready on your other devices without scanning it again.</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-file-import card-icon" aria-hidden="true"></i>
@@ -372,15 +376,14 @@
 
         <div class="feature-row">
           <div class="feature-text">
-            <h3>AI subtitles on the big screen</h3>
-            <p>Subtitle translation works on the TV as well, and transcription can run entirely on the box
-               with on-device whisper — no hunting for a subtitle file before a foreign-language film.
-               Subtitle styling, size and position and HDR subtitle brightness are all adjustable from the
-               remote.</p>
+            <h3>Dual Subtitles and AI subtitles on the big screen</h3>
+            <p>On TV, enable simultaneous Primary and Secondary Dual Subtitles (with Left/Right D-pad focus to Swap tracks), customize subtitle styling, size and position, and toggle HDR Subtitles brightness between HDR and comfortable SDR; on-device whisper transcription and AI translation work on the TV as well, and TV Search adds a side-by-side A–Z / 0–9 quick keypad supporting Chinese Pinyin initials.</p>
             <p><a class="arrow-link" href="/en/ai-translation.html">Everything about AI subtitle translation</a></p>
             <ul class="chips">
+              <li><span class="chip chip-subs">Dual Subtitles · D-pad swap</span></li>
               <li><span class="chip chip-subs">On-device whisper ASR</span></li>
-              <li><span class="chip chip-subs">HDR subtitle brightness</span></li>
+              <li><span class="chip chip-subs">HDR Subtitles toggle</span></li>
+              <li><span class="chip chip-subs">TV A–Z quick keypad</span></li>
             </ul>
           </div>
           <figure>
@@ -453,7 +456,7 @@
           <li><div class="card">
             <i class="fa-solid fa-images card-icon" aria-hidden="true"></i>
             <h3>Gallery and image viewer</h3>
-            <p>Full-resolution 1:1 zoom, EXIF orientation, slideshow and brightness memory. Photos in the cloud page through as smoothly as local ones.</p>
+            <p>Full-resolution 1:1 zoom, EXIF orientation, slideshow, brightness memory, and inline home video playback right inside the viewer. Photos in the cloud page through as smoothly as local ones.</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-file-pdf card-icon" aria-hidden="true"></i>
@@ -470,7 +473,7 @@
           <li><div class="card">
             <i class="fa-solid fa-closed-captioning card-icon" aria-hidden="true"></i>
             <h3>Subtitles and picture</h3>
-            <p>External ASS, SRT and VTT, embedded text tracks, and PGS graphical subtitles rendered with libass. Subtitle styling, size and position, HDR subtitle brightness, and independent audio and subtitle delay.</p>
+            <p>External ASS, SRT and VTT, embedded text tracks, and PGS graphical subtitles rendered with libass, plus simultaneous Primary/Secondary Dual Subtitles (including Blu-ray disc menus, one-tap swap and independent timing offsets). Subtitle styling, size and position, HDR Subtitles toggle and brightness, and independent audio and dual-subtitle delay controls.</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-arrows-rotate card-icon" aria-hidden="true"></i>
@@ -500,7 +503,7 @@
           <li><a class="card" href="/en/progress-sync.html">
             <i class="fa-solid fa-clock-rotate-left card-icon" aria-hidden="true"></i>
             <h3>Progress sync</h3>
-            <p>Stop on one device and continue on another at the same place, with the same audio, subtitles and delays; PDF, text files and e-books keep their reading position. Progress stays in your own cloud. An App Pro feature.</p>
+            <p>Stop on one device and continue on another at the same place, with the same audio, subtitles and delays; PDF, text files, e-books and music playlist Continue Listening and History stay in sync. Progress stays in your own cloud. An App Pro feature.</p>
           </a></li>
           <li><a class="card" href="/en/help.html#tv">
             <i class="fa-solid fa-tv card-icon" aria-hidden="true"></i>

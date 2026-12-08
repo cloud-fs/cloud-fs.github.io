@@ -78,7 +78,7 @@
     <section class="band band-alt" id="media-server-progress" aria-labelledby="media-server-progress-h">
       <div class="container container-narrow">
         <header class="band-head"><p class="eyebrow">1.2.0</p><h2 id="media-server-progress-h">Media-server and cloud-folder progress</h2></header>
-        <p>The cloud-folder instructions below describe the apps’ Sync progress feature. In 1.2.0, a connected CloudDrive media server also saves playback and reading progress, watched status and track choices for the selected viewer. For the owner account, video playback, book reading and music listening progress from the media server and the browser’s Media interface also sync into <code>CloudDrive2 Sync</code>, keeping Continue Watching, Continue Reading and Continue Listening aligned across devices; additional viewer profiles keep their own separate progress on the server.</p>
+        <p>The cloud-folder instructions below describe the apps’ Sync progress feature. Since 1.2.0, a connected CloudDrive media server also saves playback and reading progress, watched status and track choices for the selected viewer. For the owner account, video playback, book reading and music listening progress (albums, plus music playlists from 1.2.2) from the media server and the browser’s Media interface also sync into <code>CloudDrive2 Sync</code>, keeping Continue Watching, Continue Reading and Continue Listening aligned across devices; additional viewer profiles keep their own separate progress on the server.</p>
         <p>Books opened from the browser’s Files page still keep their position in that browser. Books opened from a server library report reading progress to the server and the owner's sync folder; the browser can additionally keep a more precise local location. Use the same server and viewer when continuing on another device.</p>
         <p><a href="/en/media-server.html">Media server setup and membership requirements</a></p>
       </div>
@@ -95,27 +95,27 @@
             <h3>Videos</h3>
             <ul>
               <li>The playback position, and whether you watched to the end</li>
-              <li>The audio track and subtitle track you chose</li>
+              <li>The audio track and primary/secondary subtitle tracks you chose</li>
               <li>Subtitle files you picked by hand</li>
-              <li>Audio delay and subtitle delay</li>
+              <li>Audio delay and per-track subtitle delays</li>
               <li>Rotation, flip and aspect ratio</li>
               <li>The Blu-ray playlist and chapter, and the DVD title</li>
             </ul>
           </div>
           <div>
-            <h3>Documents</h3>
+            <h3>Documents and music</h3>
             <ul>
               <li>PDF: the page and the place on the page</li>
               <li>Text files: the reading position. It finds the same text even though each device lays the file out differently</li>
               <li>E-books (EPUB, MOBI, AZW3, CBZ, CBR; app 1.1.2 and later): reading position and Read/Unread status; another device opens the book at the same passage, and web library reading places sync to Continue Reading</li>
-              <li>Music and audio albums: listening progress (Continue Listening) from the web player or apps, as well as removing an album from Continue Listening, syncs across devices</li>
+              <li>Music albums and playlists: listening progress (Continue Listening and History) for albums and <a href="/en/media-library.html#music-playlists">music playlists</a> (1.2.2 and later) from the web player or apps, as well as removing an item from Continue Listening, syncs across devices; user playlists themselves sync with <a href="/en/media-library.html#sync">Sync libraries across devices</a></li>
             </ul>
           </div>
         </div>
 
         <h3>Not included in cloud-folder sync</h3>
         <ul>
-          <li>Settings that depend on the screen: display mode (Fit, Pan &amp; Scan, Stretch), zoom, the video track and Dolby Vision choice, HDR subtitle brightness, and the player engine.</li>
+          <li>Settings that depend on the screen: display mode (Fit, Pan &amp; Scan, Stretch), zoom, the video track and Dolby Vision choice, HDR subtitles toggle and brightness, and the player engine.</li>
           <li>Emby and Jellyfin videos: their media server keeps the position.</li>
           <li>Files only one device can reach: local folders, USB drives, files in phone storage.</li>
           <li>App-wide settings: subtitle style, preferred languages, and the readers' view settings.</li>

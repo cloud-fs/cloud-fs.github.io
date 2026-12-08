@@ -61,8 +61,8 @@
       <div class="container">
         <p class="eyebrow">Core plan + App Pro</p>
         <h1>Media Server</h1>
-        <p class="release-line">1.2.0 · Media server</p>
-        <p class="hero-lede">The CloudDrive2 core service on a computer or NAS can work as a media server. It scans your <a href="/en/media-library.html">media libraries</a> once, identifies titles, fetches posters and media info, and serves the result to all your devices. A CloudDrive2 app connected to it shows the server's libraries and stops scanning on its own; Infuse, SenPlayer and Emby and Jellyfin players connect to it as they would to a Jellyfin server; and a browser can browse and play too. Third-party players and the Media web page play original files relayed by the server, without receiving cloud-provider direct links. CloudDrive2 apps can still play through their own CloudDrive2 with the same cloud account. The server never transcodes.</p>
+        <p class="release-line">Introduced in 1.2.0 · 1.2.2 adds Photo Library, Music Playlists, Chinese Pinyin-initial search, Dual Subtitles, device-side subtitle sync-back, per-library pause/resume and HTTP/3 support</p>
+        <p class="hero-lede">The CloudDrive2 core service on a computer or NAS can work as a media server. It scans your <a href="/en/media-library.html">media libraries</a> (movies, TV shows, mixed, music, books and <a href="/en/media-library.html#photos">photos</a>) once, identifies titles, organizes music playlists and local photo libraries, and serves the result to all your devices. A CloudDrive2 app connected to it shows the server's libraries and stops scanning on its own; Infuse, SenPlayer and Emby and Jellyfin players connect to it as they would to a Jellyfin server; and a browser can browse and play too. Third-party players and the Media web page play original files relayed by the server, without receiving cloud-provider direct links. CloudDrive2 apps can still play through their own CloudDrive2 with the same cloud account. The server never transcodes.</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#overview">Overview</a></li>
           <li><a class="chip" href="#start">Getting started</a></li>
@@ -76,6 +76,7 @@
           <li><a class="chip chip-video" href="#playback">How titles play</a></li>
           <li><a class="chip chip-disc" href="#profiles">Profiles</a></li>
           <li><a class="chip chip-cloud" href="#away">Away from home</a></li>
+          <li><a class="chip chip-cloud" href="#http3">HTTP/3</a></li>
           <li><a class="chip chip-backup" href="#security">Security</a></li>
           <li><a class="chip" href="#privacy">Privacy</a></li>
           <li><a class="chip" href="#faq">FAQ</a></li>
@@ -200,10 +201,10 @@
             </thead>
             <tbody>
               <tr><th scope="row">Overview</th><td>The Media Server switch, its status, the account, the Sync folder (choose or change storage directly), the version, and a summary of the libraries, identification and the pictures' space.</td></tr>
-              <tr><th scope="row">Libraries</th><td>Add, edit, reorder and delete libraries; each library's titles, scan progress and Scan now; Import from Emby or Jellyfin…; Export Libraries… and Import Libraries…; Resume and watched (minimum and maximum resume percentage). See <a href="#libraries">Libraries and identification</a>.</td></tr>
+              <tr><th scope="row">Libraries</th><td>Add, edit, reorder and delete all six library types (including Photos); each library's titles, scan progress, Scan now and per-library pause/resume; Import from Emby or Jellyfin…; Export Libraries… and Import Libraries…; Resume and watched (minimum and maximum resume percentage). See <a href="#libraries">Libraries and identification</a>.</td></tr>
               <tr><th scope="row">Identification</th><td>Look up titles on TMDB (on by default), TMDB's API and image addresses, Test; Look up anime on Bangumi too (on by default); Look up music on MusicBrainz and Look up books on Open Library (on by default); AI identification and its model calls a day; each library's identified and to-confirm counts.</td></tr>
-              <tr><th scope="row">Users &amp; devices</th><td>Profiles, paired devices and pairing codes, Emby and Jellyfin players' sign-in, Quick Connect, Emby API for other apps, Away from home. See <a href="#apps">apps</a>, <a href="#players">players</a>, <a href="#profiles">profiles</a>, <a href="#emby-api">Emby API</a> and <a href="#away">away from home</a>.</td></tr>
-              <tr><th scope="row">Scanning &amp; storage</th><td>Scan on the server; how scanned data and pictures are shared with the apps; the space taken by library data and pictures, Picture limit (10 GB, 50 GB, 100 GB or none), Clear library data.</td></tr>
+              <tr><th scope="row">Users &amp; devices</th><td>Profiles, paired devices and one-click-copy pairing codes, Emby and Jellyfin players' sign-in, Quick Connect, Emby API for other apps, Away from home. See <a href="#apps">apps</a>, <a href="#players">players</a>, <a href="#profiles">profiles</a>, <a href="#emby-api">Emby API</a> and <a href="#away">away from home</a>.</td></tr>
+              <tr><th scope="row">Scanning &amp; storage</th><td>Scan on the server; how scanned data and pictures are shared with the apps; local photo AI model downloads and management; the space taken by library data and pictures, Picture limit (10 GB, 50 GB, 100 GB or none), Clear library data.</td></tr>
               <tr><th scope="row">AI subtitles</th><td>The AI subtitles switch, the speech recognition and translation services and their keys, the whisper models on the server, the subtitle delay, Test recognition and Test translation. See <a href="#ai-subtitles">AI subtitles</a>.</td></tr>
             </tbody>
           </table>
@@ -224,10 +225,10 @@
           <div>
             <h3>Editing a library</h3>
             <ul>
-              <li>The editor has the apps' library settings: name, type, folders, private library, look up online, information language, prefer online information, detect media info while identifying, video frames when there is no poster, save info and artwork beside the media, recognition words, shelves, and Scan this library on this server. Folders are chosen from this CloudDrive2 with the web interface's folder picker.</li>
+              <li>The editor has the apps' library settings: name, type (Movies, TV Shows, Mixed, Music, Books, Photos), folders, private library, look up online, information language, prefer online information, detect media info while identifying, video frames when there is no poster, save info and artwork beside the media, recognition words, shelves, photo library switches (home videos, EXIF, local face and object recognition), and Scan this library on this server. Folders are chosen from this CloudDrive2 with the web interface's folder picker.</li>
               <li>The listing speed (1 to 10 a second or no limit; 2 a second by default) and Scan again are the server's own settings and don't change your devices; newly added folders to an existing library scan automatically on save even when Scan again is Never. The cover and caching files on a device are set in the apps only.</li>
               <li>Private libraries show only after the PIN is entered on the page. Once unlocked, they also show in the sidebar and on Home of the Media pages, in this browser only, until you click Lock; they lock by themselves about 10 minutes after the last CloudDrive page in this browser is closed. The PIN can also be set, changed or removed on this page, and set right there when a library is made private.</li>
-              <li>The server scans one library at a time. Scan now reads that library's folders again at once.</li>
+              <li>The server scans one library at a time. Scan now reads that library's folders again at once, and you can <strong>pause or resume background processing per library</strong> from the button beside its status line or in the library editor so another waiting library can start immediately (kept in memory only; resumes automatically after a restart).</li>
             </ul>
             <h3>Scan on the server</h3>
             <p>Scan on the server, under Scanning &amp; storage, is off by default. When it is on, the server scans every library, and phones, tablets and TVs that keep their own libraries instead of connecting to the server wait for its results rather than scanning themselves. A library you later set to scan on a particular device keeps that device. The devices need Sync libraries across devices and Sync scanned data across devices turned on; see <a href="/en/media-library.html#one-scanner">One device scans a library</a>.</p>
@@ -243,7 +244,7 @@
             <p>The media server generates subtitles for library videos in the background, without playing them. It recognises the speech in a video, or reads the subtitles the video carries, translates them and saves the subtitle file beside the video for your devices and players to use. The server does not provide live subtitles during playback. The formats and options are the apps'; see <a href="/en/ai-translation.html">AI subtitle translation</a>.</p>
             <ul>
               <li>Turn it on under Media Server → AI subtitles and choose the speech recognition and translation services. Recognition can use a remote service or run on the server with Whisper. Standard 1.2.0 core packages include local Whisper, including ARM32 Linux and Android builds; download a model before first use. Legacy no-media builds do not provide this feature. The keys are kept on the server, and remote API HTTP 429 rate limits trigger automatic pacing and retries.</li>
-              <li>Click Generate AI subtitles on a title's page, or select several titles in a library and add them. Videos added from a CloudDrive2 app connected to the server are made by the server too, with the server's own services and keys; in the apps, Tasks → AI Subtitles can switch between on-device and connected-server queues.</li>
+              <li>Click Generate AI subtitles on a title's page, or select several titles in a library and add them. Videos added from a CloudDrive2 app connected to the server default to server generation using the server's own services and keys; from 1.2.2, Apple, Android and Windows apps also offer “Translate on this device” (used automatically when the server disables or lacks AI subtitles), syncing finished subtitles back to the server. In the apps, Tasks → AI Subtitles switches between on-device and connected-server queues.</li>
               <li>Progress is under AI subtitles on the Tasks page: change the order, pause or cancel a video, and see how long each took. A film in several parts gets subtitles for every part.</li>
               <li>The ARM32 Linux and Android cores use optimized Whisper CPU operations. Linux automatically enables acceleration when the processor supports NEON and VFPv4, with a compatible implementation for older CPUs. This also works automatically in Docker, with no extra acceleration options; see <a href="/en/docker.html#ai-subtitles">AI subtitles in Docker</a>.</li>
               <li>Run Test recognition first to see how long 25 seconds of audio takes, the speed relative to playback, the thread count and whether the CPU or GPU was used. A speed below 1× means generation takes longer than playback, but still works for background jobs. Speed depends on the processor, model, thread count and available resources; compare thread settings using the test before choosing one.</li>
@@ -284,11 +285,11 @@
             <h3>While using the server</h3>
             <ul>
               <li>The device shows the server's libraries and stops scanning on its own. What it scanned is kept, ready for when you switch back to This device.</li>
-              <li>Identify, Keep This Match, look up again, Detect media info, library edits, favorites, marking watched and skip intro and ending times are done and kept by the server, and every device sees them. The audio track and subtitle chosen for a title follow it to your other devices too.</li>
+              <li>Identify, Keep This Match, look up again, Detect media info, library edits, favorites, music playlists, photo people edits, per-library pause/resume, marking watched and skip intro and ending times are done and kept by the server, and every device sees them. The audio track and subtitle chosen for a title follow it to your other devices too.</li>
               <li>A library whose metadata language is Follow interface shows titles and plots in each device's own interface language: a phone in Chinese and a TV in English on the same server each see their own. After an interface language switch, the libraries show the new language at once, and the server looks up what it lacks in that language first.</li>
               <li>To play, the device reads the video from the cloud through its own CloudDrive2; see <a href="#playback">How titles play</a>.</li>
               <li>When the server has profiles, the app asks "Who's watching?"; see <a href="#profiles">Profiles</a>.</li>
-              <li>Pairing remembers a self-signed HTTPS server’s certificate so library artwork loads over self-signed HTTPS connections as well.</li>
+              <li>Pairing remembers a self-signed HTTPS server’s certificate so library artwork loads over self-signed HTTPS connections as well. When both sides run 1.2.2 or later over built-in HTTPS, apps automatically prefer <a href="#http3">HTTP/3</a> on both home-network HTTPS (falling back to plain LAN HTTP) and remote connections, falling back automatically if UDP is blocked or interrupted. Apple and Windows apps also expose built-in Web Server settings under Settings → Web Server.</li>
             </ul>
           </div>
           <div>
@@ -297,13 +298,13 @@
             <h3>Removing a device</h3>
             <p>Paired devices on the web page shows each device's platform, how it paired and when it was last seen; after Remove it has to pair again to connect. Forget in an app removes the server from that device, which can then pair with it again only with a new code.</p>
             <div class="note">
-              <span class="note-title">Versions</span>
-              <p>When the server needs a newer app, the app says "The server needs a newer CloudDrive app." Keep the server and the apps up to date.</p>
+              <span class="note-title">Version requirements</span>
+              <p>Base media-server features require App and core 1.2.0 or later; Photo Library, Music Playlists, per-library pause/resume and HTTP/3 require both sides to run 1.2.2 or later. When the server needs a newer app, the app says "The server needs a newer CloudDrive app." Keep the server and the apps up to date.</p>
             </div>
             <h3 id="app-serve">Libraries served by an app</h3>
             <p>Without a computer or NAS that is always on, a CloudDrive2 app can serve the libraries its own device scans to your other devices: turn on Serve these libraries to other devices under Settings → Media Server. The account needs both App Pro and a core plan with the Media Server.</p>
             <ul>
-              <li>Your other devices find it through the Sync folder and use it as they would a server; Emby and Jellyfin players and third-party tools connect to its address on port 29798 (or 29799 with HTTPS). Under Settings → Media Server on Apple, Android and Windows apps, you can also manage Users &amp; devices: media passwords, Quick Connect approval, viewer profiles with avatars, Away from home, and (except on Meta Quest) the Emby API for other apps.</li>
+              <li>Your other devices find it through the Sync folder and use it as they would a server; Emby and Jellyfin players and third-party tools connect to its address on port 29798 (or 29799 with HTTPS, which from 1.2.2 also serves <a href="#http3">HTTP/3</a> on <code>29799/UDP</code>). Under Settings → Media Server on Apple, Android and Windows apps, you can also manage Users &amp; devices: media passwords, Quick Connect approval, viewer profiles with avatars, Away from home, and (except on Meta Quest) the Emby API for other apps.</li>
               <li>A Mac and a Windows PC serve while the app runs, in the background and from the menu bar or tray as well. An Android phone, a TV box and a Meta Quest serve while the app's service runs; a TV box suits this best. An iPhone, iPad, Apple TV and Apple Vision Pro serve only while the app is open.</li>
               <li>A device that is using a media server can't serve at the same time: only the libraries a device scans itself can be served.</li>
             </ul>
@@ -403,12 +404,12 @@
           <div>
             <h3>Pages</h3>
             <ul>
-              <li><strong>Home</strong>: the featured carousel, the libraries, Continue Watching, Next Up, Continue Listening, Continue Reading, and the newest of each library.</li>
-              <li><strong>A library</strong>: posters, thumbnails, banners or a list; picture size; sorting; filters (play state, favorites, resolution, HDR, sound, video codec, file format, audio and subtitle languages, genres, tags, studios, status, rating, years; see <a href="/en/media-library.html#filters">Filters</a>); folders; shelves and collections; selecting several; Go to Page. A music library browses by albums, artists and folders, a book library by books, authors, series and folders.</li>
-              <li><strong>A title</strong>: Play or Resume, the trailer, watched, favorite; the version, video, audio and subtitle; seasons and episodes; the cast; collection and links; media info. Identify…, Edit Metadata… (posters, backdrops, logos and actors' photos included), Detect media info, Generate AI subtitles, Go to Library (opens the library at this title) and Show in Files (opens the folder that holds the file, with the file selected and scrolled into view; a show and an album folder open their own folder).</li>
+              <li><strong>Home and sidebar</strong>: the featured carousel, the libraries, Continue Watching, Next Up, Continue Listening (albums and music playlists), Continue Reading, and the newest of each library. The left sidebar shows live per-library background progress and paused indicators, with a pause/resume button beside each library's status line.</li>
+              <li><strong>A library</strong>: posters, thumbnails, banners or a list; picture size; sorting; live-applying filters (see <a href="/en/media-library.html#filters">Filters</a>); Chinese Pinyin-initial search; folders; shelves and collections; season multi-version selector; selecting several; Go to Page. Music libraries browse by albums, playlists, artists and folders; book libraries by books, authors, series and folders; <a href="/en/media-library.html#photos">photo libraries</a> offer a justified gallery, timeline with date scrubber and sort toggle, full-width cluster map, sortable/filterable people editing, a Library Settings button, folders, favorites and live multi-select EXIF filters.</li>
+              <li><strong>A title</strong>: Play or Resume, the trailer, watched, favorite; the version, video, audio and primary/secondary Dual Subtitles; seasons and episodes; the cast; collection and links; media info. Identify…, Edit Metadata… (posters, backdrops, logos and actors' photos included), Detect media info, Generate AI subtitles, Go to Library (listing every compatible library when folders overlap) and Show in Files (opens the folder that holds the file, with the file selected and scrolled into view; a show and an album folder open their own folder). The photo viewer adds rotation/flip, an EXIF and face/tag-editing drawer, clickable mini-map zoom-to-pin and built-in custom video playback for home videos.</li>
               <li><strong>Live updates</strong>: titles a scan finds, identifications, pictures fetched later, favorites and watched marks appear on the open page without a reload.</li>
-              <li><strong>Search, Favorites and History</strong>, and pages for people, albums, artists, books, authors and series. A search from a library's page looks in that library first, with a switch to all libraries; History also lists the albums of songs played to the end. A person's page has Identify and Edit…, and an actor's titles sort and filter as a library's do.</li>
-              <li><strong>Music</strong> plays in a full player with the cover, lyrics, the queue, format badges and MusicBrainz credits; closed, it becomes a mini player at the bottom that carries on as you browse. <strong>Books</strong> open in the web interface's reader (EPUB, MOBI, AZW3, CBZ, CBR), PDF and text in the browser; library book reading places and music listening progress sync with the server and the apps under the owner account.</li>
+              <li><strong>Search, Favorites and History</strong>, and pages for people, albums, playlists, artists, books, authors and series. A search from a library's page looks in that library first, with a switch to all libraries; History also lists finished albums and music playlists. A person's page has Identify and Edit…, and an actor's titles sort and filter as a library's do.</li>
+              <li><strong>Music and playlists</strong> play in a full player with covers, song thumbnails, lyrics, the queue (including Save Queue as Playlist), format badges and MusicBrainz credits, supporting Favorite Songs, synced user playlists (2×2 mosaics, multi-select track adding from albums, and drag-and-drop / Move Up-Down editing) and external <code>.m3u</code> / <code>.m3u8</code> playlists; collapsed, it becomes a mini player at the bottom that carries on as you browse. <strong>Books</strong> open in the web interface's reader (EPUB, MOBI, AZW3, CBZ, CBR), PDF and text in the browser; library book reading places and music album/playlist listening progress sync with the server and the apps under the owner account.</li>
             </ul>
           </div>
           <div>
@@ -514,7 +515,7 @@
           <div>
             <h3>Making the server reachable from outside</h3>
             <ul>
-              <li><strong>Router mapping</strong>: forward port 19799 (HTTPS) on your router, or use the core service's UPnP port mapping (when the router supports UPnP or PCP). The page shows the current mapping.</li>
+              <li><strong>Router mapping</strong>: forward port 19799 for <strong>both TCP and UDP</strong> (TCP for HTTPS, UDP for <a href="#http3">HTTP/3</a>) on your router, or use the core service's UPnP / PCP port mapping (which automatically maps both TCP and UDP). The page shows the current mapping.</li>
               <li><strong>Addresses from outside</strong>: domain names or IPv6 addresses that reach this server from outside, with the scheme (include the port when not using standard 443/80), such as <code>https://media.example.com</code> or <code>https://nas.example.com:19799</code>; up to 8.</li>
               <li><strong>Addresses devices try</strong>: the page lists the addresses devices try away from home.</li>
             </ul>
@@ -527,28 +528,51 @@
           </div>
         </div>
 
+        <div id="http3" style="margin-top: 2rem;">
+          <h3>HTTP/3 (QUIC) support (1.2.2 and later)</h3>
+          <p>From Core and App 1.2.2, when built-in HTTPS is enabled, CloudDrive2 also serves HTTP/3 over UDP on the same HTTPS port (<code>19799/UDP</code> by default for Core, <code>29799/UDP</code> when served by an app) alongside TCP TLS, carrying the web console, media server, file streaming, gRPC / gRPC-Web API and WebDAV.</p>
+          <ul>
+            <li><strong>Why HTTP/3 helps</strong>: HTTP/3 runs over QUIC (UDP), combining transport setup and TLS 1.3 into a single 1-RTT handshake and retransmitting each stream independently. Unlike HTTP/2 over TCP, a single lost packet does not stall every concurrent poster, photo thumbnail, API call and media chunk on the connection; QUIC connection migration also keeps active sessions more resilient across Wi-Fi/cellular switches, NAT rebinding, high-latency links and packet loss (on a clean local LAN, HTTP/2 and HTTP/3 perform similarly). See <a href="/en/features.html#http3">HTTP/3 details</a>.</li>
+            <li><strong>Scope (does not affect the Core → cloud storage path)</strong>: HTTP/3 is enabled on CloudDrive2 Core and app servers, not on all third-party cloud storage providers. All benefits of HTTP/3 apply only to the <strong>client (browser / CloudDrive2 app) ↔ CloudDrive2 server (or reverse proxy)</strong> path and <strong>do not affect the CloudDrive2 Core → upstream cloud storage provider path</strong>.</li>
+            <li><strong>Automatic negotiation and TCP fallback</strong>: CloudDrive2 apps (1.2.2 and later) connecting over HTTPS to a 1.2.2 or later media server (including home-network built-in HTTPS before falling back to plain LAN HTTP) or an HTTP/3-enabled reverse proxy automatically try HTTP/3 first; if the other side is older, the network blocks UDP, or UDP stops responding mid-session, they fall back automatically.</li>
+            <li><strong>Router and Docker ports</strong>: UPnP and PCP automatically map both TCP and UDP on the HTTPS port. When forwarding ports manually on a router or using Docker bridge networking, forward both TCP and UDP on that port (Docker with <code>network_mode: "host"</code> exposes UDP automatically).</li>
+            <li><strong>The web app requires a real trusted TLS certificate</strong>: browsers only upgrade the web app to HTTP/3 via <code>Alt-Svc</code> when the server presents a genuinely trusted TLS certificate (such as a CA-issued Let's Encrypt certificate matching your domain). <strong>With a self-signed certificate, simply clicking through or ignoring the browser’s HTTPS certificate warning will not enable HTTP/3</strong> — that override only permits TCP HTTPS, while browsers refuse QUIC connections to untrusted certificates and stay on TCP (HTTP/1.1 or HTTP/2). Native CloudDrive2 apps pin the server’s certificate during pairing, so they can use HTTP/3 with either a CA certificate or the built-in self-signed HTTPS certificate.</li>
+            <li><strong>Behind a reverse proxy</strong>: direct HTTPS connections advertise <code>Alt-Svc</code> automatically; when reverse-proxy headers (such as <code>X-Forwarded-*</code> or <code>Forwarded</code>) are present, Core omits that header so browsers do not bypass the proxy. To serve HTTP/3 through a reverse proxy, see <a href="#reverse-proxy">reverse-proxy setup</a> below.</li>
+          </ul>
+        </div>
+
         <div id="reverse-proxy" style="margin-top: 2rem;">
-          <h3>Using a reverse proxy (such as nginx)</h3>
+          <h3>Using a reverse proxy (nginx / Caddy) with HTTP/3</h3>
           <p>When publishing behind a reverse proxy, expose a dedicated domain or port at the root path <code>/</code> (subpaths such as <code>/media</code> are not supported), add that <code>https://</code> address under <strong>Addresses from outside</strong>, and turn on <strong>Relay video for clients outside the home network</strong> (requests carrying <code>X-Forwarded-*</code> headers are treated as outside the home network).</p>
           <ul>
-            <li><strong>WebSocket upgrades</strong>: the Media web page and Emby/Jellyfin players open a WebSocket on <code>/socket</code> and <code>/embywebsocket</code> for live updates. The proxy must pass <code>Upgrade</code> and <code>Connection</code> headers and keep long read/send timeouts.</li>
-            <li><strong>HTTP/2 gRPC for CloudDrive2 apps</strong>: CloudDrive2 apps talk native HTTP/2 gRPC on <code>/clouddrive.media.server.v1.MediaServer/</code>. Route that location with <code>grpc_pass</code> and enable <code>http2</code> on nginx; the web console and Media web page use gRPC-Web, which stays on regular HTTP <code>proxy_pass</code>.</li>
+            <li><strong>WebSocket upgrades</strong>: the Media web page and Emby/Jellyfin players open a WebSocket on <code>/socket</code> and <code>/embywebsocket</code> for live updates. The proxy must pass <code>Upgrade</code> and <code>Connection</code> headers and keep long read/send timeouts (with HTTP/3 enabled, browsers automatically open WebSockets over TCP while carrying pages, API calls and media streams over HTTP/3).</li>
+            <li><strong>gRPC for CloudDrive2 apps (HTTP/2 / HTTP/3)</strong>: CloudDrive2 apps talk native gRPC on <code>/clouddrive.media.server.v1.MediaServer/</code>. The reverse proxy can accept HTTP/3 (QUIC) and HTTP/2 on the client side while forwarding over local HTTP/2 to Core on <code>127.0.0.1:19798</code> (<code>grpc_pass</code> in nginx, <code>h2c://</code> in Caddy); the web console and Media web page use gRPC-Web over regular HTTP proxying.</li>
             <li><strong>No buffering and long timeouts</strong>: turn off proxy, request, and gRPC buffering and set timeouts to at least <code>3600s</code> so large library replies, real-time watch streams, and long video streams are not cut off.</li>
+            <li><strong>Enabling HTTP/3 on the reverse proxy</strong>: (1) serve a real trusted CA certificate for your domain with TLS 1.3 enabled; (2) listen on <strong>UDP</strong> on the proxy’s external HTTPS port and send an <code>Alt-Svc</code> header; (3) allow and forward <strong>both TCP and UDP</strong> on that port (for example <code>443/tcp</code> and <code>443/udp</code>) in your server firewall, router and proxy container port mappings. Once enabled, browsers use HTTP/3 for the web app automatically, and native CloudDrive2 apps (<strong>1.2.2 and later</strong>) negotiate HTTP/3 with the proxy and fall back to HTTP/2 over TCP if UDP is blocked.</li>
           </ul>
-          <p><strong>Example nginx configuration</strong> (core HTTP port <code>19798</code> on localhost):</p>
+          <p><strong>Example nginx configuration</strong> (core HTTP port <code>19798</code> on localhost; HTTP/3 requires nginx 1.25.0+ built with <code>--with-http_v3_module</code>):</p>
           <div class="code-block">
             <pre><code>server {
+    # HTTP/3 (QUIC — open UDP 443; reuseport may only appear once per IP:port across all server blocks)
+    listen 443 quic reuseport;
+    listen [::]:443 quic reuseport;
+
+    # HTTP/2 and HTTP/1.1 (TCP fallback and WebSockets)
     listen 443 ssl;
     listen [::]:443 ssl;
     http2 on; # for nginx 1.25.0 and earlier use: listen 443 ssl http2;
     server_name media.example.com;
 
+    ssl_protocols       TLSv1.2 TLSv1.3; # QUIC requires TLS 1.3
     ssl_certificate     /path/to/fullchain.pem;
     ssl_certificate_key /path/to/privkey.pem;
 
+    # Advertise HTTP/3 on the same external port (repeat inside any location that adds its own headers)
+    add_header Alt-Svc 'h3=":$server_port"; ma=86400' always;
+
     client_max_body_size 64m;
 
-    # Native HTTP/2 gRPC used by CloudDrive2 apps (only this path uses grpc_pass)
+    # Native gRPC used by CloudDrive2 apps (accepts HTTP/3 and HTTP/2; forwards over local HTTP/2)
     location /clouddrive.media.server.v1.MediaServer/ {
         grpc_pass grpc://127.0.0.1:19798;
         grpc_set_header Host $host;
@@ -590,7 +614,8 @@
     }
 }</code></pre>
           </div>
-          <p><strong>Example Caddy configuration</strong> (automatic HTTPS with native WebSocket and HTTP/2):</p>
+          <p class="chip-note">Tip: if you also expose CloudDrive2 API tokens / remote CloudDrive storage (<code>/clouddrive.CloudDriveFileSrv/</code>) through the same reverse proxy, add a matching <code>grpc_pass</code> location for that prefix as well.</p>
+          <p><strong>Example Caddy configuration</strong> (Caddy 2.6+ obtains a trusted HTTPS certificate automatically and enables <strong>HTTP/3 (QUIC) and <code>Alt-Svc</code> by default</strong> alongside WebSocket and HTTP/2):</p>
           <div class="code-block">
             <pre><code>media.example.com {
     @grpc path /clouddrive.media.server.v1.MediaServer/*
@@ -602,6 +627,7 @@
     }
 }</code></pre>
           </div>
+          <p class="chip-note">Caddy requires no extra site directives for HTTP/3 — just allow and forward both <strong><code>443/tcp</code> and <code>443/udp</code></strong> (or your custom HTTPS port’s TCP and UDP) through your firewall, router and Caddy container mappings, and do not remove <code>h3</code> from Caddy’s global <code>servers { protocols ... }</code> setting.</p>
         </div>
       </div>
     </section>
@@ -648,6 +674,7 @@
               <li><strong>TMDB and Bangumi</strong>: with lookup on, titles' names and years.</li>
               <li><strong>MusicBrainz</strong>: when on, albums' names, artists, barcodes and catalogue numbers, and a CD rip's track lengths.</li>
               <li><strong>Open Library</strong>: when on, for book libraries with online lookup, books' titles, authors and ISBNs.</li>
+              <li><strong>Photo local AI and place names</strong>: photo face clustering and object/scene recognition run locally on the server, and photos are never sent to any third-party AI service. City and country names use the built-in offline database; coordinates are used for online street-level lookup only when Look up online is enabled on a non-private photo library.</li>
               <li><strong>The AI service you choose</strong>: only with AI identification on, the path below the library folder and the file names of unidentified items in the chosen libraries, and the tags, CUE sheets, SACD text or OPF read from their files. Nothing from private libraries is sent. Some services may train models on what is sent under a free plan; DeepSeek stores data in mainland China.</li>
               <li><strong>Your Emby or Jellyfin server</strong>: only while importing, read with your sign-in: its libraries, titles, people, pictures and what you played. Nothing is written to it.</li>
             </ul>
@@ -754,6 +781,13 @@
           <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Can the children see everything?</summary>
           <div class="acc-body">
             <p>Add a profile for them with only the suitable libraries, a highest rating and a code, then set their devices to that profile, or to Ask who is watching. See <a href="#profiles">Profiles</a>.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>What version, certificate and ports does HTTP/3 need, and what if UDP is blocked?</summary>
+          <div class="acc-body">
+            <p>Built-in HTTP/3 requires Core and App <strong>1.2.2 or later</strong>. With built-in HTTPS enabled, HTTP/3 uses UDP on the same port number as HTTPS (<code>19799/UDP</code> by default for Core, <code>29799/UDP</code> when served by an app). UPnP and PCP map UDP automatically; when configuring manual router port forwarding or Docker bridge networking, forward both TCP and UDP. To use HTTP/3 in a browser web app, configure a real trusted TLS certificate (simply ignoring a self-signed certificate warning in the browser will not enable HTTP/3), or serve CloudDrive2 behind a reverse proxy (such as nginx or Caddy) configured for HTTP/3. Note that HTTP/3 applies only to connections between clients and your CloudDrive2 server — it does not affect the CloudDrive2 Core → upstream cloud storage provider path. If a network blocks UDP, browsers and CloudDrive2 apps fall back to TCP HTTPS automatically. See <a href="#http3">HTTP/3 (QUIC) support</a> and <a href="#reverse-proxy">reverse-proxy setup</a>.</p>
           </div>
         </details>
       </div>

@@ -58,7 +58,7 @@
         <div>
           <p class="eyebrow">每个平台都有</p>
           <h1>核心功能</h1>
-          <p class="release-line"><strong>1.2.0 新增：</strong><a href="/media-server.html">媒体服务器</a>在电脑或 NAS 上统一整理媒体库，提供给各台设备；<a href="/web-player.html">网页播放器</a>在浏览器中解码播放丰富的音视频格式，无需插件或服务器转码。</p>
+          <p class="release-line"><strong>1.2.2 新增：</strong>内置 HTTPS 端口支持 <a href="#http3">HTTP/3（QUIC）</a>，媒体库新增<a href="/media-library.html#photos">相册</a>、<a href="/media-library.html#music-playlists">音乐播放列表</a>、双字幕、中文拼音首字母搜索与按媒体库暂停后台处理；1.2.0 起已提供<a href="/media-server.html">媒体服务器</a>与<a href="/web-player.html">独立网页播放器</a>。</p>
           <p class="hero-lede">
             统一管理所有云盘账户、跨云复制、加密、备份、对外提供 WebDAV。它既是装在电脑、NAS 或 Docker 上的那个后台服务，也完整内置在每一个平台的应用里——
             手机、电视、头显上不需要另外架一台服务器。只有<a href="#local-mount">本地挂载</a>受系统限制。
@@ -76,6 +76,7 @@
             <li><a class="chip chip-cloud" href="#service-vendor-friendly">云盘服务商友好</a></li>
             <li><a class="chip chip-backup" href="#multicloud-backup">多云盘备份</a></li>
             <li><a class="chip" href="#archive-folders">压缩包文件夹</a></li>
+            <li><a class="chip chip-cloud" href="#http3">HTTP/3（QUIC）</a></li>
           </ul>
           <p class="chip-note">这里说的「核心」就是 <b>CloudDrive2 Core</b>——也就是原来的 CloudDrive2，仍在持续开发。</p>
         </div>
@@ -371,7 +372,7 @@
           <li><strong>密码</strong>：登录 CloudDrive2 的密码。</li>
           <li><strong>匿名访问</strong>：开启后，用户名留空或填写 <code>anonymous</code> 都可以登录。</li>
         </ul>
-        <p>CloudDrive2 运行在 Docker 等容器中时，容器自己的地址通常无法访问，请使用宿主机的 IP 地址和映射到宿主机的端口。从外网访问、使用 HTTPS，以及通过反向代理访问的方法，「WebDAV」页上也有说明。</p>
+        <p>CloudDrive2 运行在 Docker 等容器中时，容器自己的地址通常无法访问，请使用宿主机的 IP 地址和映射到宿主机的端口。从外网访问、使用 HTTPS（1.2.2 起同时支持 <a href="#http3">HTTP/3</a>），以及通过反向代理访问的方法，「WebDAV」页上也有说明。</p>
       </div>
     </section>
 
@@ -386,7 +387,7 @@
 
         <div class="feature-row feature-row-top">
           <div class="feature-text">
-            <p>接进来之后，那台机器上连着的所有云盘，在对方看来就是一个普通的云存储：浏览、播放、复制、备份，跟本机直连的云盘走同一套流程。</p>
+            <p>接进来之后，那台机器上连着的所有云盘，在对方看来就是一个普通的云存储：浏览、播放、复制、备份，跟本机直连的云盘走同一套流程。从 1.2.2 起，如果远端开启了内置 HTTPS，两端均在 1.2.2 及以上时会自动优先使用 <a href="#http3">HTTP/3</a>，并在 UDP 不可达或中断时自动回退到 TCP。</p>
             <p>差别在于「像」到什么程度。WebDAV 是通用协议，代价是只剩文件本身——列目录、读写字节，能力到此为止。走 CloudDrive 令牌，两端说的是同一种语言，云盘的能力就能原样传过来。</p>
             <ul class="chips">
               <li><span class="chip chip-cloud">缩略图与预览</span></li>
@@ -888,6 +889,57 @@
         </ul>
         <p class="chip-note">压缩包文件夹是核心 Pro 功能：月费、年费、轻享终身和终身会员都可以使用，免费的基础会员没有这一项。各档位的具体差别见<a href="/pricing.html">会员与价格</a>。</p>
         <p><a class="arrow-link" href="/archive-folders.html">压缩包文件夹的完整说明</a></p>
+      </div>
+    </section>
+
+    <section class="band" id="http3" aria-labelledby="http3-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">传输 · 核心与应用 1.2.2 起</p>
+          <h2 id="http3-h">HTTP/3（QUIC）支持</h2>
+          <p>从核心服务与应用 1.2.2 起，开启内置 HTTPS 后，CloudDrive2 在同一 HTTPS 端口的 UDP 上同时提供基于 QUIC 的 HTTP/3 服务，与原有的 TCP TLS 并行运行。相比传统的 TCP HTTP/1.1 与 HTTP/2，HTTP/3 尤其能改善在外访问、移动网络、跨网高延迟和存在丢包时的浏览与串流体验。</p>
+        </header>
+        <ul class="card-grid">
+          <li><div class="card">
+            <i class="fa-solid fa-layer-group card-icon" aria-hidden="true"></i>
+            <h3>消除队头阻塞</h3>
+            <p>HTTP/2 在单条 TCP 连接上复用请求，只要丢失一个数据包，整条连接上正在并发传输的所有请求都会停下来等待重传。HTTP/3 在 QUIC 上为每条流独立传输和重传，加载相册缩略图、影视海报墙、接口请求与视频流时，单个丢包不会卡住其他并发内容。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-gauge-high card-icon" aria-hidden="true"></i>
+            <h3>更快的建连与弱网恢复</h3>
+            <p>QUIC 将传输层握手与 TLS 1.3 加密握手合为一次往返（1-RTT），省去了 TCP 与 TLS 分开握手的延迟，在高延迟外网环境下打开页面、切换目录和起播更快；同时具备更精细的单包确认与丢包恢复，弱网或高抖动链路下的传输吞吐更平稳。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-wifi card-icon" aria-hidden="true"></i>
+            <h3>移动网络与 IP 切换更顺畅</h3>
+            <p>TCP 连接绑定客户端 IP 与端口，手机在 Wi-Fi 与 4G/5G 之间切换或路由器发生 NAT 重映射时连接会直接中断。QUIC 使用独立的连接标识（Connection ID），支持连接迁移，网络或出口 IP 变化时更不容易打断正在进行的浏览、下载或播放。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-bolt card-icon" aria-hidden="true"></i>
+            <h3>统一承载全部 HTTPS 服务</h3>
+            <p>核心服务默认使用 <code>19799/UDP</code>（应用内置服务器默认 <code>29799/UDP</code>），与 TCP 端口相同，统一承载网页控制台、gRPC / gRPC-Web API、媒体服务器、文件串流和 WebDAV。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-arrows-rotate card-icon" aria-hidden="true"></i>
+            <h3>客户端自动协商与回退 TCP</h3>
+            <p>1.2.2 及以上的各平台 CloudDrive2 应用以及通过 API 令牌添加的远程 CloudDrive 存储，在通过 HTTPS 连接 1.2.2 及以上服务器（含局域网内的内置 HTTPS 媒体服务器）时会自动优先尝试 HTTP/3；如果对端版本较旧、网络屏蔽 UDP 或会话中 UDP 长时间无响应，会自动回退到纯文本 HTTP（局域网默认回退）或 TCP TLS。Apple 与 Windows 应用在「设置 → Web 服务器」中也提供了与网页控制台对应的 HTTPS / HTTP/3 开关与端口设置。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-network-wired card-icon" aria-hidden="true"></i>
+            <h3>浏览器发现与端口转发</h3>
+            <p>直连内置 HTTPS 时会自动向浏览器通告 HTTP/3（<code>Alt-Svc</code>）；经过反向代理访问时不会下发该头，避免绕过代理。UPnP 与 PCP 会同时映射 HTTPS 端口的 TCP 和 UDP；手动配置路由器或使用 Docker 桥接模式时，请同时放行该端口的 TCP 与 UDP。</p>
+          </div></li>
+        </ul>
+        <div class="note">
+          <span class="note-title">适用范围：仅作用于客户端到 CloudDrive2 的链路，不影响上游云存储</span>
+          <p>HTTP/3 是启用在 <strong>CloudDrive2 核心服务（以及开启媒体服务器的各平台应用）</strong>上的，并非所有第三方云存储服务商都支持 HTTP/3。启用 HTTP/3 带来的各项优势仅作用于<strong>浏览器 / CloudDrive2 应用 / WebDAV 客户端 / 远程 CloudDrive 客户端 ↔ CloudDrive2 服务端</strong>这段连接；<strong>不会影响 CloudDrive2 核心 → 各第三方云存储服务商（如 115、阿里云盘、百度网盘、OneDrive、Google Drive、S3 等）这段链路</strong>，也不会改变上游网盘自身的传输协议、限速或网络状况。</p>
+        </div>
+        <div class="note">
+          <span class="note-title">网页界面启用 HTTP/3 需要正式受信任的证书</span>
+          <p>浏览器只有在服务器提供受信任的有效 TLS 证书（例如为域名申请的 Let's Encrypt 等 CA 证书，且域名与访问地址一致）时，才会通过 <code>Alt-Svc</code> 将网页界面升级到 HTTP/3（QUIC）。如果使用自签名证书，<strong>仅在浏览器警告页点击「继续前往」或忽略证书警告无法启用 HTTP/3</strong>：浏览器只会为当前 TCP HTTPS 连接放行，仍会拒绝建立 QUIC 连接并静默停留在 TCP（HTTP/1.1 或 HTTP/2）。各平台原生 CloudDrive2 应用在配对时会固定服务器证书，使用正式证书或内置自签名 HTTPS 均可正常使用 HTTP/3。</p>
+        </div>
+        <p class="chip-note">需要核心服务（与客户端应用，如连接原生应用）均为 1.2.2 或更新版本。在低延迟、零丢包的局域网内，HTTP/3 与 HTTP/2 体验接近；HTTP/3 的优势主要体现在外网远程访问、移动网络、跨运营商链路及存在丢包的 Wi-Fi 环境（若运营商对 UDP 限速，可在路由器上仅转发 TCP 端口使其走 TCP）。详见<a href="/media-server.html#http3">媒体服务器指南的 HTTP/3 说明</a>、<a href="/media-server.html#reverse-proxy">反向代理 HTTP/3 配置</a>、<a href="/web-player.html#builtin-https">内置 HTTPS 配置</a>和 <a href="/docker.html#media-120">Docker 部署指南</a>。</p>
       </div>
     </section>
 
