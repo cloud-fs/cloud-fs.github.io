@@ -130,7 +130,7 @@
               <tr><th scope="row">Mixed</th><td>Films and shows together, told apart automatically</td><td>As above</td><td>Film and show shelves</td></tr>
               <tr><th scope="row">Music</th><td>Albums and playlists: a folder of tracks, multi-disc albums, a cue sheet with one big file, SACD ISOs, .m3u / .m3u8 playlists</td><td>Tags in the music files, cue sheets, a SACD's disc text, MusicBrainz</td><td>Albums, playlists, artists, folders</td></tr>
               <tr><th scope="row">Books</th><td>EPUB, MOBI, AZW3, CBZ, CBR, PDF, TXT, Calibre libraries</td><td>Calibre's metadata.opf, the book file's own metadata, Open Library</td><td>Books, authors, series, folders</td></tr>
-              <tr><th scope="row">Photos</th><td>18 standard image formats, 29 camera RAW formats, RAW+JPG pairing, Live Photos and optional home videos</td><td>EXIF / XMP / IPTC metadata, offline place-name lookup (optional online street lookup), local on-device AI face and object recognition</td><td>Timeline, map, people, folders, EXIF filters, favorites</td></tr>
+              <tr><th scope="row">Photos</th><td>18 standard image formats, 29 camera RAW formats, RAW+JPG pairing, Live Photos and optional home videos</td><td>EXIF / XMP / IPTC metadata, offline place-name lookup (optional online street lookup), local AI face and object recognition (currently available on the Core media server and Windows app, coming to Android and Apple apps in the next version; does not work on 32-bit devices)</td><td>Timeline, map, people, folders, EXIF filters, favorites</td></tr>
             </tbody>
           </table>
         </div>
@@ -828,7 +828,7 @@ tv:
         <header class="band-head">
           <p class="eyebrow">Photos · 1.2.2 and later</p>
           <h2 id="photos-h">Photo libraries</h2>
-          <p>From App and core 1.2.2, organize photos and optional home videos in your cloud and local folders across the web interface (with a media server) and the CloudDrive2 apps on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android phones/tablets/TVs, Meta Quest and Windows. Indexing, EXIF extraction and AI face and object recognition run locally on your own device or server — your photos are never uploaded to third-party AI services.</p>
+          <p>From App and core 1.2.2, organize photos and optional home videos in your cloud and local folders across the web interface (with a media server) and the CloudDrive2 apps on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android phones/tablets/TVs, Meta Quest and Windows. Indexing, EXIF extraction and AI face and object recognition run locally on your own device or server — your photos are never uploaded to third-party AI services (local Photo AI is currently available on the Core media server and the Windows app, will be available on Android and Apple apps in the next version, and does not work on 32-bit devices).</p>
         </header>
         <div class="split">
           <div>
@@ -852,7 +852,8 @@ tv:
             <p>Extracts EXIF, XMP and IPTC metadata including camera make and model, lens, aperture, shutter speed, ISO, focal length, 35mm equivalent, flash, rating, GPS coordinates and image dimensions. Expand the multi-select EXIF &amp; exposure filter panel (across Web, Apple, Android/TV, Quest and Windows) to combine years, countries, cities, camera make/model, lens, aperture/shutter/ISO/focal length, rating, format, favorites, people or recognized scenes and objects, with filters applying immediately.</p>
             <h3>Local on-device AI and per-library switches</h3>
             <ul>
-              <li><strong>Face and object recognition</strong>: uses local AI models stored on your own device or media server to cluster faces and tag scenes/objects. Models can be downloaded and managed in settings (Windows and apps let you manage local Photo AI models even while linked to a remote media server), and photo contents are never sent to external AI providers.</li>
+              <li><strong>Face and object recognition</strong>: uses local AI models stored on your own device or media server to cluster faces and tag scenes/objects. Models can be downloaded and managed in settings (the Windows app lets you manage local Photo AI models even while linked to a remote media server), and photo contents are never sent to external AI providers.</li>
+              <li><strong>Platform availability and 64-bit requirement</strong>: local Photo AI (face clustering and object/scene recognition) is currently available on the Core media server and the Windows app, and will be available on Android (including Meta Quest) and Apple apps in the next version (Android and Apple apps can already browse, search, filter and edit people and object tags recognized by a Core media server or the Windows app). Local Photo AI requires a 64-bit processor and does not work on 32-bit devices (such as 32-bit TV boxes or 32-bit Linux/Docker environments).</li>
               <li><strong>Place-name lookup</strong>: city and country names are resolved locally using an offline place-name database; optional street-level lookup runs only when Look up online is enabled on a non-private photo library.</li>
               <li><strong>Independent switches</strong>: each photo library can independently enable or disable Include home videos, EXIF extraction, face recognition, “Show faces by default” and object/scene recognition.</li>
             </ul>

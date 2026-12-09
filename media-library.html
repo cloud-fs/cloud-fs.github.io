@@ -130,7 +130,7 @@
               <tr><th scope="row">混合</th><td>电影和剧集放在一起，自动区分</td><td>同上</td><td>电影和剧集的二级分类</td></tr>
               <tr><th scope="row">音乐</th><td>专辑与播放列表：一个文件夹的音轨、多碟专辑、CUE 整轨、SACD ISO、.m3u / .m3u8 播放列表</td><td>音乐文件的标签，CUE，SACD 的光盘信息，MusicBrainz</td><td>专辑、播放列表、艺术家、文件夹</td></tr>
               <tr><th scope="row">图书</th><td>EPUB、MOBI、AZW3、CBZ、CBR、PDF、TXT，Calibre 书库</td><td>Calibre 的 metadata.opf，图书文件自带的信息，Open Library</td><td>图书、作者、系列、文件夹</td></tr>
-              <tr><th scope="row">相册</th><td>18 种常见图片、29 种相机 RAW、RAW+JPG 配对、实况照片与可选的家庭视频</td><td>EXIF / XMP / IPTC 元数据、离线地名库（可选街道级在线查询）、本地 AI 人脸与物体识别</td><td>时间轴、地图、人物、文件夹、EXIF 筛选、收藏</td></tr>
+              <tr><th scope="row">相册</th><td>18 种常见图片、29 种相机 RAW、RAW+JPG 配对、实况照片与可选的家庭视频</td><td>EXIF / XMP / IPTC 元数据、离线地名库（可选街道级在线查询）、本地 AI 人脸与物体识别（目前核心媒体服务器与 Windows 应用可用，Android 与 Apple 应用将在下一版本提供；不支持 32 位设备）</td><td>时间轴、地图、人物、文件夹、EXIF 筛选、收藏</td></tr>
             </tbody>
           </table>
         </div>
@@ -828,7 +828,7 @@ tv:
         <header class="band-head">
           <p class="eyebrow">相册 · 1.2.2 起</p>
           <h2 id="photos-h">相册库</h2>
-          <p>从应用与核心服务 1.2.2 起，可把云盘和本地文件夹中的照片以及可选的家庭视频整理成完整相册，在网页界面（开启媒体服务器时）和 iPhone、iPad、Mac、Apple TV、Apple Vision Pro、Android 手机/平板/电视、Meta Quest 与 Windows 应用上都可以浏览。所有整理、EXIF 读取和 AI 人脸与物体识别都在你自己的设备或服务器上本地完成，照片不会上传到第三方 AI 服务。</p>
+          <p>从应用与核心服务 1.2.2 起，可把云盘和本地文件夹中的照片以及可选的家庭视频整理成完整相册，在网页界面（开启媒体服务器时）和 iPhone、iPad、Mac、Apple TV、Apple Vision Pro、Android 手机/平板/电视、Meta Quest 与 Windows 应用上都可以浏览。所有整理、EXIF 读取和 AI 人脸与物体识别都在你自己的设备或服务器上本地完成，照片不会上传到第三方 AI 服务（本地相册 AI 目前在核心媒体服务器和 Windows 应用上可用，Android 与 Apple 应用将在下一版本提供，且不支持 32 位设备）。</p>
         </header>
         <div class="split">
           <div>
@@ -852,7 +852,8 @@ tv:
             <p>相册会自动读取照片的 EXIF、XMP 和 IPTC 信息，包括相机品牌和型号、镜头、光圈、快门速度、ISO、焦距、等效 35mm 焦距、闪光灯、评分、GPS 坐标和图片尺寸。浏览时可以展开可折叠的多选 EXIF 与曝光筛选面板（覆盖网页端、Apple、Android/TV、Quest 与 Windows），按年份、国家、城市、相机、镜头、曝光参数、格式、收藏、人物或识别出的场景/物体组合筛选，选项点击即时生效。</p>
             <h3>本地 AI 识别与独立开关</h3>
             <ul>
-              <li><strong>人脸与物体识别</strong>：使用保存在本设备或媒体服务器上的本地 AI 模型完成人脸聚类和物体/场景标签识别，模型可在设置中按需下载或管理（Windows 与各应用支持在连接远端媒体服务器时同时管理本机相册 AI 模型），照片内容不会发送给外部 AI 服务。</li>
+              <li><strong>人脸与物体识别</strong>：使用保存在本设备或媒体服务器上的本地 AI 模型完成人脸聚类和物体/场景标签识别，模型可在设置中按需下载或管理（Windows 应用支持在连接远端媒体服务器时同时管理本机相册 AI 模型），照片内容不会发送给外部 AI 服务。</li>
+              <li><strong>平台支持与 64 位要求</strong>：本地相册 AI（人脸聚类与物体/场景识别）目前在核心媒体服务器和 Windows 应用上可用，Android（含 Meta Quest）与 Apple 各平台应用的本机相册 AI 将在下一版本提供（当前已可直接浏览、搜索、筛选和编辑由核心媒体服务器或 Windows 应用识别的人物与物体标签）。本地相册 AI 需要 64 位处理器，不支持 32 位设备（如 32 位电视盒子或 32 位 Linux / Docker 环境）。</li>
               <li><strong>地名解析</strong>：城市与国家名称使用内置的离线地名库在本地解析；仅在非私密相册开启「在线查找」时，才会进一步查询街道级地名。</li>
               <li><strong>按相册独立开关</strong>：每个相册库可以分别开启或关闭「包含家庭视频」、EXIF 提取、人脸识别、「默认显示人脸框」和物体/场景识别，按设备和需要决定后台处理范围。</li>
             </ul>

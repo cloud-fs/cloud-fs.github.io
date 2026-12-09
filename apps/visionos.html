@@ -106,7 +106,7 @@
           <p>1.2.2 新增相册媒体库、音乐播放列表、全平台双字幕与 HDR 字幕开关、中文拼音首字母搜索、聆听室歌单与文件夹货架、HTTP/3（QUIC）支持、内置 Web 服务器设置，以及按媒体库暂停后台处理与侧边栏实时进度；同时列出 1.2.0 的核心升级。媒体服务器基础功能需要 1.2.0 及以上，1.2.2 新增功能需要应用与服务器均升级到 1.2.2 及以上。<a href="/download.html">前往下载</a>。</p>
         </header>
         <ul class="card-grid card-grid-2">
-          <li><a class="card" href="/media-library.html#photos"><h3>相册媒体库（1.2.2 起）</h3><p>支持 18 种常见图片、29 种相机 RAW、RAW+JPG 配对（全分辨率查看与下载优先配对 JPG）、实况照片与可选家庭视频，提供时间轴、聚类地图（详情点击小地图直达定位）、支持排序与筛选的本地 AI 人物与物体识别、多选 EXIF 筛选和文件夹视图，支持沉浸查看器内直接播放家庭视频并可按相册设定默认显示人脸框。</p></a></li>
+          <li><a class="card" href="/media-library.html#photos"><h3>相册媒体库（1.2.2 起）</h3><p>支持 18 种常见图片、29 种相机 RAW、RAW+JPG 配对（全分辨率查看与下载优先配对 JPG）、实况照片与可选家庭视频，提供时间轴、聚类地图（详情点击小地图直达定位）、支持排序与筛选的人物与物体视图（本地相册 AI 目前在核心媒体服务器与 Windows 应用上可用，本机识别将在下一版本提供，不支持 32 位设备）、多选 EXIF 筛选和文件夹视图，支持沉浸查看器内直接播放家庭视频并可按相册设定默认显示人脸框。</p></a></li>
           <li><a class="card" href="/media-library.html#music-playlists"><h3>音乐播放列表与聆听室（1.2.2 起）</h3><p>内置「喜欢的歌曲」、跨音乐库同步的自定义播放列表与外部 .m3u / .m3u8 播放列表，带四宫格封面拼图、单曲缩略图、队列另存为播放列表，以及继续收听和历史同步；Vision Pro 聆听室新增歌单与文件夹货架（带 2×2 拼图封面）。</p></a></li>
           <li><a class="card" href="/features.html#http3"><h3>HTTP/3（QUIC）与内置 Web 服务器（1.2.2 起）</h3><p>连接 1.2.2+ 媒体服务器（含局域网内置 HTTPS 媒体服务器、不可达时自动回退纯文本 HTTP）、远程 CloudDrive 或已开启 HTTP/3 的反向代理时自动协商 HTTP/3；可在「设置 → Web 服务器」中配置本机 HTTPS 与 29799/UDP HTTP/3。</p></a></li>
           <li><a class="card" href="/media-server.html"><h3>连接媒体服务器（1.2.0 起）</h3><p>由电脑或 NAS 统一扫描电影、剧集、混合、音乐、图书和相册（1.2.2 起）六种媒体库，应用通过配对连接，使用观看用户、收藏、播放列表和继续播放。也可以在应用中开启媒体服务器，提供本机整理的媒体库并管理观看用户与头像、媒体密码、快速连接和同端口 Emby 兼容接口。</p></a></li>
@@ -250,7 +250,7 @@
           <li><div class="card">
             <i class="fa-solid fa-tags card-icon" aria-hidden="true"></i>
             <h3>自动识别</h3>
-            <p>文件夹里已有的 NFO 和图片优先使用，缺少的信息从 TMDB、Bangumi、MusicBrainz 和 Open Library 获取；相册媒体库自动读取 EXIF 与 GPS，并可按需在本地运行人物与物体识别。不能确定的影片列在「待确认」中，也可以手动选择。</p>
+            <p>文件夹里已有的 NFO 和图片优先使用，缺少的信息从 TMDB、Bangumi、MusicBrainz 和 Open Library 获取；相册媒体库自动读取 EXIF 与 GPS；本地相册 AI 人物与物体识别目前在核心媒体服务器与 Windows 应用上可用，Android 与 Apple 应用的本机识别将在下一版本提供（不支持 32 位设备）。不能确定的影片列在「待确认」中，也可以手动选择。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-rotate card-icon" aria-hidden="true"></i>

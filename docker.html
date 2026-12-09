@@ -71,7 +71,7 @@
       <div class="container container-narrow">
         <header class="band-head"><p class="eyebrow">1.2.0 – 1.2.2 · 媒体服务器与 HTTP/3</p><h2 id="media-120-h">在容器中使用媒体服务器与 HTTP/3</h2></header>
         <p>使用 1.2.0 或更新核心后，可从网页控制台的「媒体服务器」页面添加电影、剧集、混合、音乐和图书媒体库并开启服务；1.2.2 或更新核心进一步新增<a href="/media-library.html#photos">相册媒体库</a>、<a href="/media-library.html#music-playlists">音乐播放列表</a>与按媒体库暂停后台处理。本地媒体应使用容器内可访问的路径；请持久保存配置目录，避免更换容器后丢失媒体库设置、相册 AI 模型和索引数据。</p>
-        <p>后台字幕任务（1.2.0 起）以及相册的本地人脸、物体识别（1.2.2 起）均在容器中运行，使用分配给容器的 CPU 资源。ARM32 Whisper 加速不需要额外 Docker 参数，但 CPU 限制和低端硬件仍会影响速度；低端设备强烈建议使用外部语音识别 API。</p>
+        <p>后台字幕任务（1.2.0 起）以及相册的本地人脸、物体识别（1.2.2 起，仅支持 64 位 <code>amd64</code> / <code>arm64</code> 镜像，不支持 32 位设备与 <code>arm32</code> 镜像）均在容器中运行，使用分配给容器的 CPU 资源。ARM32 Whisper 加速不需要额外 Docker 参数，但 CPU 限制和低端硬件仍会影响速度；低端设备强烈建议使用外部语音识别 API。</p>
         <p>从核心服务 1.2.2 起，开启内置 HTTPS 后，核心在同一个 HTTPS 端口（默认 <code>19799</code>）同时监听 TCP 与 UDP 以提供 <a href="/features.html#http3">HTTP/3（QUIC）</a>。按本页推荐的 <code>network_mode: "host"</code> 运行时，UDP 端口会自动暴露；如果改用桥接网络并手动映射端口，请同时映射 <code>19799:19799/tcp</code> 和 <code>19799:19799/udp</code>（未映射 UDP 时客户端会自动回退到 TCP）。如需让浏览器中的网页界面使用 HTTP/3，请配置正式受信任的 TLS 证书（例如 Let's Encrypt）；仅在浏览器中忽略证书警告不会启用 HTTP/3。</p>
         <p>媒体服务器基础功能需要 1.2.0 及以上版本的应用和核心服务；相册媒体库、音乐播放列表、按媒体库暂停后台处理与 HTTP/3 需要应用和核心服务均升级到 1.2.2 及以上。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。 <a href="/media-server.html">设置指南</a> · <a href="/download.html">前往下载</a></p>
       </div>
