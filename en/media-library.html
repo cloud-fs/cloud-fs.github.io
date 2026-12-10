@@ -73,7 +73,7 @@
       <div class="container">
         <p class="eyebrow">App Pro feature</p>
         <h1>Media library</h1>
-        <p class="release-line">1.2.2 adds Photo Library, Music Playlists, Chinese Pinyin-initial search, multi-version season switching, overlapping folders across compatible libraries, cross-platform Dual Subtitles, and per-library pause/resume with live sidebar progress — alongside 1.2.0 media-server connections, season metadata and posters, and server background AI subtitles.</p>
+        <p class="release-line">1.2.3 enables on-device Photo AI on Apple platforms and 64-bit Android, adds two-phase previewed Media Deletion across all libraries and viewers, SDR tone-mapped HDR/DV video thumbnails, Photo Viewer video prev/next parity, and consolidated Media Server and cache settings — building on 1.2.2 Photo Library, Music Playlists, Chinese Pinyin-initial search, multi-version season switching, and per-library pause/resume.</p>
         <p class="hero-lede">Choose cloud or local folders, and CloudDrive2 organizes the films, shows, music, books and photos in them into libraries with posters, plots, cast, music playlists, timelines and maps. No Emby, Jellyfin or Plex server is needed: NFO files and artwork already in the folders come first, missing video/music/book metadata can be looked up on TMDB and other sites, and photo EXIF, face and object recognition run locally; if you already run an Emby or Jellyfin server, you can import its libraries. The results stay on your own devices and can sync across them through your own cloud storage.</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#types">Six library types</a></li>
@@ -93,6 +93,7 @@
           <li><a class="chip chip-audio" href="#music-playlists">Music playlists</a></li>
           <li><a class="chip chip-audio" href="#books">Book libraries</a></li>
           <li><a class="chip chip-video" href="#photos">Photo libraries</a></li>
+          <li><a class="chip chip-backup" href="#delete-media">Delete media</a></li>
           <li><a class="chip" href="#index">Library data</a></li>
           <li><a class="chip" href="#pause-library">Pause and progress</a></li>
           <li><a class="chip chip-cloud" href="#sync-modes">Two sync modes</a></li>
@@ -130,7 +131,7 @@
               <tr><th scope="row">Mixed</th><td>Films and shows together, told apart automatically</td><td>As above</td><td>Film and show shelves</td></tr>
               <tr><th scope="row">Music</th><td>Albums and playlists: a folder of tracks, multi-disc albums, a cue sheet with one big file, SACD ISOs, .m3u / .m3u8 playlists</td><td>Tags in the music files, cue sheets, a SACD's disc text, MusicBrainz</td><td>Albums, playlists, artists, folders</td></tr>
               <tr><th scope="row">Books</th><td>EPUB, MOBI, AZW3, CBZ, CBR, PDF, TXT, Calibre libraries</td><td>Calibre's metadata.opf, the book file's own metadata, Open Library</td><td>Books, authors, series, folders</td></tr>
-              <tr><th scope="row">Photos</th><td>18 standard image formats, 29 camera RAW formats, RAW+JPG pairing, Live Photos and optional home videos</td><td>EXIF / XMP / IPTC metadata, offline place-name lookup (optional online street lookup), local AI face and object recognition (currently available on the Core media server and Windows app, coming to Android and Apple apps in the next version; does not work on 32-bit devices)</td><td>Timeline, map, people, folders, EXIF filters, favorites</td></tr>
+              <tr><th scope="row">Photos</th><td>18 standard image formats, 29 camera RAW formats, RAW+JPG pairing, Live Photos and optional home videos</td><td>EXIF / XMP / IPTC metadata, offline place-name lookup (optional online street lookup), local AI face and object recognition (1.2.3+: Core media server, Windows, Apple platforms, and 64-bit Android; not supported on 32-bit devices)</td><td>Timeline, map, people, folders, EXIF filters, favorites</td></tr>
             </tbody>
           </table>
         </div>
@@ -828,7 +829,7 @@ tv:
         <header class="band-head">
           <p class="eyebrow">Photos · 1.2.2 and later</p>
           <h2 id="photos-h">Photo libraries</h2>
-          <p>From App and core 1.2.2, organize photos and optional home videos in your cloud and local folders across the web interface (with a media server) and the CloudDrive2 apps on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android phones/tablets/TVs, Meta Quest and Windows. Indexing, EXIF extraction and AI face and object recognition run locally on your own device or server — your photos are never uploaded to third-party AI services (local Photo AI is currently available on the Core media server and the Windows app, will be available on Android and Apple apps in the next version, and does not work on 32-bit devices).</p>
+          <p>From App and core 1.2.2, organize photos and optional home videos in your cloud and local folders across the web interface (with a media server) and the CloudDrive2 apps on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, Android phones/tablets/TVs, Meta Quest and Windows. Indexing, EXIF extraction and AI face and object recognition run locally on your own device or server — your photos are never uploaded to third-party AI services (from 1.2.3, local Photo AI is available on the Core media server, Windows, all Apple platforms, and 64-bit Android / Meta Quest devices; not supported on 32-bit hardware).</p>
         </header>
         <div class="split">
           <div>
@@ -852,13 +853,42 @@ tv:
             <p>Extracts EXIF, XMP and IPTC metadata including camera make and model, lens, aperture, shutter speed, ISO, focal length, 35mm equivalent, flash, rating, GPS coordinates and image dimensions. Expand the multi-select EXIF &amp; exposure filter panel (across Web, Apple, Android/TV, Quest and Windows) to combine years, countries, cities, camera make/model, lens, aperture/shutter/ISO/focal length, rating, format, favorites, people or recognized scenes and objects, with filters applying immediately.</p>
             <h3>Local on-device AI and per-library switches</h3>
             <ul>
-              <li><strong>Face and object recognition</strong>: uses local AI models stored on your own device or media server to cluster faces and tag scenes/objects. Models can be downloaded and managed in settings (the Windows app lets you manage local Photo AI models even while linked to a remote media server), and photo contents are never sent to external AI providers.</li>
-              <li><strong>Platform availability and 64-bit requirement</strong>: local Photo AI (face clustering and object/scene recognition) is currently available on the Core media server and the Windows app, and will be available on Android (including Meta Quest) and Apple apps in the next version (Android and Apple apps can already browse, search, filter and edit people and object tags recognized by a Core media server or the Windows app). Local Photo AI requires a 64-bit processor and does not work on 32-bit devices (such as 32-bit TV boxes or 32-bit Linux/Docker environments).</li>
+              <li><strong>Face and object recognition</strong>: uses local AI models stored on your own device or media server to cluster faces and tag scenes/objects. Models can be downloaded and managed under Settings → Media Libraries → Identification (even while connected to a remote media server), and photo contents are never sent to external AI providers.</li>
+              <li><strong>Platform availability and 64-bit requirement</strong>: from 1.2.3, local Photo AI (face clustering and object/scene recognition) is available across <strong>Core media servers, Windows, Apple platforms (iPhone, iPad, Mac, Apple TV, Vision Pro), and 64-bit Android devices (phones, tablets, 64-bit TV boxes, and Meta Quest)</strong>. Local Photo AI requires a 64-bit processor and does not work on 32-bit devices (such as 32-bit TV boxes or 32-bit Linux/Docker environments), though 32-bit devices can still browse, search, filter and edit people and object tags recognized by a 64-bit server or computer.</li>
               <li><strong>Place-name lookup</strong>: city and country names are resolved locally using an offline place-name database; optional street-level lookup runs only when Look up online is enabled on a non-private photo library.</li>
               <li><strong>Independent switches</strong>: each photo library can independently enable or disable Include home videos, EXIF extraction, face recognition, “Show faces by default” and object/scene recognition.</li>
             </ul>
             <h3>Integrated viewer</h3>
-            <p>Opening a photo launches the platform's full image viewer with auto-hiding fullscreen controls (revealed on mouse move, click or touch), zoom, rotation and flip, an expandable EXIF and face/tag-editing drawer, a clickable mini-map, Go to Library and Show in Files; home videos play inline inside the viewer using the CloudDrive player engine (with subtitles, speed, video info, faces and tags) across Web, Apple, Android/TV, Quest VR and Windows, with Windows adding a frameless viewer window and docked Properties panel.</p>
+            <p>Opening a photo launches the platform's full image viewer with auto-hiding fullscreen controls (revealed on mouse move, click or touch), zoom, rotation and flip, an expandable EXIF and face/tag-editing drawer, a clickable mini-map, Go to Library and Show in Files; home videos play inline inside the viewer using the CloudDrive player engine across Web, Apple, Android/TV, Quest VR and Windows, with 1.2.3 adding prev/next navigation parity on home videos (swipes, scroll wheel, drag, remote/keyboard Left &amp; Right) and SDR tone-mapping for HDR and Dolby Vision video thumbnails; Windows adds a frameless viewer window and docked Properties panel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── delete-media ──────────────────────────────────────────────── -->
+    <section class="band" id="delete-media" aria-labelledby="delete-media-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Cleanup · 1.2.3 and later</p>
+          <h2 id="delete-media-h">Deleting media and associated files</h2>
+          <p>From App and core 1.2.3, remove unwanted movies, shows, seasons, episodes, music albums, books, and photos directly from libraries and viewers — clearing both the library entry and its storage files without switching back to the file manager.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Where it works &amp; two-phase preview</h3>
+            <ul>
+              <li><strong>Every library &amp; viewer</strong>: delete movies, TV shows, individual seasons or episodes, music albums, books, and photos from library grids, filtered grids, search results, actor filmography, detail screens, and photo viewers — including multi-select batch deletion from grids, search results, and actor filmography.</li>
+              <li><strong>Two-phase confirmation</strong>: before anything is removed, CloudDrive2 inspects storage and library references and displays a confirmation dialog listing exact whole folders and individual files (including associated NFO files, posters, cover art, subtitles, extras, and RAW/Live Photo/XMP pairs).</li>
+              <li><strong>Parental lock protection</strong>: when parental control is enabled and locked, deletion requires unlocking with your parental code.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Cloud trash, dedicated folders &amp; versions</h3>
+            <ul>
+              <li><strong>Trash vs permanent delete</strong>: cloud drives with trash support move deleted files to trash; local folders, SMB, and S3 storage delete permanently (clearly warned in the confirmation dialog).</li>
+              <li><strong>Exclusive folder optimization</strong>: when an enclosing folder belongs solely to the title(s) being deleted, the whole folder is removed directly to save delete API calls; shared folders stay intact and only files belonging to the deleted item(s) are removed.</li>
+              <li><strong>Multi-version safety</strong>: when a title has multiple versions, deleting from its detail screen removes only the currently selected version, tells you how many other versions remain, and promotes a surviving version automatically.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -917,8 +947,8 @@ tv:
             <h3 id="new-files">Picking up new files by itself</h3>
             <p>With the Core Pro feature <a href="/en/features.html#file-notification">file change notifications</a>, files added, deleted or renamed through this device's CloudDrive2 (the app, the web interface, WebDAV, the mounted drive) usually reach the library within seconds, with no rescan.</p>
             <p>115, Baidu Netdisk and 123 Pan update a folder's modified time when its contents change, so files added elsewhere are found on the next read. Changes made on other storage by other devices, or by the storage's own app, appear on Refresh, or when you use Scan this folder or Scan now.</p>
-            <h3>On this device</h3>
-            <p>Settings → Media Libraries → Scanning &amp; storage shows the space library data and pictures use. Picture limit offers 500 MB, 1 GB, 2 GB, 5 GB, 10 GB, 50 GB, 100 GB and Unlimited. Clear library data deletes what was read, the details and the pictures, then reads the libraries again; the libraries, identifications and watch progress stay.</p>
+            <h3>On this device &amp; Server cache</h3>
+            <p>Settings → Media Libraries → Scanning &amp; storage keeps Local library data size, artwork limits (500 MB to Unlimited, preserved across Clear), and consolidated Resume &amp; watched percentages visible and configurable in all modes. When connected to a remote media server, a dedicated Server cache card shows cached pages and artwork usage with an independent artwork cache limit and Clear action (preserving pending offline progress).</p>
             <h3>Offline</h3>
             <p>When a site can't be reached, cached information is used. What the library database holds shows at once when the app starts, and storage or folders that can't be reached never empty a library.</p>
           </div>
@@ -1293,7 +1323,7 @@ tv:
         <details class="acc">
           <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Does the library change or delete my files?</summary>
           <div class="acc-body">
-            <p>It never deletes them. The library only reads the folders, and deleting a library or removing a folder deletes no files. Recognition words change only the names the library reads; no file is renamed. Files written include the NFO files and artwork you turn on, the NFO and pictures you save with Edit metadata…, AI subtitles you explicitly generate and save beside a video, and the sync files. With both Prefer online info and Save info and artwork beside the media on, other apps' .nfo files and pictures are renamed to .bak, never deleted. What other apps send through the Emby API is kept on the device, not in your files.</p>
+            <p>Never automatically. Routine browsing, scanning, removing a folder from a library, or deleting a library never removes files from storage; recognition words change only the names read by the library. Files are deleted from storage only when you explicitly choose Delete from a title, grid, search result, or photo viewer and confirm the storage preview dialog (see <a href="#delete-media">Deleting media and associated files</a>). Routine writes include only the NFO files and artwork you turn on, metadata you save with Edit metadata…, AI subtitles you explicitly save beside a video, and sync files (with both Prefer online info and Save info and artwork beside the media on, other apps' .nfo files and pictures are renamed to .bak, not deleted).</p>
           </div>
         </details>
 
@@ -1349,7 +1379,7 @@ tv:
         <details class="acc">
           <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Can MoviePilot or a similar tool fill in the cast's photos?</summary>
           <div class="acc-body">
-            <p>Yes, on a Mac, iPhone, iPad, Apple TV, Apple Vision Pro, Android phone or TV, or Windows PC (not on Meta Quest). Open Settings → Media Libraries → Advanced → Emby API for other apps, make a key for the tool, choose Emby as the server type in the tool, and enter the server address and the key. The names, biographies and photos the tool sends show first; see <a href="#emby-api">Emby API for other apps</a>.</p>
+            <p>Yes, on a Mac, iPhone, iPad, Apple TV, Apple Vision Pro, Android phone or TV, or Windows PC (not on Meta Quest). Open Settings → Media → Media Server → Emby API for other apps, make a key for the tool, choose Emby as the server type in the tool, and enter the server address and the key. The names, biographies and photos the tool sends show first; see <a href="#emby-api">Emby API for other apps</a>.</p>
           </div>
         </details>
 

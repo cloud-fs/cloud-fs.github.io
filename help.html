@@ -85,11 +85,11 @@
 
     <section class="band band-alt" id="media-120" aria-labelledby="media-120-h">
       <div class="container container-narrow">
-        <header class="band-head"><p class="eyebrow">1.2.0 – 1.2.2 · 媒体服务器与媒体库</p><h2 id="media-120-h">开始使用媒体服务器与媒体库</h2></header>
-        <p>媒体服务器基础功能需要 1.2.0 及以上版本的应用和核心服务；<a href="/media-library.html#photos">相册媒体库</a>、<a href="/media-library.html#music-playlists">音乐播放列表</a>、全平台双字幕、中文拼音首字母搜索、按媒体库暂停后台处理与 <a href="/features.html#http3">HTTP/3</a> 需要 1.2.2 及以上版本。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。</p>
+        <header class="band-head"><p class="eyebrow">1.2.0 – 1.2.3 · 媒体服务器与媒体库</p><h2 id="media-120-h">开始使用媒体服务器与媒体库</h2></header>
+        <p>媒体服务器基础功能需要 1.2.0 及以上版本的应用和核心服务；<a href="/media-library.html#photos">相册媒体库</a>、<a href="/media-library.html#music-playlists">音乐播放列表</a>、全平台双字幕、中文拼音首字母搜索、按媒体库暂停后台处理与 <a href="/features.html#http3">HTTP/3</a> 需要 1.2.2 及以上版本；<a href="/media-library.html#delete-media">媒体删除</a>以及 Apple 与 64 位 Android 的本机相册 AI 需要 1.2.3 及以上版本。提供媒体服务器需要 App Pro 和核心月费、年费或完整版终身会员，轻享终身会员不含此功能；客户端应用需要 App Pro。</p>
         <ol>
-          <li>更新提供服务的设备，在设置中打开「媒体服务器」，选择或创建同步目录，添加媒体库目录并开启服务（Apple 与 Windows 应用还可在「设置 → Web 服务器」中配置本机 HTTPS 与 HTTP/3）。保持该设备运行，等待首次扫描完成。</li>
-          <li>在客户端应用中打开「设置 → 媒体库 → 连接媒体服务器」，选择发现的服务器或输入地址，按提示完成配对，再选择保存进度和收藏的观看用户。</li>
+          <li>更新提供服务的设备，在「设置 → 媒体 → 媒体服务器」（或核心服务网页端「媒体服务器」）中开启服务，选择或创建同步目录并添加媒体库目录（Apple 与 Windows 应用还可在「设置 → 系统 → Web 服务器」中配置本机 HTTPS 与 HTTP/3）。保持该设备运行，等待首次扫描完成。</li>
+          <li>在客户端应用中打开「设置 → 媒体 → 媒体服务器」，开启「使用媒体服务器」，选择发现的服务器或输入地址完成配对，再选择保存进度和收藏的观看用户（同时可在「服务器缓存」查看与清理缓存图片）。</li>
           <li>在浏览器中进入核心服务的媒体界面浏览媒体库。如果只想播放文件，可直接从「文件」打开独立网页播放器，不必先创建媒体库。</li>
           <li>需要后台字幕时，可直接在详情页提交任务：连接媒体服务器时默认由服务器生成，1.2.2 起 Apple、Android 与 Windows 应用也可选「在本设备翻译」并自动回传媒体服务器（服务器未启用 AI 字幕时直接在本机完成）。</li>
         </ol>
@@ -296,6 +296,12 @@ brew services start clouddrive2</code></pre></div>
                   其余功能不受影响，多云盘备份、WebDAV 服务等照常可用；没有 root 时还可以走系统的存储访问框架（SAF），支持 SAF 的第三方应用就能直接读写 CloudDrive2 里的文件。</li>
             </ol>
             <p class="chip-note">带播放器的 CloudDrive2 应用是另一个安装包，从 Google Play 或<a href="/download.html#app">下载页的「应用」一节</a>获取。</p>
+            <h4>通过网盘镜像更新 Android 应用（直接下载通用 APK 1.2.3 起）</h4>
+            <ol>
+              <li>从<a href="/download.html#mirrors">网盘镜像</a>（115 网盘、123 云盘、百度网盘或天翼云盘）将新版 <code>.apk</code> 转存到已登录挂载的云盘。</li>
+              <li>在 1.2.3 或更高版本的 Android 应用中打开<strong>文件</strong>，找到并点选该 <code>.apk</code>（或在菜单 / 文件信息中选择<strong>安装 APK</strong>）。</li>
+              <li>确认安装提示并按指引允许「安装未知应用」后，应用会自动下载并调起系统安装程序完成升级（Google Play 版不含此功能）。详见<a href="/download.html#android-mirror-update">从网盘镜像直接更新 Android 应用</a>。</li>
+            </ol>
           </div>
         </details>
 
@@ -440,7 +446,7 @@ brew services start clouddrive2</code></pre></div>
         <ul class="store-badges">
           <li><a class="store-badge" href="https://apps.apple.com/app/id6760897168" rel="noopener">
             <i class="fa-brands fa-app-store-ios" aria-hidden="true"></i>
-            <span><b>App Store</b><span>iPhone · iPad · Mac · Apple TV · Vision Pro（中国大陆区备案审核中）</span></span>
+            <span><b>App Store</b><span>iPhone · iPad · Mac · Apple TV · Vision Pro（中国大陆区：臻云盘管理工具，1.2.3 恢复上架审核中）</span></span>
           </a></li>
           <li><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.clouddrive2.CloudDrive2" rel="noopener">
             <i class="fa-brands fa-google-play" aria-hidden="true"></i>

@@ -71,9 +71,9 @@
         <div>
           <p class="eyebrow">多云盘 · 影音播放 · 全平台</p>
           <h1>一个应用，打通所有网盘，跨屏播放无界限</h1>
-          <p class="release-line"><strong>1.2.2 新增：</strong><a href="/media-library.html#photos">相册媒体库</a>、<a href="/media-library.html#music-playlists">音乐播放列表</a>、<a href="/web-player.html#video">双字幕与 HDR 字幕开关</a>、拼音首字母搜索，以及 <a href="/features.html#http3">HTTP/3</a> 支持；1.2.0 起已内置媒体服务器与独立网页播放器。</p>
+          <p class="release-line"><strong>1.2.3 与近期更新：</strong>Apple 与 64 位 Android 支持<a href="/media-library.html#photos">本机相册 AI</a>，全平台新增<a href="/media-library.html#delete-media">媒体删除</a>、<a href="/web-player.html#video">主/副双字幕独立样式</a>、HDR/杜比视界视频缩略图 SDR 色调映射，以及 Android 通用 APK <a href="/download.html#android-mirror-update">云盘/网盘镜像直接更新</a>；1.2.2 已支持 HTTP/3、音乐播放列表与相册库。</p>
           <p class="hero-lede">
-            管理和挂载多个网盘，在手机、电脑、电视和头显上播放。在 1.2.0 媒体服务器与独立网页播放器的基础上，1.2.2 新增相册媒体库、HTTP/3（QUIC）高速传输、音乐播放列表、全平台双字幕与 HDR 字幕开关、中文拼音首字母搜索、iPhone / iPad / Mac 上的 Apple 智能端侧字幕翻译选项、客户端本地 AI 字幕回传媒体服务器，以及按媒体库暂停后台处理和侧边栏实时进度。
+            管理和挂载多个网盘，在手机、电脑、电视和头显上播放。1.2.3 将本机离线相册 AI 识别扩展至 Apple 全平台与 64 位 Android，并在全平台与网页端新增带存储预览确认的媒体删除、主/副双字幕独立样式自定义、HDR/杜比视界视频缩略图 SDR 色调映射，以及 Android 直接下载通用 APK 从云盘/网盘镜像直接安装更新；延续 1.2.2 相册媒体库、HTTP/3（QUIC）、音乐播放列表与 1.2.0 媒体服务器和独立网页播放器。
           </p>
           <div class="btn-row">
             <a class="btn btn-primary" href="/download.html">下载 CloudDrive2</a>
@@ -127,9 +127,9 @@
     <section class="band band-dark" id="new" aria-labelledby="new-h">
       <div class="container">
         <header class="band-head">
-          <p class="pill"><i class="fa-solid fa-star" aria-hidden="true"></i>1.2.2 · 最近更新</p>
-          <h2 id="new-h">1.2.2 与近期更新</h2>
-          <p>1.2.2 新增相册媒体库（照片与可选家庭视频）、HTTP/3（QUIC）高速传输、音乐播放列表、双字幕与 HDR 字幕开关、中文拼音首字母搜索、iPhone / iPad / Mac 上的 Apple 智能端侧字幕翻译、客户端本地翻译并回传媒体服务器，以及按媒体库暂停与恢复后台处理和左侧边栏实时进度；同时包含 1.2.0 的媒体服务器、独立网页播放器、服务器后台 AI 字幕与杜比视界 Profile 7 FEL 输出。核心服务每个版本的改动见<a href="/download.html#changelog">发布记录</a>。</p>
+          <p class="pill"><i class="fa-solid fa-star" aria-hidden="true"></i>1.2.3 · 最近更新</p>
+          <h2 id="new-h">1.2.3 与近期更新</h2>
+          <p>1.2.3 在 Apple 全平台与 64 位 Android 设备上启用本机离线相册 AI，在全平台与网页端新增媒体删除（含存储预览与仅删当前版本）、主/副双字幕独立样式与底部防重叠修复、HDR/杜比视界视频缩略图 SDR 色调映射、相册视频前后切换对齐、Android 直接下载通用 APK <a href="/download.html#android-mirror-update">从云盘/网盘镜像安装更新</a>、媒体设置整合与服务器缓存管理，以及 Emby / Jellyfin 客户端兼容性与分季合集包识别提升；核心服务与客户端 1.2.2 与 1.2.0 的历史改动见<a href="/download.html#changelog">发布记录</a>。</p>
         </header>
         <div class="note">
           <span class="note-title">1.2.0 新增：媒体服务器与网页播放器</span>
@@ -138,9 +138,9 @@
         <ul class="card-grid">
           <li><a class="card" href="/media-library.html#photos">
             <i class="fa-solid fa-images card-icon" aria-hidden="true"></i>
-            <h3>相册媒体库</h3>
-            <p>把云盘和本地文件夹中的照片及可选家庭视频整理成相册，支持 18 种常见图片与 29 种相机 RAW 格式、RAW+JPG 配对（全分辨率查看与下载优先配对 JPG）与实况照片。提供时间轴、聚类地图（查看详情点击小地图直达精确定位）、支持按照片数量 / 中文拼音 / 最近修改排序与筛选的人物页、文件夹与多选 EXIF 筛选视图，以及查看器内直接播放家庭视频；人脸与物体识别需在设置中下载本地模型并在本地离线运行（目前在核心媒体服务器与 Windows 应用上可用，Android 与 Apple 应用将在下一版本提供，不支持 32 位设备），可按相册设置是否默认显示人脸框。</p>
-            <p class="card-foot">1.2.2 · 应用与媒体服务器 · App Pro 功能</p>
+            <h3>相册媒体库与本机相册 AI</h3>
+            <p>把云盘和本地文件夹中的照片及可选家庭视频整理成相册，支持 18 种常见图片与 29 种相机 RAW 格式、RAW+JPG 配对与实况照片。提供时间轴、聚类地图（详情点击小地图直达精确定位）、人物页、文件夹与多选 EXIF 筛选视图，以及查看器内直接播放家庭视频且可与照片一样直接左右/方向键/滚轮切换上一项与下一项；人脸与物体识别需在「设置 → 媒体库 → 识别」下载本地模型并在本地离线运行（已支持核心媒体服务器、Windows 桌面端，以及 1.2.3 起支持的 Apple 全平台与 64 位 Android / Meta Quest；不支持 32 位设备），可按相册设置是否默认显示人脸框。</p>
+            <p class="card-foot">1.2.2 – 1.2.3 · 应用与媒体服务器 · App Pro 功能</p>
           </a></li>
           <li><a class="card" href="/features.html#http3">
             <i class="fa-solid fa-bolt card-icon" aria-hidden="true"></i>
@@ -156,9 +156,9 @@
           </a></li>
           <li><a class="card" href="/web-player.html#compare">
             <i class="fa-solid fa-closed-captioning card-icon" aria-hidden="true"></i>
-            <h3>双字幕与 HDR 字幕开关</h3>
-            <p>支持在网页端、Apple、Android、Meta Quest 与 Windows 同时显示主、副两条字幕（SRT/WebVTT、ASS/SSA 与蓝光 PGS 及原盘内嵌字幕），可一键互换主副字幕、分别微调时间偏移，并放在画面上方或底部堆叠。Apple、Android 与 Windows 还支持全局与播放器内「HDR 字幕」开关，关闭时按标准 SDR 亮度渲染字幕以避免 HDR/杜比视界观影刺眼。</p>
-            <p class="card-foot">1.2.2 · 全平台播放器</p>
+            <h3>双字幕样式与 HDR 字幕开关</h3>
+            <p>支持在网页端、Apple、Android、Meta Quest 与 Windows 同时显示主、副两条字幕（SRT/WebVTT、ASS/SSA 与蓝光 PGS 及原盘内嵌字幕），可一键互换主副字幕、分别微调时间偏移并独立自定义文字颜色、透明度、加粗、描边、描边颜色与阴影（已修复底部双字幕重叠与 Windows 字幕阴影发白）；Apple、Android 与 Windows 还支持「HDR 字幕」开关与全屏设置面板 HDR 保持。</p>
+            <p class="card-foot">1.2.2 – 1.2.3 · 全平台播放器</p>
           </a></li>
           <li><a class="card" href="/media-server.html">
             <i class="fa-solid fa-server card-icon" aria-hidden="true"></i>
@@ -180,15 +180,15 @@
           </a></li>
           <li><a class="card" href="/media-library.html">
             <i class="fa-solid fa-photo-film card-icon" aria-hidden="true"></i>
-            <h3>媒体库</h3>
-            <p>选择云盘中的文件夹，整理电影、剧集、混合、音乐、图书和相册六种媒体库；支持中文拼音首字母搜索（如输入 SZSS 搜索「双子杀手」）、电影合集与分季多版本切换（跨版本共享进度）、同类型媒体库关联目录、实时筛选即时生效、按媒体库暂停或恢复后台处理以及左侧边栏实时进度，不需要另外搭建 Emby、Jellyfin 或 Plex 服务器。</p>
-            <p class="card-foot">1.2.0 – 1.2.2 · App Pro</p>
+            <h3>媒体库与媒体删除</h3>
+            <p>选择云盘文件夹整理六种媒体库，支持中文拼音首字母搜索、电影合集与分季多版本切换（含单视频分季目录与联动重建）、同类型媒体库关联目录、按媒体库暂停后台处理；1.2.3 起支持在网格、筛选、搜索、人物页与查看器中单选或多选删除媒体（先预览文件夹与配套附属文件，优先云盘回收站，多版本仅删当前版本），并统一将连接与提供设置整合至「设置 → 媒体 → 媒体服务器」，远端模式可管理「服务器缓存」。</p>
+            <p class="card-foot">1.2.0 – 1.2.3 · App Pro</p>
           </a></li>
-          <li><a class="card" href="/apps/">
+          <li><a class="card" href="/download.html#android-mirror-update">
             <i class="fa-solid fa-film card-icon" aria-hidden="true"></i>
-            <h3>全平台影音与设备体验升级</h3>
-            <p>支持杜比视界 Profile 7 FEL 与边框纯黑掩蔽、高码率 UHD/杜比视界/蓝光 ISO 快速起播定位；Apple TV 新增首页 Top Shelf、59.94 Hz 精确帧率与 Atmos 7.1.4，iPhone 配备独立画中画按钮并支持后台无缝续播，Android Hi-Res 播放器支持内置 DAC 直通与最高 768 kHz 原生 PCM，Windows 支持文件管理器 NFO 影视简介与最高 480 Hz 高刷匹配。</p>
-            <p class="card-foot">1.2.0 – 1.2.2 · 全平台应用</p>
+            <h3>全平台影音升级与 Android 镜像更新</h3>
+            <p>全平台视频与相册缩略图对 HDR/杜比视界自动进行 SDR 色调映射；Apple 端优化高轨数重封装影片速度，Apple TV 新增 Top Shelf 与 59.94 Hz 精确帧率；Android 支持 iBasso 内置 DAC 原生 DSD 与 VC-1 播放，且直接下载通用 APK 1.2.3+ 可在「文件」中直接安装云盘里的 <code>.apk</code> 通过网盘镜像更新。</p>
+            <p class="card-foot">1.2.0 – 1.2.3 · 全平台应用</p>
           </a></li>
         </ul>
       </div>

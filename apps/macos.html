@@ -102,18 +102,18 @@
     <section class="band band-alt" id="new-120" aria-labelledby="new-120-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">1.2.2 · 1.2.0</p>
-          <h2 id="new-120-h">1.2.2 与 1.2.0 的新增功能</h2>
-          <p>1.2.2 新增相册媒体库、音乐播放列表、全平台双字幕与 HDR 字幕开关、中文拼音首字母搜索、HTTP/3（QUIC）支持、Apple 智能端侧字幕翻译选项、本地翻译回传媒体服务器、内置 Web 服务器设置，以及按媒体库暂停后台处理与侧边栏实时进度；同时列出 1.2.0 的核心升级。媒体服务器基础功能需要 1.2.0 及以上，1.2.2 新增功能需要应用与服务器均升级到 1.2.2 及以上。<a href="/download.html">前往下载</a>。</p>
+          <p class="eyebrow">1.2.3 · 1.2.2 · 1.2.0</p>
+          <h2 id="new-120-h">1.2.3 与近期版本的新增功能</h2>
+          <p>1.2.3 新增 Mac 设备端本地相册人脸与物体 AI 识别、直接从媒体库<a href="/media-library.html#delete-media">删除媒体</a>、主/副双字幕独立样式与底部防重叠、HDR10 / HLG / 杜比视界视频 SDR 缩略图与拖动预览不卡顿修复、相册查看器视频上一张/下一张切换、多音轨封装提速，以及「设置 → 媒体 → 媒体服务器」整合入口与「服务器缓存」清理；同时列出 1.2.2 与 1.2.0 核心升级。1.2.3 需应用与服务器均升级到 1.2.3 及以上。<a href="/download.html">前往下载</a>。</p>
         </header>
         <ul class="card-grid card-grid-2">
-          <li><a class="card" href="/media-library.html#photos"><h3>相册媒体库（1.2.2 起）</h3><p>支持 18 种常见图片、29 种相机 RAW、RAW+JPG 配对（全分辨率查看与下载优先配对 JPG）、实况照片与可选家庭视频，提供时间轴、聚类地图（详情点击小地图直达定位）、支持排序与筛选的人物与物体视图（本地相册 AI 目前在核心媒体服务器与 Windows 应用上可用，本机识别将在下一版本提供，不支持 32 位设备）、多选 EXIF 筛选和文件夹视图，支持查看器内直接播放家庭视频并可按相册设定默认显示人脸框。</p></a></li>
+          <li><a class="card" href="/media-library.html#photos"><h3>相册媒体库与本机人脸/物体 AI（1.2.2 – 1.2.3）</h3><p>支持 18 种常见图片、29 种相机 RAW、RAW+JPG 配对（全分辨率查看与下载优先配对 JPG）、实况照片与可选家庭视频，提供时间轴、聚类地图、EXIF 多选筛选与文件夹视图；1.2.3 起支持直接在 64 位 Mac 设备端下载模型并本地运行人物与物体 AI 识别（照片不离开 Mac，不支持 32 位设备），且相册中照片与视频可统一上一张/下一张切换。</p></a></li>
           <li><a class="card" href="/media-library.html#music-playlists"><h3>音乐播放列表（1.2.2 起）</h3><p>内置「喜欢的歌曲」、跨音乐库同步的自定义播放列表与外部 .m3u / .m3u8 播放列表，带四宫格封面拼图、单曲缩略图、队列另存为播放列表，以及继续收听和历史同步。</p></a></li>
           <li><a class="card" href="/features.html#http3"><h3>HTTP/3（QUIC）与内置 Web 服务器（1.2.2 起）</h3><p>连接 1.2.2+ 媒体服务器（含局域网内置 HTTPS 媒体服务器、不可达时自动回退纯文本 HTTP）、远程 CloudDrive 或已开启 HTTP/3 的反向代理时自动协商 HTTP/3；可在「设置 → Web 服务器」中配置本机 HTTPS 与 29799/UDP HTTP/3。</p></a></li>
-          <li><a class="card" href="/media-server.html"><h3>连接媒体服务器（1.2.0 起）</h3><p>由电脑或 NAS 统一扫描电影、剧集、混合、音乐、图书和相册（1.2.2 起）六种媒体库，应用通过配对连接，使用观看用户、收藏、播放列表和继续播放。也可以在应用中开启媒体服务器，提供本机整理的媒体库并管理观看用户与头像、媒体密码、快速连接和同端口 Emby 兼容接口。</p></a></li>
+          <li><a class="card" href="/media-server.html"><h3>媒体服务器、媒体删除与缓存控制（1.2.0 – 1.2.3）</h3><p>在「设置 → 媒体 → 媒体服务器」统一管理「连接媒体服务器」（切换时不清空本机资料，连接模式下提供「服务器缓存」卡片与一键清理）；1.2.3 支持在影片、剧集、批量多选与版本详情中直接执行删除媒体（预览清单、家长控制密码校验、连带删除配套的 NFO、图片、字幕等附属文件及空文件夹）；也可本机开启媒体服务器及 Emby 兼容接口。</p></a></li>
           <li><a class="card" href="/media-library.html"><h3>媒体库浏览与管理</h3><p>1.2.2 起支持中文拼音首字母搜索（如输入 SZSS）、电影合集与分季多版本切换（跨版本共享单集进度）、同类型媒体库关联目录、多季剧集横向列表左右翻页与拖曳浏览、实时筛选即时生效、按媒体库暂停或恢复后台处理并在侧边栏实时显示进度；支持本地季 NFO 与双字幕随标题同步。</p></a></li>
-          <li><a class="card" href="/ai-translation.html#server-background"><h3>后台 AI 字幕、Apple 智能与回传同步</h3><p>为影片、单集或整季提交字幕生成与翻译任务，在「任务 → AI 字幕」中切换查看本机与媒体服务器队列；应用 1.2.2 起连接媒体服务器时可选「在本设备翻译」并自动回传服务器，在支持 Apple 智能的 macOS 26 及以上 Mac 上可选择 Apple 智能进行设备端字幕翻译。</p></a></li>
-          <li><div class="card"><h3>播放器、双字幕、HDR 字幕与独立窗口</h3><p>大幅加快高码率 UHD、杜比视界与蓝光 ISO 的起播和定位速度，优化杜比视界 P5 / P7（FEL）/ P8 / P8.4 逐场景 RPU 动态元数据响应与边框纯黑掩蔽；支持主/副双字幕同屏（SRT/ASS/PGS 及原盘内嵌字幕、一键互换与独立延迟）、窄窗口自适应按钮收敛、全局/播放器内「HDR 字幕」开关与大型 PGS 流式加载；菜单栏模式可隐藏主窗口，文件管理与影视支持独立窗口并支持队列拖动排序。</p></div></li>
+          <li><a class="card" href="/ai-translation.html#server-background"><h3>后台 AI 字幕、Apple 智能与回传同步</h3><p>为影片、单集或整季提交字幕生成与翻译任务，在「任务 → AI 字幕」中查看本机与媒体服务器队列、429 限流 60 分钟冷却倒计时，「清除已完成」仅清除已完成项；连接媒体服务器时可选「在本设备翻译」并自动回传服务器，在支持 Apple 智能的 macOS 26+ Mac 上可选 Apple 智能。</p></a></li>
+          <li><div class="card"><h3>播放器、双字幕样式、SDR 缩略图与独立窗口</h3><p>1.2.3 新增主/副双字幕独立字体、字号、颜色与垂直位置样式并防止底部多行重叠，支持 HDR10 / HLG / 杜比视界视频生成 SDR 色调映射缩略图、加快多音轨封装起播速度，并修复快速拖动进度条时缩略图任务占满通道导致卡死的问题；延续窄窗口自适应、P5/P7/P8/P8.4 边框掩蔽、独立文件/影视窗口及菜单栏模式。</p></div></li>
           <li><a class="card" href="/accessibility.html"><h3>无障碍操作</h3><p>改进媒体标题、筛选和播放控件的键盘与读屏操作；如遇到操作障碍，欢迎反馈设备、系统版本和读屏软件。</p></a></li>
         </ul>
         <p class="chip-note">连接服务器需要 App Pro；向其他设备提供本机媒体库需要 App Pro 和支持媒体服务器的核心会员（月费、年费或完整版终身会员，轻享终身会员不含）。提供服务的设备需要保持运行，后台持续运行能力取决于操作系统。 <a href="/pricing.html#media-server-h">会员要求</a></p>
@@ -273,7 +273,7 @@
           <li><div class="card">
             <i class="fa-solid fa-tags card-icon" aria-hidden="true"></i>
             <h3>自动识别</h3>
-            <p>文件夹里已有的 NFO 和图片优先使用，缺少的信息从 TMDB、Bangumi、MusicBrainz 和 Open Library 获取；相册媒体库自动读取 EXIF 与 GPS；本地相册 AI 人物与物体识别目前在核心媒体服务器与 Windows 应用上可用，Android 与 Apple 应用的本机识别将在下一版本提供（不支持 32 位设备）。不能确定的影片列在「待确认」中，也可以手动选择。</p>
+            <p>文件夹里已有的 NFO 和图片优先使用，缺少的信息从 TMDB、Bangumi、MusicBrainz 和 Open Library 获取；相册媒体库自动读取 EXIF 与 GPS，并在 64 位 Mac（及 iOS、tvOS、visionOS、Android、Windows 与核心媒体服务器，不支持 32 位设备）本地运行人物与物体 AI 识别。不能确定的影片列在「待确认」中，也可以手动选择。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-rotate card-icon" aria-hidden="true"></i>
@@ -383,7 +383,7 @@
         <ul class="store-badges">
           <li><a class="store-badge" href="https://apps.apple.com/app/id6760897168" rel="noopener">
             <i class="fa-brands fa-app-store-ios" aria-hidden="true"></i>
-            <span><b>App Store</b><span>已上架（中国大陆区备案审核中）</span></span>
+            <span><b>App Store</b><span>已上架（中国大陆区：臻云盘管理工具，1.2.3 恢复上架审核中）</span></span>
           </a></li>
           <li><a class="store-badge" href="/download.html#app">
             <i class="fa-solid fa-download" aria-hidden="true"></i>

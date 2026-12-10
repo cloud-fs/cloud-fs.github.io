@@ -87,11 +87,11 @@
 
     <section class="band band-alt" id="media-120" aria-labelledby="media-120-h">
       <div class="container container-narrow">
-        <header class="band-head"><p class="eyebrow">1.2.0 – 1.2.2 · Media server &amp; libraries</p><h2 id="media-120-h">Set up the media server and libraries</h2></header>
-        <p>Base media-server features require App and core 1.2.0 or later; <a href="/en/media-library.html#photos">Photo Library</a>, <a href="/en/media-library.html#music-playlists">music playlists</a>, cross-platform Dual Subtitles, Chinese Pinyin-initial search, per-library pause/resume and <a href="/en/features.html#http3">HTTP/3</a> require 1.2.2 or later. Serving libraries requires App Pro and a Monthly, Yearly or full Lifetime core plan; Lifetime Lite is excluded. A client app needs App Pro.</p>
+        <header class="band-head"><p class="eyebrow">1.2.0 – 1.2.3 · Media server &amp; libraries</p><h2 id="media-120-h">Set up the media server and libraries</h2></header>
+        <p>Base media-server features require App and core 1.2.0 or later; <a href="/en/media-library.html#photos">Photo Library</a>, <a href="/en/media-library.html#music-playlists">music playlists</a>, cross-platform Dual Subtitles, Chinese Pinyin-initial search, per-library pause/resume and <a href="/en/features.html#http3">HTTP/3</a> require 1.2.2 or later; <a href="/en/media-library.html#delete-media">Media Deletion</a> and Apple / 64-bit Android on-device Photo AI require 1.2.3 or later. Serving libraries requires App Pro and a Monthly, Yearly or full Lifetime core plan; Lifetime Lite is excluded. A client app needs App Pro.</p>
         <ol>
-          <li>Update the serving device, then open Media Server in its settings. Select or create the sync folder, add library folders and enable serving (Apple and Windows apps also offer built-in HTTPS and HTTP/3 controls under Settings → Web Server). Keep that device running and allow the initial scan to finish.</li>
-          <li>In a client app, open Settings → Media Libraries → Use a media server, select the discovered server or enter its address, then complete pairing. Choose the viewer whose progress and favorites you want to use.</li>
+          <li>Update the serving device, then open Settings → Media → Media Server (or Media Server in the core web UI). Select or create the sync folder, add library folders and enable serving (Apple and Windows apps also offer built-in HTTPS and HTTP/3 controls under Settings → System → Web Server). Keep that device running and allow the initial scan to finish.</li>
+          <li>In a client app, open Settings → Media → Media Server, turn on Use a media server, select the discovered server or enter its address, then complete pairing. Choose the viewer whose progress and favorites you want to use (and inspect or clear Server cache when needed).</li>
           <li>In the browser, open the core’s Media interface to browse its library. To play a file without a media library, open it from Files using the independent web player.</li>
           <li>For background subtitles, queue a film, episode or season from its detail page: connected Apple, Android and Windows apps (1.2.2+) default to the server queue when available, or can choose “Translate on this device” (used automatically when server AI subtitles are off) and sync finished subtitles back to the server.</li>
         </ol>
@@ -347,6 +347,12 @@ brew services start clouddrive2</code></pre></div>
             </ol>
             <p class="chip-note">The CloudDrive2 app with the player is a different package — from Google
                Play or the <a href="/en/download.html#app">app section of the download page</a>.</p>
+            <h4>Updating the Android app from cloud-drive mirrors (universal APK 1.2.3+)</h4>
+            <ol>
+              <li>Save the new <code>.apk</code> from any Android-carrying <a href="/en/download.html#mirrors">cloud-drive mirror</a> (115, 123 Pan, Baidu Pan, or Tianyi Cloud) into a cloud drive connected in CloudDrive2.</li>
+              <li>Open <strong>Files</strong> inside the direct-download universal APK build (1.2.3+), tap the <code>.apk</code> (or choose <strong>Install APK</strong> from its menu), and confirm the prompt.</li>
+              <li>After allowing unknown-app installs in system settings on first use, CloudDrive2 downloads and launches the system installer automatically (Google Play builds do not include this). See the full <a href="/en/download.html#android-mirror-update">cloud-drive mirror update guide</a>.</li>
+            </ol>
           </div>
         </details>
 

@@ -61,7 +61,7 @@
       <div class="container">
         <p class="eyebrow">Core plan + App Pro</p>
         <h1>Media Server</h1>
-        <p class="release-line">Introduced in 1.2.0 · 1.2.2 adds Photo Library, Music Playlists, Chinese Pinyin-initial search, Dual Subtitles, device-side subtitle sync-back, per-library pause/resume and HTTP/3 support</p>
+        <p class="release-line">Introduced in 1.2.0 · 1.2.2 adds Photo Library, Music Playlists, Chinese Pinyin-initial search, Dual Subtitles, device-side subtitle sync-back, per-library pause/resume and HTTP/3 support · 1.2.3 adds remote Media Deletion, official Emby &amp; native Jellyfin 10.11.x compatibility, single-video season-pack scanning and consolidated Settings → Media → Media Server</p>
         <p class="hero-lede">The CloudDrive2 core service on a computer or NAS can work as a media server. It scans your <a href="/en/media-library.html">media libraries</a> (movies, TV shows, mixed, music, books and <a href="/en/media-library.html#photos">photos</a>) once, identifies titles, organizes music playlists and local photo libraries, and serves the result to all your devices. A CloudDrive2 app connected to it shows the server's libraries and stops scanning on its own; Infuse, SenPlayer and Emby and Jellyfin players connect to it as they would to a Jellyfin server; and a browser can browse and play too. Third-party players and the Media web page play original files relayed by the server, without receiving cloud-provider direct links. CloudDrive2 apps can still play through their own CloudDrive2 with the same cloud account. The server never transcodes.</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#overview">Overview</a></li>
@@ -273,7 +273,7 @@
         <header class="band-head">
           <p class="eyebrow">Apps</p>
           <h2 id="apps-h">Connecting the CloudDrive2 apps</h2>
-          <p>The CloudDrive2 apps on Mac, iPhone, iPad, Apple TV, Apple Vision Pro, Android phones, tablets and TVs, Meta Quest and Windows PCs can connect to the media server. The setting is Use a media server under Settings → Media Libraries → Sync, and it needs App Pro on the device.</p>
+          <p>The CloudDrive2 apps on Mac, iPhone, iPad, Apple TV, Apple Vision Pro, Android phones, tablets and TVs, Meta Quest and Windows PCs can connect to the media server. Look under Settings → Media → Media Server; it needs App Pro on the device.</p>
         </header>
         <div class="split">
           <div>
@@ -285,7 +285,7 @@
             <h3>While using the server</h3>
             <ul>
               <li>The device shows the server's libraries and stops scanning on its own. What it scanned is kept, ready for when you switch back to This device.</li>
-              <li>Identify, Keep This Match, look up again, Detect media info, library edits, favorites, music playlists, photo people edits, per-library pause/resume, marking watched and skip intro and ending times are done and kept by the server, and every device sees them. The audio track and subtitle chosen for a title follow it to your other devices too.</li>
+              <li>Identify, Keep This Match, look up again, Detect media info, library edits, favorites, music playlists, photo people edits, per-library pause/resume, Delete Media, marking watched and skip intro and ending times are done and kept by the server, and every device sees them; in remote mode, a Server cache card in settings also lets you inspect and clear locally cached data. The audio track and subtitle chosen for a title follow it to your other devices too.</li>
               <li>A library whose metadata language is Follow interface shows titles and plots in each device's own interface language: a phone in Chinese and a TV in English on the same server each see their own. After an interface language switch, the libraries show the new language at once, and the server looks up what it lacks in that language first.</li>
               <li>To play, the device reads the video from the cloud through its own CloudDrive2; see <a href="#playback">How titles play</a>.</li>
               <li>When the server has profiles, the app asks "Who's watching?"; see <a href="#profiles">Profiles</a>.</li>
@@ -319,7 +319,7 @@
         <header class="band-head">
           <p class="eyebrow">Other players</p>
           <h2 id="players-h">Emby and Jellyfin players</h2>
-          <p>Infuse, SenPlayer and Jellyfin and Emby players can connect to the media server as they would to a Jellyfin server. Players need no plan of their own; the server account's plans cover them.</p>
+          <p>Infuse, SenPlayer, official Emby apps (4.7+/4.8+/4.9+) and native Jellyfin 10.11.x clients can connect to the media server just like their own servers (1.2.3 fixes protocol compatibility and speeds up Latest Episode queries). Players need no plan of their own; the server account's plans cover them.</p>
         </header>
         <ol class="steps">
           <li>
@@ -686,7 +686,7 @@
               <li><strong>Your cloud storage</strong>: the Sync folder holds the libraries' settings, scanned data, picture packs, the owner's synced progress, and the server's addresses and pairing details. With Save info and artwork beside the media on, or after Edit Metadata…, NFO files and pictures are written into the titles' folders; subtitle files made by AI subtitles are saved beside the videos.</li>
               <li><strong>Your devices and players</strong>: see the libraries chosen for their profile, the titles' information and pictures, and the file paths and authenticated playback URLs needed to play. Third-party players never receive cloud-provider direct links.</li>
             </ul>
-            <p>No file is ever deleted. The server only reads the libraries' folders; it writes only what you turned on with Save info and artwork beside the media, what you save with Edit Metadata…, the subtitle files AI subtitles make, and the files in the Sync folder.</p>
+            <p>During normal browsing and organizing, no file is ever deleted: the server only reads the libraries' folders and writes only what you turned on with Save info and artwork beside the media, what you save with Edit Metadata…, the subtitle files AI subtitles make, and the files in the Sync folder. Only when you explicitly choose Delete Media (single-item, single-version, or batch, with a preview first and a parental-control password prompt when enabled) does it remove the media file, its accompanying NFO, artwork, and subtitles, and any folder that holds nothing else.</p>
           </div>
         </div>
       </div>
@@ -717,7 +717,7 @@
         <details class="acc">
           <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>The app doesn't find the server</summary>
           <div class="acc-body">
-            <p>To find it by itself, both sides must be signed in to the same CloudDrive account, and the device must have Sync progress on and reach the cloud that holds CloudDrive2 Sync. Otherwise, tap Pair with a code… under Settings → Media Libraries → Sync → Use a media server, make a code under Paired devices on the web page, and pick the server the dialog lists or type its address. The device must be able to reach the core service's port (19798 by default).</p>
+            <p>To find it by itself, both sides must be signed in to the same CloudDrive account, and the device must have Sync progress on and reach the cloud that holds CloudDrive2 Sync. Otherwise, tap Pair with a code… under Settings → Media → Media Server, make a code under Paired devices on the web page, and pick the server the dialog lists or type its address. The device must be able to reach the core service's port (19798 by default).</p>
           </div>
         </details>
 
@@ -773,7 +773,7 @@
         <details class="acc">
           <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i>What happens while the server is off?</summary>
           <div class="acc-body">
-            <p>Connected apps show what they read before, try again every 30 seconds, and reconnect when the server is back. Players and browsers can't be used while it's off. You can also switch an app back to This device under Settings → Media Libraries → Sync → Use a media server at any time, and let the device organize the libraries itself.</p>
+            <p>Connected apps show what they read before, try again every 30 seconds, and reconnect when the server is back. Players and browsers can't be used while it's off. You can also switch an app back to This device under Settings → Media → Media Server at any time and let the device organize libraries itself while keeping its previous local library data intact.</p>
           </div>
         </details>
 

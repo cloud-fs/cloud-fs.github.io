@@ -281,7 +281,7 @@
           </div>
         </div>
 
-        <p>Once it is filled in, use <strong>Test transcription</strong> and <strong>Test translation</strong> to check the endpoint works. Subtitle lines are short and requests are frequent, so the lighter models near the top of each list are faster and cheaper, and usually a better fit than large reasoning models. When a remote provider returns HTTP 429 rate-limit responses, both the apps and the server automatically pace requests and retry.</p>
+        <p>Once it is filled in, use <strong>Test transcription</strong> and <strong>Test translation</strong> to check the endpoint works. Subtitle lines are short and requests are frequent, so the lighter models near the top of each list are faster and cheaper, and usually a better fit than large reasoning models. When a remote provider returns HTTP 429 rate-limit responses, both the apps and the server automatically pace requests and wait for the requested cooldown (server background jobs can wait out cooldowns up to 60 minutes while displaying remaining time, and fail immediately on hard quota or authentication errors).</p>
         <p class="chip-note">Local app jobs keep API keys on that device. Server jobs use keys stored and configured separately on the server. The provider bills its own charges, independently of CloudDrive2. Use the current preset list in the app or server web interface.</p>
       </div>
     </section>
@@ -466,8 +466,8 @@
 
         <h3 id="server-queue">Manage jobs and performance</h3>
         <ul>
-          <li>Tasks → AI subtitles in the web interface shows running, paused, waiting and finished jobs, with progress, elapsed time, recognition speed, reading and translation times, downloaded data and failure reasons. In the apps, Tasks → AI Subtitles also lets you switch between the on-device queue and a connected media server’s queue.</li>
-          <li>Pause or resume the whole queue, or pause one job while others continue. Cancel, retry or remove jobs, clear finished records, and move waiting jobs up, down, to the top or to the bottom.</li>
+          <li>Tasks → AI subtitles in the web interface shows running (including remaining rate-limit cooldown countdowns), paused, waiting and finished jobs, with progress, elapsed time, recognition speed, reading and translation times, downloaded data and failure reasons. In the apps, Tasks → AI Subtitles also lets you switch between the on-device queue and a connected media server’s queue.</li>
+          <li>Pause or resume the whole queue, or pause one job while others continue. Cancel, retry or remove jobs, or use Clear completed to remove only completed jobs while keeping failed, skipped, cancelled, paused and waiting tasks; move waiting jobs up, down, to the top or to the bottom.</li>
           <li>Videos at once defaults to 1, with a maximum of 4. Jobs using external recognition services and reading different files can run together; a local Whisper job always runs alone. Low priority reduces CPU threads to leave resources for other server work.</li>
           <li>Pausing keeps completed work, which can be reused on resume when the working copy matches the job’s settings. Turning AI subtitles off on the server stops the queue and prevents new jobs. Closing the submitting browser does not pause the server.</li>
           <li>The server administrator and owner devices manage the queue and service keys. Devices connected with a pairing code or viewer profile can add jobs for visible media, but cannot manage the whole queue.</li>

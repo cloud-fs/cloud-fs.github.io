@@ -95,10 +95,10 @@
             <span><b>Meta Horizon</b><span>Quest — BETA channel</span></span>
           </a></li>
         </ul>
-        <div class="note note-warn">
-          <span class="note-title">Why the China mainland App Store listing is temporarily unavailable</span>
-          <p>Apple recently tightened China mainland App Store compliance checks; during the 1.2.0 release, CloudDrive2 was temporarily removed from the China mainland storefront because an MIIT app ICP filing number was not yet on file. Existing installations and accounts continue to work normally. We have submitted the app ICP filing and will restore the China mainland listing as soon as it is approved.</p>
-          <p>In the meantime, the App Store listing remains available in all other 174 countries and regions (including Hong Kong, Taiwan, the US, Japan and the EU), and macOS users can also install the notarised <a href="#app">direct-download dmg below</a>.</p>
+        <div class="note" id="cn-appstore">
+          <span class="note-title">China mainland App Store status &amp; Simplified Chinese name change</span>
+          <p>Our MIIT app ICP filing (京ICP备2021040687号-2A) has now been approved and accepted by App Store Connect, and China mainland distribution is re-enabled across all 175 territories. The 1.2.3 release is currently awaiting Apple App Review; once approved and propagated, the China mainland App Store listing will reappear and resume updates. Existing installations and accounts continue to work normally. In the meantime, China mainland users can install 1.2.3 via <a href="https://testflight.apple.com/join/SzcsXXSp" rel="noopener">TestFlight</a>, and macOS users can also install the notarised <a href="#app">direct-download dmg below</a>.</p>
+          <p><strong>Why the Simplified Chinese App Store name changed to “臻云盘管理工具”</strong>: MIIT app ICP naming rules require a compliant Chinese app name rather than an English-only name like CloudDrive2, and App Store Connect strictly requires the Simplified Chinese (zh-Hans) App Store name to match China’s MIIT records verbatim before accepting an ICP filing number. Starting with 1.2.3, the Simplified Chinese App Store display name is 臻云盘管理工具, with CloudDrive2 kept in the subtitle (CloudDrive2·多云管理·影音播放·AI字幕) and search keywords so searching either name returns the same listing. It remains the same app (App ID: id6760897168) with the same icon, features, accounts and memberships, and existing installs update in place; outside Simplified Chinese storefronts, the App Store name remains CloudDrive2 - Cloud Manager.</p>
         </div>
         <p class="chip-note">iPhone, iPad, Mac, Apple TV and Vision Pro are on the App Store, and Android
            phones, tablets and Android TV are on Google Play — the buttons above install them. On a device
@@ -116,30 +116,30 @@
           <p>The app and the core service are separate packages, released separately and versioned separately.
              These are the app builds that do not go through a store: a notarised dmg for macOS, signed installers
              for Windows and a universal APK for Android. They all check for their own updates in-app.</p>
-          <p class="release-line">Current release 1.2.2 ·
-             <a href="https://github.com/cloud-fs/cloud-fs.github.io/releases/tag/app-v1.2.2-29" rel="noopener">GitHub release</a></p>
+          <p class="release-line">Current release 1.2.3 ·
+             <a href="https://github.com/cloud-fs/cloud-fs.github.io/releases/tag/app-v1.2.3-30" rel="noopener">GitHub release</a></p>
         </header>
 
         <ul class="dl-grid">
-          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.2-29/CloudDrive2-1.2.2-29-macos-arm64.dmg">
+          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.3-30/CloudDrive2-1.2.3-30-macos-arm64.dmg">
             <i class="fa-brands fa-apple" aria-hidden="true"></i>
-            <span><b>macOS Apple silicon</b><span>CloudDrive2-1.2.2-29-macos-arm64.dmg</span></span>
+            <span><b>macOS Apple silicon</b><span>CloudDrive2-1.2.3-30-macos-arm64.dmg</span></span>
           </a></li>
-          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.2-29/CloudDrive2-1.2.2-29-macos-x64.dmg">
+          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.3-30/CloudDrive2-1.2.3-30-macos-x64.dmg">
             <i class="fa-brands fa-apple" aria-hidden="true"></i>
-            <span><b>macOS Intel</b><span>CloudDrive2-1.2.2-29-macos-x64.dmg</span></span>
+            <span><b>macOS Intel</b><span>CloudDrive2-1.2.3-30-macos-x64.dmg</span></span>
           </a></li>
-          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.2-29/CloudDrive2-1.2.2-1-windows-x64.exe">
+          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.3-30/CloudDrive2-1.2.3-1-windows-x64.exe">
             <i class="fa-brands fa-windows" aria-hidden="true"></i>
-            <span><b>Windows x64</b><span>CloudDrive2-1.2.2-1-windows-x64.exe</span></span>
+            <span><b>Windows x64</b><span>CloudDrive2-1.2.3-1-windows-x64.exe</span></span>
           </a></li>
-          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.2-29/CloudDrive2-1.2.2-1-windows-arm64.exe">
+          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.3-30/CloudDrive2-1.2.3-1-windows-arm64.exe">
             <i class="fa-brands fa-windows" aria-hidden="true"></i>
-            <span><b>Windows Arm64</b><span>CloudDrive2-1.2.2-1-windows-arm64.exe</span></span>
+            <span><b>Windows Arm64</b><span>CloudDrive2-1.2.3-1-windows-arm64.exe</span></span>
           </a></li>
-          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.2-29/CloudDrive2-1.2.2-350-android.apk">
+          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.3-30/CloudDrive2-1.2.3-351-android.apk">
             <i class="fa-brands fa-android" aria-hidden="true"></i>
-            <span><b>Android universal APK</b><span>CloudDrive2-1.2.2-350-android.apk</span></span>
+            <span><b>Android universal APK</b><span>CloudDrive2-1.2.3-351-android.apk</span></span>
           </a></li>
         </ul>
 
@@ -160,7 +160,7 @@
              does not include the playback engine" every time. Current builds bundle their own implementation and
              the failure is gone.</p>
           <p>Android 7.0 or later, one package for phones, tablets and Android TV. The universal APK covers
-             arm64-v8a and armeabi-v7a (32-bit ARM); there is no x86_64 build.</p>
+             arm64-v8a and armeabi-v7a (32-bit ARM); there is no x86_64 build (from 1.2.3, 64-bit Android supports on-device Photo AI; 32-bit hardware is not supported). Starting in 1.2.3, the direct-download universal APK can also install <code>.apk</code> packages saved in your connected cloud drives straight from Files — see <a href="#android-mirror-update">Updating the Android app from cloud-drive mirrors</a>.</p>
         </div>
 
         <p class="chip-note">iPhone, iPad, Apple TV, Vision Pro and Meta Quest install from their own stores —
@@ -178,48 +178,48 @@
              work: connecting clouds, mounting, cross-cloud copying, backup and WebDAV. Once it is installed, open
              <code>http://&lt;host-ip&gt;:19798</code> in a browser to reach the management interface. Step-by-step
              instructions are on the <a href="/en/help.html">help page</a>.</p>
-          <p class="release-line">Current release <span data-release-version>1.2.2</span> ·
+          <p class="release-line">Current release <span data-release-version>1.2.3</span> ·
              <a data-release-link href="https://github.com/cloud-fs/cloud-fs.github.io/releases/latest" rel="noopener">GitHub releases</a></p>
         </header>
 
         <h3>Windows</h3>
         <ul class="dl-grid">
-          <li><a class="dl-item" data-asset="win-x64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/CloudDrive2Setup-X64-1.2.2.exe">
+          <li><a class="dl-item" data-asset="win-x64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/CloudDrive2Setup-X64-1.2.3.exe">
             <i class="fa-brands fa-windows" aria-hidden="true"></i>
-            <span><b>Windows x64</b><span data-asset-name>CloudDrive2Setup-X64-1.2.2.exe</span></span>
+            <span><b>Windows x64</b><span data-asset-name>CloudDrive2Setup-X64-1.2.3.exe</span></span>
           </a></li>
-          <li><a class="dl-item" data-asset="win-arm64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/CloudDrive2Setup-Arm64-1.2.2.exe">
+          <li><a class="dl-item" data-asset="win-arm64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/CloudDrive2Setup-Arm64-1.2.3.exe">
             <i class="fa-brands fa-windows" aria-hidden="true"></i>
-            <span><b>Windows Arm64</b><span data-asset-name>CloudDrive2Setup-Arm64-1.2.2.exe</span></span>
+            <span><b>Windows Arm64</b><span data-asset-name>CloudDrive2Setup-Arm64-1.2.3.exe</span></span>
           </a></li>
         </ul>
 
         <h3>Linux</h3>
         <ul class="dl-grid">
-          <li><a class="dl-item" data-asset="linux-x64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive-2-linux-x86_64-1.2.2.tgz">
+          <li><a class="dl-item" data-asset="linux-x64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive-2-linux-x86_64-1.2.3.tgz">
             <i class="fa-brands fa-linux" aria-hidden="true"></i>
-            <span><b>Linux x86_64</b><span data-asset-name>clouddrive-2-linux-x86_64-1.2.2.tgz</span></span>
+            <span><b>Linux x86_64</b><span data-asset-name>clouddrive-2-linux-x86_64-1.2.3.tgz</span></span>
           </a></li>
-          <li><a class="dl-item" data-asset="linux-arm64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive-2-linux-aarch64-1.2.2.tgz">
+          <li><a class="dl-item" data-asset="linux-arm64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive-2-linux-aarch64-1.2.3.tgz">
             <i class="fa-brands fa-linux" aria-hidden="true"></i>
-            <span><b>Linux aarch64</b><span data-asset-name>clouddrive-2-linux-aarch64-1.2.2.tgz</span></span>
+            <span><b>Linux aarch64</b><span data-asset-name>clouddrive-2-linux-aarch64-1.2.3.tgz</span></span>
           </a></li>
-          <li><a class="dl-item" data-asset="linux-armv7" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive-2-linux-armv7-1.2.2.tgz">
+          <li><a class="dl-item" data-asset="linux-armv7" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive-2-linux-armv7-1.2.3.tgz">
             <i class="fa-brands fa-linux" aria-hidden="true"></i>
-            <span><b>Linux armv7</b><span data-asset-name>clouddrive-2-linux-armv7-1.2.2.tgz</span></span>
+            <span><b>Linux armv7</b><span data-asset-name>clouddrive-2-linux-armv7-1.2.3.tgz</span></span>
           </a></li>
         </ul>
 
         <h3>macOS</h3>
         <p>Mounting clouds as local disks needs <a href="https://macfuse.github.io/" rel="noopener">macFUSE</a> installed first, and its kernel extension approved afterwards — see <a href="/en/macfuse.html">letting macFUSE through</a>. You can also install through Homebrew — see the <a href="/en/help.html">help page</a>.</p>
         <ul class="dl-grid">
-          <li><a class="dl-item" data-asset="macos-x64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive-2-macos-x86_64-1.2.2.tgz">
+          <li><a class="dl-item" data-asset="macos-x64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive-2-macos-x86_64-1.2.3.tgz">
             <i class="fa-brands fa-apple" aria-hidden="true"></i>
-            <span><b>macOS Intel</b><span data-asset-name>clouddrive-2-macos-x86_64-1.2.2.tgz</span></span>
+            <span><b>macOS Intel</b><span data-asset-name>clouddrive-2-macos-x86_64-1.2.3.tgz</span></span>
           </a></li>
-          <li><a class="dl-item" data-asset="macos-arm64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive-2-macos-aarch64-1.2.2.tgz">
+          <li><a class="dl-item" data-asset="macos-arm64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive-2-macos-aarch64-1.2.3.tgz">
             <i class="fa-brands fa-apple" aria-hidden="true"></i>
-            <span><b>macOS Apple Silicon</b><span data-asset-name>clouddrive-2-macos-aarch64-1.2.2.tgz</span></span>
+            <span><b>macOS Apple Silicon</b><span data-asset-name>clouddrive-2-macos-aarch64-1.2.3.tgz</span></span>
           </a></li>
         </ul>
 
@@ -229,34 +229,34 @@
            player is a different package, in the <a href="#app">section above</a>. Local mounting on a phone
            requires root; browsing, playback, backup and WebDAV do not.</p>
         <ul class="dl-grid">
-          <li><a class="dl-item" data-asset="android-apk" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive-2-android-universal-1.2.2-238.apk">
+          <li><a class="dl-item" data-asset="android-apk" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive-2-android-universal-1.2.3-239.apk">
             <i class="fa-brands fa-android" aria-hidden="true"></i>
-            <span><b>Android APK (universal)</b><span data-asset-name>clouddrive-2-android-universal-1.2.2-238.apk</span></span>
+            <span><b>Android APK (universal)</b><span data-asset-name>clouddrive-2-android-universal-1.2.3-239.apk</span></span>
           </a></li>
-          <li><a class="dl-item" data-asset="android-arm64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive-2-android-aarch64-1.2.2.tgz">
+          <li><a class="dl-item" data-asset="android-arm64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive-2-android-aarch64-1.2.3.tgz">
             <i class="fa-brands fa-android" aria-hidden="true"></i>
-            <span><b>Android aarch64</b><span data-asset-name>clouddrive-2-android-aarch64-1.2.2.tgz</span></span>
+            <span><b>Android aarch64</b><span data-asset-name>clouddrive-2-android-aarch64-1.2.3.tgz</span></span>
           </a></li>
-          <li><a class="dl-item" data-asset="android-x64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive-2-android-x86_64-1.2.2.tgz">
+          <li><a class="dl-item" data-asset="android-x64" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive-2-android-x86_64-1.2.3.tgz">
             <i class="fa-brands fa-android" aria-hidden="true"></i>
-            <span><b>Android x86_64</b><span data-asset-name>clouddrive-2-android-x86_64-1.2.2.tgz</span></span>
+            <span><b>Android x86_64</b><span data-asset-name>clouddrive-2-android-x86_64-1.2.3.tgz</span></span>
           </a></li>
-          <li><a class="dl-item" data-asset="android-armv7" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive-2-android-armv7-1.2.2.tgz">
+          <li><a class="dl-item" data-asset="android-armv7" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive-2-android-armv7-1.2.3.tgz">
             <i class="fa-brands fa-android" aria-hidden="true"></i>
-            <span><b>Android armv7</b><span data-asset-name>clouddrive-2-android-armv7-1.2.2.tgz</span></span>
+            <span><b>Android armv7</b><span data-asset-name>clouddrive-2-android-armv7-1.2.3.tgz</span></span>
           </a></li>
         </ul>
 
         <h3>fnOS</h3>
         <p>The listing in the official fnOS app centre is still under review. For now, download the fpk package for your architecture and install it manually.</p>
         <ul class="dl-grid">
-          <li><a class="dl-item" data-asset="fnos-x86" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive2_1.2.2_x86.fpk">
+          <li><a class="dl-item" data-asset="fnos-x86" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive2_1.2.3_x86.fpk">
             <i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
-            <span><b>fnOS x86_64</b><span data-asset-name>clouddrive2_1.2.2_x86.fpk</span></span>
+            <span><b>fnOS x86_64</b><span data-asset-name>clouddrive2_1.2.3_x86.fpk</span></span>
           </a></li>
-          <li><a class="dl-item" data-asset="fnos-arm" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.2/clouddrive2_1.2.2_arm.fpk">
+          <li><a class="dl-item" data-asset="fnos-arm" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v1.2.3/clouddrive2_1.2.3_arm.fpk">
             <i class="fa-solid fa-hard-drive" aria-hidden="true"></i>
-            <span><b>fnOS aarch64</b><span data-asset-name>clouddrive2_1.2.2_arm.fpk</span></span>
+            <span><b>fnOS aarch64</b><span data-asset-name>clouddrive2_1.2.3_arm.fpk</span></span>
           </a></li>
         </ul>
       </div>
@@ -273,9 +273,9 @@
 
         <h3>The app</h3>
         <ul class="dl-grid">
-          <li><a class="dl-item" href="https://115cdn.com/s/swlln6q3zde?password=mbf2&amp;" rel="noopener">
+          <li><a class="dl-item" href="https://115cdn.com/s/swll4gp3zde?password=o072&amp;" rel="noopener">
             <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
-            <span><b>115</b><span>Access code mbf2</span></span>
+            <span><b>115</b><span>Access code o072</span></span>
           </a></li>
           <li><a class="dl-item" href="https://1819999602.share.123pan.cn/123pan/adWkjv-TABZh" rel="noopener">
             <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
@@ -295,11 +295,23 @@
           </a></li>
         </ul>
 
+        <div class="note" id="android-mirror-update">
+          <span class="note-title">Updating the Android app from cloud-drive mirrors (1.2.3+)</span>
+          <p>Starting in <strong>1.2.3</strong>, the <strong>direct-download Android universal APK</strong> (not the Google Play build) can download and install <code>.apk</code> files directly from your connected cloud storage. When GitHub is slow or unreachable in future updates, you can upgrade using the cloud-drive mirrors above:</p>
+          <ol>
+            <li>Open any mirror above that carries the Android APK (115, 123 Pan, Baidu Pan, or Tianyi Cloud — Aliyun Drive carries Windows builds only) on your phone or computer and save the new <code>CloudDrive2-&lt;version&gt;-&lt;build&gt;-android.apk</code> into a cloud drive connected in CloudDrive2.</li>
+            <li>Open CloudDrive2 (direct-download universal APK 1.2.3+) on your Android phone, tablet, or Android TV, go to <strong>Files</strong>, and open the folder holding that <code>.apk</code>.</li>
+            <li>Tap the <code>.apk</code> file (or open its menu / file info and select <strong>Install APK</strong>), review the confirmation dialog, and tap <strong>Install</strong>.</li>
+            <li>The first time you do this, tap <strong>Open Settings</strong> when prompted to allow CloudDrive2 to install unknown apps and return — CloudDrive2 resumes downloading the APK to temporary cache and launches Android’s package installer to upgrade in place while keeping your accounts and settings.</li>
+          </ol>
+          <p class="chip-note">Note: Google Play builds do not include in-app APK installation and continue updating through Google Play.</p>
+        </div>
+
         <h3>The core service</h3>
         <ul class="dl-grid">
-          <li><a class="dl-item" href="https://115cdn.com/s/swlln663zde?password=w471&amp;" rel="noopener">
+          <li><a class="dl-item" href="https://115cdn.com/s/swll4mz3zde?password=naa2&amp;" rel="noopener">
             <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
-            <span><b>115</b><span>Access code w471</span></span>
+            <span><b>115</b><span>Access code naa2</span></span>
           </a></li>
           <li><a class="dl-item" href="https://www.123pan.com/s/adWkjv-nxz0h.html" rel="noopener">
             <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
@@ -422,6 +434,22 @@
           <p>Release notes for the core service and the web interface, newest first. Older releases are on the GitHub releases page.</p>
         </header>
       <details class="acc" open>
+        <summary>1.2.3(Web3.2.3)</summary>
+        <div class="acc-body">
+        <ol>
+        <li><strong>Added Media Deletion from Media Library and Storage.</strong> Delete movies, TV series (including individual seasons and episodes), music albums, books, and photos directly from library grids, filtered grids, search results, actor filmography, detail views, and photo viewers (behind parental lock when enabled), with single-item and multi-select batch deletion. Before deleting, a two-phase preview and confirmation dialog lists the exact folders and files to be removed, including associated NFO files, artwork, subtitles, extras, and RAW/Live Photo/XMP pairs; cloud drives with trash support move files to trash, while local, SMB, and S3 storage delete permanently. Exclusive enclosing folders are removed directly to reduce storage API calls, and multi-version titles keep remaining versions when deleting the selected version</li>
+        <li><strong>Added independent Primary &amp; Secondary Subtitle Styles and fixed bottom overlap (#794).</strong> Web UI (3.2.3) adds independent text color, opacity, bold, outline, outline color, and shadow customization for Primary and Secondary subtitle tracks, and fixes bottom secondary subtitles overlapping primary subtitles across cue gaps and multi-line soft wrapping</li>
+        <li><strong>Added SDR tone-mapping for HDR and Dolby Vision video thumbnails (#796).</strong> Gallery thumbnails and photo-library video previews in the Web UI tone-map HDR10, HLG, and Dolby Vision (including Profile 5) video frames to accurate SDR color with orientation preserved</li>
+        <li><strong>Aligned Photo Viewer video previous/next navigation parity.</strong> When viewing home videos inside the Web Photo Library viewer, mouse wheel scrolling, pointer drag swiping, and Left/Right arrow keys switch cleanly to the previous or next photo or video</li>
+        <li><strong>Improved Media Server client compatibility, season-pack scanning, and AI subtitle queues.</strong> Improved compatibility with official Emby apps and native Jellyfin 10.11.x clients (connection probes, form requests, recommendations, mixed-library subviews, and episode filtering) and accelerated Latest Episode queries on large libraries; single-video folders named as season packs (such as <code>Season 1</code> / <code>S01</code>) now classify as TV series with automatic sibling season-pack rebuild and sync; background AI subtitle jobs wait up to 60 minutes on server-requested HTTP 429 cooldowns while showing remaining time, fail immediately on hard quota or auth errors, and Clear Completed keeps waiting and non-completed jobs</li>
+        <li><strong>Security updates</strong></li>
+        </ol>
+        <p><strong>Notes:</strong> for help and guides see <a href="/en/help.html">Help</a>; for Media Library &amp; Media Deletion see <a href="/en/media-library.html#delete-media">Media Library</a>; for Media Server setup see <a href="/en/media-server.html">Media Server</a>; for the web player guide see <a href="/en/web-player.html">Web Player</a>; for AI subtitles see <a href="/en/ai-translation.html">AI Subtitles</a>.</p>
+        <p><strong>Known issue (present in 1.1.0, not yet fixed):</strong> in a one-way backup with both <strong>Sync deletions from the destination</strong> enabled and the delete rule set to <strong>Move to the history folder</strong>, the <code>.clfs_history</code> folder in the destination is itself treated as surplus and moved into the history folder again, nesting one level deeper on every scan. Please do not use these two options together until this is fixed.</p>
+          <p><a class="arrow-link" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/tag/v1.2.3" rel="noopener">View this release on GitHub</a></p>
+        </div>
+      </details>
+      <details class="acc">
         <summary>1.2.2(Web3.2.2)</summary>
         <div class="acc-body">
         <ol>

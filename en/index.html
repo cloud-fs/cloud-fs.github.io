@@ -71,9 +71,9 @@
         <div>
           <p class="eyebrow">Multi-cloud · Media · Every platform</p>
           <h1>All your clouds. One app. Every screen.</h1>
-          <p class="release-line"><strong>New in 1.2.2:</strong> <a href="/en/media-library.html#photos">Photo Library</a>, <a href="/en/media-library.html#music-playlists">Music Playlists</a>, <a href="/en/web-player.html#video">Dual Subtitles &amp; HDR Subtitles toggle</a>, Chinese Pinyin-initial search, and <a href="/en/features.html#http3">HTTP/3</a> support, building on the 1.2.0 media server and web player.</p>
+          <p class="release-line"><strong>New in 1.2.3 &amp; recent releases:</strong> on-device <a href="/en/media-library.html#photos">Photo AI</a> on Apple and 64-bit Android, <a href="/en/media-library.html#delete-media">Media Deletion</a> across all libraries, independent <a href="/en/web-player.html#video">Primary &amp; Secondary subtitle styles</a>, SDR tone-mapped HDR/DV thumbnails, and Android universal APK <a href="/en/download.html#android-mirror-update">mirror updates from cloud storage</a> — building on 1.2.2 HTTP/3, Music Playlists, and Photo Library.</p>
           <p class="hero-lede">
-            Manage and mount your cloud drives, and play on phones, computers, TVs and headsets. Building on the 1.2.0 media server and independent web player, 1.2.2 adds Photo Library, HTTP/3 (QUIC) high-speed transport, Music Playlists, cross-platform Dual Subtitles and HDR Subtitles control, Chinese Pinyin-initial search, an Apple Intelligence on-device subtitle translation option on iPhone, iPad and Mac, client-side local AI subtitle translation syncing back to your media server, and per-library pause/resume with live sidebar progress.
+            Manage and mount your cloud drives, and play on phones, computers, TVs and headsets. Version 1.2.3 expands local on-device Photo AI to Apple platforms and 64-bit Android, adds two-phase previewed Media Deletion, independent Primary and Secondary subtitle style controls, SDR tone-mapped HDR and Dolby Vision video thumbnails, and direct APK installation from cloud storage on the Android universal APK — building on 1.2.2 Photo Library, HTTP/3 (QUIC) and Music Playlists, and the 1.2.0 Media Server and independent Web Player.
           </p>
           <div class="btn-row">
             <a class="btn btn-primary" href="/en/download.html">Download CloudDrive2</a>
@@ -127,9 +127,9 @@
     <section class="band band-dark" id="new" aria-labelledby="new-h">
       <div class="container">
         <header class="band-head">
-          <p class="pill"><i class="fa-solid fa-star" aria-hidden="true"></i>1.2.2 · New</p>
-          <h2 id="new-h">1.2.2 and recent updates</h2>
-          <p>Version 1.2.2 adds Photo Library (photos and optional home videos), HTTP/3 (QUIC) high-speed transport, Music Playlists, Dual Subtitles and HDR Subtitles control, Chinese Pinyin-initial search, Apple Intelligence on-device subtitle translation on iPhone, iPad and Mac, client-side local AI subtitle translation with media-server sync, and per-library background pause/resume with live sidebar progress — alongside the 1.2.0 media server, independent web player, server-side background AI subtitles and Dolby Vision Profile 7 FEL output. For changes in each core release, see the <a href="/en/download.html#changelog">release notes</a>.</p>
+          <p class="pill"><i class="fa-solid fa-star" aria-hidden="true"></i>1.2.3 · New</p>
+          <h2 id="new-h">1.2.3 and recent updates</h2>
+          <p>Version 1.2.3 enables on-device Photo AI across Apple and 64-bit Android devices, adds Media Deletion (with storage preview and multi-version protection), independent Primary and Secondary subtitle styles with bottom-overlap fixes, SDR tone-mapped HDR/DV thumbnails, Photo Viewer video prev/next parity, Android direct APK installs from <a href="/en/download.html#android-mirror-update">cloud-drive mirrors</a>, consolidated Media Server settings and Server cache controls, and improved Emby/Jellyfin compatibility and season-pack scanning. For full core release notes, see the <a href="/en/download.html#changelog">changelog</a>.</p>
         </header>
         <div class="note">
           <span class="note-title">New in 1.2.0: media server and web player</span>
@@ -138,9 +138,9 @@
         <ul class="card-grid">
           <li><a class="card" href="/en/media-library.html#photos">
             <i class="fa-solid fa-images card-icon" aria-hidden="true"></i>
-            <h3>Photo library</h3>
-            <p>Organize photos and optional home videos in cloud and local folders, supporting 18 standard image formats, 29 camera RAW formats, RAW+JPG pairing (preferring paired JPG for full-res viewing and download) and Live Photos. Browse by timeline, clustered map (Show on Map zooms directly to the pin), sortable/filterable People view (by count, Chinese Pinyin name or recently modified), folders and multi-select EXIF filters, with inline home video playback, a per-library “Show faces by default” toggle and local AI detection after downloading models in settings (currently available on the Core media server and Windows app, coming to Android and Apple apps in the next version; does not work on 32-bit devices).</p>
-            <p class="card-foot">1.2.2 · Apps and media server · App Pro feature</p>
+            <h3>Photo library &amp; on-device Photo AI</h3>
+            <p>Organize photos and optional home videos in cloud and local folders, supporting 18 standard image formats, 29 camera RAW formats, RAW+JPG pairing and Live Photos. Browse by timeline, clustered map, sortable/filterable People view, folders and multi-select EXIF filters, with inline home video playback and prev/next navigation parity across phones, tablets, desktops and TV/VR viewers; local AI face clustering and object detection run offline after downloading models under Settings → Media Libraries → Identification (supported on Core media servers, Windows, Apple platforms, and 64-bit Android / Meta Quest; does not work on 32-bit devices).</p>
+            <p class="card-foot">1.2.2 – 1.2.3 · Apps and media server · App Pro feature</p>
           </a></li>
           <li><a class="card" href="/en/features.html#http3">
             <i class="fa-solid fa-bolt card-icon" aria-hidden="true"></i>
@@ -156,9 +156,9 @@
           </a></li>
           <li><a class="card" href="/en/web-player.html#compare">
             <i class="fa-solid fa-closed-captioning card-icon" aria-hidden="true"></i>
-            <h3>Dual Subtitles &amp; HDR Subtitles toggle</h3>
-            <p>Display simultaneous Primary and Secondary subtitle tracks (SRT/WebVTT, ASS/SSA, and Blu-ray PGS / disc subtitles) across Web, Apple, Android, Meta Quest and Windows with one-tap swap, per-track timing offsets and Top or stacked Bottom layout. Apple, Android and Windows also add a global and in-player HDR Subtitles toggle so subtitles stay at comfortable SDR brightness over HDR/Dolby Vision video.</p>
-            <p class="card-foot">1.2.2 · Every platform player</p>
+            <h3>Dual Subtitles &amp; custom subtitle styles</h3>
+            <p>Display simultaneous Primary and Secondary subtitle tracks (SRT/WebVTT, ASS/SSA, and Blu-ray PGS / disc subtitles) across Web, Apple, Android, Meta Quest and Windows with one-tap swap, per-track timing offsets, and independent color, opacity, bold, outline, outline color and shadow styling (with bottom-overlap and Windows white-shadow fixes); Apple, Android and Windows also support the HDR Subtitles toggle and preserved fullscreen Windows HDR.</p>
+            <p class="card-foot">1.2.2 – 1.2.3 · Every platform player</p>
           </a></li>
           <li><a class="card" href="/en/media-server.html">
             <i class="fa-solid fa-server card-icon" aria-hidden="true"></i>
@@ -180,15 +180,15 @@
           </a></li>
           <li><a class="card" href="/en/media-library.html">
             <i class="fa-solid fa-photo-film card-icon" aria-hidden="true"></i>
-            <h3>Media library</h3>
-            <p>Choose folders in your cloud storage to organize six library types — movies, shows, mixed, music, books and photos — with Chinese Pinyin-initial search (e.g., SZSS for 双子杀手), collections and multi-version season switching (sharing episode progress), overlapping folders across compatible libraries, instant-apply filters, per-library pause/resume and live sidebar progress, with no Emby, Jellyfin or Plex server to set up.</p>
-            <p class="card-foot">1.2.0 – 1.2.2 · App Pro</p>
+            <h3>Media library &amp; Media Deletion</h3>
+            <p>Organize six library types from your cloud folders with Chinese Pinyin-initial search, collections and multi-version season switching (including single-video season packs and sibling season-pack sync), overlapping compatible folders and per-library pause/resume; 1.2.3 adds single and batch Media Deletion with storage preview and single-version preservation, plus consolidated Settings → Media → Media Server linking and remote Server cache controls.</p>
+            <p class="card-foot">1.2.0 – 1.2.3 · App Pro</p>
           </a></li>
-          <li><a class="card" href="/en/apps/">
+          <li><a class="card" href="/en/download.html#android-mirror-update">
             <i class="fa-solid fa-film card-icon" aria-hidden="true"></i>
-            <h3>Cross-platform playback &amp; device highlights</h3>
-            <p>Dolby Vision Profile 7 FEL composition, pure-black active-area border masking, and faster high-bitrate UHD, DV and Blu-ray ISO startup &amp; seeking; Apple TV adds Top Shelf, exact 59.94 Hz DV and 7.1.4 Atmos, iPhone adds a dedicated PiP button with background continuity, Android DAPs get internal DAC output and native PCM up to 768 kHz, and Windows adds file-browser NFO Movie Info and up to 480 Hz matching.</p>
-            <p class="card-foot">1.2.0 – 1.2.2 · Native apps</p>
+            <h3>Playback upgrades &amp; Android mirror updates</h3>
+            <p>SDR tone-mapping for HDR and Dolby Vision video thumbnails across every platform; Apple speeds up high-track-count remux playback/thumbnails, Apple TV adds Top Shelf and exact 59.94 Hz DV, Android DAPs add iBasso native DSD hardware output and VC-1 playback support, and the direct-download Android universal APK (1.2.3+) installs <code>.apk</code> updates straight from cloud-drive mirrors.</p>
+            <p class="card-foot">1.2.0 – 1.2.3 · Native apps</p>
           </a></li>
         </ul>
       </div>

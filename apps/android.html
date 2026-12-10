@@ -95,19 +95,21 @@
     <section class="band band-alt" id="new-120" aria-labelledby="new-120-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">1.2.2 · 1.2.0</p>
-          <h2 id="new-120-h">1.2.2 与 1.2.0 的新增功能</h2>
-          <p>1.2.2 新增相册媒体库、音乐播放列表、全平台双字幕与 HDR 字幕开关、Hi-Res 播放器内置 DAC 直通与超 192 kHz 原生 PCM、中文拼音首字母搜索与 Android TV 快搜键盘、HTTP/3（QUIC）支持，以及按媒体库暂停后台处理与侧边栏实时进度；同时列出 1.2.0 的核心升级。媒体服务器基础功能需要 1.2.0 及以上，1.2.2 新增功能需要应用与服务器均升级到 1.2.2 及以上。<a href="/download.html">前往下载</a>。</p>
+          <p class="eyebrow">1.2.3 · 1.2.2 · 1.2.0</p>
+          <h2 id="new-120-h">1.2.3 与近期新增功能</h2>
+          <p>1.2.3 在 64 位 Android 上启用本机离线相册 AI 识别，新增带存储预览的媒体删除功能、主/副双字幕独立样式与底部防重叠修复、HDR 与杜比视界视频缩略图 SDR 色调映射、直接下载通用 APK 从云盘安装 APK、iBasso 内置 DAC 原生 DSD 与 VC-1 视频播放适配，以及媒体设置整合与服务器缓存管理；同时列出 1.2.2 与 1.2.0 的核心升级。媒体服务器基础功能需要 1.2.0 及以上，新功能需应用与服务端同步升级。<a href="/download.html">前往下载</a>。</p>
         </header>
         <ul class="card-grid card-grid-2">
-          <li><a class="card" href="/media-library.html#photos"><h3>相册媒体库（1.2.2 起）</h3><p>支持 18 种常见图片、29 种相机 RAW、RAW+JPG 配对（全分辨率查看与下载优先配对 JPG）、实况照片与可选家庭视频，提供时间轴、聚类地图（详情点击小地图直达定位）、支持排序与筛选的人物与物体视图（本地相册 AI 目前在核心媒体服务器与 Windows 应用上可用，本机识别将在下一版本提供，不支持 32 位设备）、多选 EXIF 筛选和文件夹视图，支持手机/平板与 Android TV 查看器内直接播放家庭视频并可按相册设置默认显示人脸框。</p></a></li>
+          <li><a class="card" href="/media-library.html#photos"><h3>相册媒体库与 64 位本机 AI（1.2.2 – 1.2.3）</h3><p>支持 18 种常见图片、29 种相机 RAW、RAW+JPG 配对（全分辨率查看与下载优先配对 JPG）、实况照片与可选家庭视频，提供时间轴、聚类地图（详情点击小地图直达定位）、人物与物体视图、多选 EXIF 筛选和文件夹视图，支持查看器内直接播放家庭视频并可与照片一样左右/按键切换上一项与下一项。1.2.3 起在 64 位 Android 设备上可在「设置 → 媒体库 → 识别」下载本地模型离线运行人脸聚类与物体识别（不支持 32 位设备）。</p></a></li>
+          <li><a class="card" href="/download.html#android-mirror-update"><h3>从云盘安装 APK 与网盘镜像更新（1.2.3 起）</h3><p>直接下载的通用 APK 版（非 Google Play 版）支持在「文件」中直接点击云盘里的 <code>.apk</code> 安装包，确认安全提示后自动下载并调起系统安装程序（适配手机、平板与 Android TV）。后续版本若不便从 GitHub 下载，可将新版 APK 转存到云盘后直接更新。</p></a></li>
+          <li><a class="card" href="/media-library.html#delete-media"><h3>媒体删除与双字幕样式（1.2.3 起）</h3><p>支持从媒体库网格、筛选列表、搜索结果、人物页、详情页与查看器删除条目或批量删除，删除前预览列出文件夹与配套附属文件，支持回收站并可只删当前版本；主/副双字幕支持分别设置文字颜色、透明度、加粗、描边与阴影并修复底部重叠；HDR 与杜比视界缩略图统一色调映射为标准 SDR 色彩。</p></a></li>
           <li><a class="card" href="/media-library.html#music-playlists"><h3>音乐播放列表（1.2.2 起）</h3><p>内置「喜欢的歌曲」、跨音乐库同步的自定义播放列表与外部 .m3u / .m3u8 播放列表，带四宫格封面拼图、单曲缩略图、队列另存为播放列表，以及继续收听和历史同步。</p></a></li>
           <li><a class="card" href="/features.html#http3"><h3>HTTP/3（QUIC）支持（1.2.2 起）</h3><p>连接 1.2.2+ 媒体服务器、远程 CloudDrive 或已开启 HTTP/3 的反向代理时自动协商 HTTP/3，UDP 不可用或中断时自动回退 TCP；在应用中开启 HTTPS 媒体服务器时，29799/UDP 同步提供 HTTP/3。</p></a></li>
-          <li><a class="card" href="/media-server.html"><h3>连接媒体服务器（1.2.0 起）</h3><p>由电脑或 NAS 统一扫描电影、剧集、混合、音乐、图书和相册（1.2.2 起）六种媒体库，应用通过配对连接，使用观看用户、收藏、播放列表和继续播放。也可以在应用中开启媒体服务器，提供本机整理的媒体库并管理观看用户与头像、媒体密码、快速连接和同端口 Emby 兼容接口。</p></a></li>
-          <li><a class="card" href="/media-library.html"><h3>媒体库浏览与管理</h3><p>1.2.2 起支持中文拼音首字母搜索（如输入 SZSS）、Android TV 侧边 A–Z / 0–9 遥控器快搜键盘、电影合集与分季多版本切换（跨版本共享单集进度）、同类型媒体库关联目录、实时筛选即时生效、按媒体库暂停或恢复后台处理并在侧边栏实时显示进度；音轨和双字幕选择随标题同步。</p></a></li>
-          <li><a class="card" href="/ai-translation.html#server-background"><h3>后台 AI 字幕与本地回传</h3><p>为影片、单集或整季提交字幕生成与翻译任务，在「任务 → AI 字幕」中切换查看本机与媒体服务器队列、耗时、暂停、继续及调整等待顺序；1.2.2 起连接媒体服务器时也可选「在本设备翻译」（服务器未开启 AI 字幕时直接走本机）并自动回传服务器。</p></a></li>
-          <li><div class="card"><h3>播放器、Hi-Res DAC 与双字幕</h3><p>大幅加快高码率 UHD、杜比视界与蓝光 ISO 的起播定位速度，优化杜比视界 P5 / P7（FEL）/ P8 / P8.4 逐场景 RPU 动态元数据与边框纯黑掩蔽；新增主/副双字幕同屏（SRT/ASS/PGS 及原盘菜单字幕、电视方向键一键互换、独立偏移）与「HDR 字幕」开关；为 Hi-Res 播放器提供内置 DAC 直通与最高 768 kHz 原生 PCM 输出，修复高码率 USB DSD 卡顿、768 kHz WAV 及多声道 Atmos/DFF 播放并全面优化全面屏状态栏安全区与 TV 返回焦点。</p></div></li>
-          <li><a class="card" href="/accessibility.html"><h3>无障碍操作</h3><p>改进媒体标题、筛选和播放控件的键盘与读屏操作；如遇到操作障碍，欢迎反馈设备、系统版本和读屏软件。</p></a></li>
+          <li><a class="card" href="/media-server.html"><h3>连接与提供媒体服务器（1.2.0 – 1.2.3）</h3><p>在「设置 → 媒体 → 媒体服务器」中统一管理连接或开放本机媒体库，查看「服务器缓存」并清理图片缓存（保留待同步进度）；支持观看用户与头像、媒体密码、快速连接，以及提升后的官方 Emby 与原生 Jellyfin 客户端兼容性。</p></a></li>
+          <li><a class="card" href="/media-library.html"><h3>媒体库浏览与管理</h3><p>支持中文拼音首字母搜索（如输入 SZSS）、Android TV 侧边 A–Z / 0–9 遥控器快搜键盘、电影合集与分季多版本切换（跨版本共享单集进度）、同类型媒体库关联目录、单视频分季目录识别与联动同步、按媒体库暂停后台处理与实时进度；修复 TV 设置详情页按左键返回分类栏。</p></a></li>
+          <li><a class="card" href="/ai-translation.html#server-background"><h3>后台 AI 字幕与本地回传</h3><p>在「任务 → AI 字幕」中切换查看本机与媒体服务器队列、耗时、暂停/继续、剩余限流等待时间，清除已完成时保留未完成任务；连接媒体服务器时可选「在本设备翻译」并自动回传服务器。</p></a></li>
+          <li><div class="card"><h3>播放器、Hi-Res DAC 与双字幕</h3><p>加快高码率 UHD、杜比视界与蓝光 ISO 起播定位速度，改善 VC-1 视频播放适配并修复从 ExoPlayer 切换至 FFmpeg 播放器时续播进度丢失的问题；新增主/副双字幕同屏（SRT/ASS/PGS 及原盘菜单字幕、电视方向键一键互换、独立偏移与独立样式）与「HDR 字幕」开关；为 Hi-Res 播放器提供内置 DAC 直通（含 iBasso 原生 DSD 硬件输出与一键诊断导出）、最高 768 kHz 原生 PCM 及稳固的息屏 USB DoP/DSD 输出。</p></div></li>
+          <li><a class="card" href="/accessibility.html"><h3>无障碍操作</h3><p>改进媒体标题、筛选、APK 安装确认弹窗与播放控件的键盘与读屏操作；如遇到操作障碍，欢迎反馈设备、系统版本和读屏软件。</p></a></li>
         </ul>
         <p class="note">低端电视盒子和部分较老的 ARM32 设备，即使使用 Whisper Base 仍可能很慢，Base 模型识别准确率也较低。强烈建议这些设备使用外部语音识别 API。</p>
         <p class="chip-note">连接服务器需要 App Pro；向其他设备提供本机媒体库需要 App Pro 和支持媒体服务器的核心会员（月费、年费或完整版终身会员，轻享终身会员不含）。提供服务的设备需要保持运行，后台持续运行能力取决于操作系统。 <a href="/pricing.html#media-server-h">会员要求</a></p>
@@ -260,7 +262,7 @@
           <li><div class="card">
             <i class="fa-solid fa-tags card-icon" aria-hidden="true"></i>
             <h3>自动识别</h3>
-            <p>文件夹里已有的 NFO 和图片优先使用，缺少的信息从 TMDB、Bangumi、MusicBrainz 和 Open Library 获取；相册媒体库自动读取 EXIF 与 GPS；本地相册 AI 人物与物体识别目前在核心媒体服务器与 Windows 应用上可用，Android 与 Apple 应用的本机识别将在下一版本提供（不支持 32 位设备）。不能确定的影片列在「待确认」中，也可以手动选择。</p>
+            <p>文件夹里已有的 NFO 和图片优先使用，缺少的信息从 TMDB、Bangumi、MusicBrainz 和 Open Library 获取；相册媒体库自动读取 EXIF 与 GPS；1.2.3 起，64 位 Android 设备可在「设置 → 媒体库 → 识别」中下载本地模型直接在设备端运行相册人物与物体识别（32 位设备不支持本机识别，但可正常浏览由核心媒体服务器或电脑识别的结果）。不能确定的影片列在「待确认」中，也可以手动选择。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-rotate card-icon" aria-hidden="true"></i>
