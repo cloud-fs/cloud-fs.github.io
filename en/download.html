@@ -129,13 +129,13 @@
             <i class="fa-brands fa-apple" aria-hidden="true"></i>
             <span><b>macOS Intel</b><span>CloudDrive2-1.2.3-30-macos-x64.dmg</span></span>
           </a></li>
-          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.3-30/CloudDrive2-1.2.3-1-windows-x64.exe">
+          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.3-30/CloudDrive2-1.2.3-2-windows-x64.exe">
             <i class="fa-brands fa-windows" aria-hidden="true"></i>
-            <span><b>Windows x64</b><span>CloudDrive2-1.2.3-1-windows-x64.exe</span></span>
+            <span><b>Windows x64</b><span>CloudDrive2-1.2.3-2-windows-x64.exe</span></span>
           </a></li>
-          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.3-30/CloudDrive2-1.2.3-1-windows-arm64.exe">
+          <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.3-30/CloudDrive2-1.2.3-2-windows-arm64.exe">
             <i class="fa-brands fa-windows" aria-hidden="true"></i>
-            <span><b>Windows Arm64</b><span>CloudDrive2-1.2.3-1-windows-arm64.exe</span></span>
+            <span><b>Windows Arm64</b><span>CloudDrive2-1.2.3-2-windows-arm64.exe</span></span>
           </a></li>
           <li><a class="dl-item" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/download/app-v1.2.3-30/CloudDrive2-1.2.3-351-android.apk">
             <i class="fa-brands fa-android" aria-hidden="true"></i>
@@ -273,9 +273,9 @@
 
         <h3>The app</h3>
         <ul class="dl-grid">
-          <li><a class="dl-item" href="https://115cdn.com/s/swll4gp3zde?password=o072&amp;" rel="noopener">
+          <li><a class="dl-item" href="https://115cdn.com/s/swllveb3zde?password=e7b7&amp;" rel="noopener">
             <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
-            <span><b>115</b><span>Access code o072</span></span>
+            <span><b>115</b><span>Access code e7b7</span></span>
           </a></li>
           <li><a class="dl-item" href="https://1819999602.share.123pan.cn/123pan/adWkjv-TABZh" rel="noopener">
             <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
@@ -443,6 +443,7 @@
         <li><strong>Aligned Photo Viewer video previous/next navigation parity.</strong> When viewing home videos inside the Web Photo Library viewer, mouse wheel scrolling, pointer drag swiping, and Left/Right arrow keys switch cleanly to the previous or next photo or video</li>
         <li><strong>Improved Media Server client compatibility, season-pack scanning, and AI subtitle queues.</strong> Improved compatibility with official Emby apps and native Jellyfin 10.11.x clients (connection probes, form requests, recommendations, mixed-library subviews, and episode filtering) and accelerated Latest Episode queries on large libraries; single-video folders named as season packs (such as <code>Season 1</code> / <code>S01</code>) now classify as TV series with automatic sibling season-pack rebuild and sync; background AI subtitle jobs wait up to 60 minutes on server-requested HTTP 429 cooldowns while showing remaining time, fail immediately on hard quota or auth errors, and Clear Completed keeps waiting and non-completed jobs</li>
         <li><strong>Security updates</strong></li>
+        <li><strong>Windows Desktop (1.2.3.2) critical fixes:</strong> fixed player sub-panel dropdown flyouts becoming unclickable in fullscreen mode (#803), high-DPI DVD menu hover and click coordinates (#801), TV Series/Season Mark as Watched rollup and immediate episode checkmark refresh (#804), rebuilding pre-1.2.3 folded multi-version seasons on upgrade (#800), AI and secondary subtitle handling for multi-line wrapped replies, prompt newline flattening, sidecar blank-line normalization, and bottom-stacked height estimation (#799), a crash when opening Settings → Media Library due to collapsed Photo AI status controls, and unified chapter navigation icons (#797); shared media library and subtitle fixes will roll out to Core and other platforms in a later update</li>
         </ol>
         <p><strong>Notes:</strong> for help and guides see <a href="/en/help.html">Help</a>; for Media Library &amp; Media Deletion see <a href="/en/media-library.html#delete-media">Media Library</a>; for Media Server setup see <a href="/en/media-server.html">Media Server</a>; for the web player guide see <a href="/en/web-player.html">Web Player</a>; for AI subtitles see <a href="/en/ai-translation.html">AI Subtitles</a>.</p>
         <p><strong>Known issue (present in 1.1.0, not yet fixed):</strong> in a one-way backup with both <strong>Sync deletions from the destination</strong> enabled and the delete rule set to <strong>Move to the history folder</strong>, the <code>.clfs_history</code> folder in the destination is itself treated as surplus and moved into the history folder again, nesting one level deeper on every scan. Please do not use these two options together until this is fixed.</p>
@@ -460,6 +461,7 @@
         <li><strong>Updated Web UI (3.2.2) and player experience.</strong> Brings Photo Library, Music playlists, Dual Subtitles management, and Chinese Pinyin-initial search to the web interface; adds a software 2D canvas fallback when browser WebGL/GPU acceleration is unavailable, speeds up Blu-ray ISO resume seeking, hides unavailable Previous/Next buttons, prioritizes compact seek controls on narrow windows, and persists the Tasks auto-refresh interval across reloads</li>
         <li><strong>Improved Media Server, two-way sync, and core stability.</strong> Fixed NFO scanning stalls caused by cloud-deleted sidecar files with missing-file error backoff; fixed music search track starvation. Improved two-way sync reliability: detects cross-directory moves on local folders with hash verification to avoid duplicate transfers or deleting moved sources during concurrent moves/deletes, traverses deleted and recreated subdirectories during incremental passes, and defers parent-folder deletion while child operations settle on eventually consistent cloud providers (such as 115) without raising false modified-vs-deleted conflicts. Excluded external sidecar subtitles from embedded media-info summaries; prevented filename digits from triggering false rate-limit pauses, endless phantom scans on completed libraries, repeated retries on missing Emby posters, and sustained high CPU usage during background scans</li>
         <li><strong>Security updates</strong></li>
+        <li><strong>Windows Desktop (1.2.3.2) critical fixes:</strong> fixed player sub-panel dropdown flyouts becoming unclickable in fullscreen mode (#803), high-DPI DVD menu hover and click coordinates (#801), TV Series/Season Mark as Watched rollup and immediate episode checkmark refresh (#804), rebuilding pre-1.2.3 folded multi-version seasons on upgrade (#800), AI and secondary subtitle handling for multi-line wrapped replies, prompt newline flattening, sidecar blank-line normalization, and bottom-stacked height estimation (#799), a crash when opening Settings → Media Library due to collapsed Photo AI status controls, and unified chapter navigation icons (#797); shared media library and subtitle fixes will roll out to Core and other platforms in a later update</li>
         </ol>
         <p><strong>Notes:</strong> for help and guides see <a href="/en/help.html">Help</a>; for HTTP/3 (QUIC) details see <a href="/en/features.html#http3">Core features</a>; for Media Library (Photos &amp; Music Playlists) see <a href="/en/media-library.html">Media Library</a>; for Media Server setup see <a href="/en/media-server.html">Media Server</a>; for the web player guide see <a href="/en/web-player.html">Web Player</a>.</p>
         <p><strong>Known issue (present in 1.1.0, not yet fixed):</strong> in a one-way backup with both <strong>Sync deletions from the destination</strong> enabled and the delete rule set to <strong>Move to the history folder</strong>, the <code>.clfs_history</code> folder in the destination is itself treated as surplus and moved into the history folder again, nesting one level deeper on every scan. Please do not use these two options together until this is fixed.</p>
@@ -565,6 +567,7 @@
         <li><strong>Fixed: overwriting an existing file on Baidu left both the old file and a copy with a timestamp in its name (#593).</strong> Copies made before this fix need to be deleted by hand</li>
         <li><strong>Fixed: a Webhook configuration with errors.</strong> A configuration with errors is no longer saved, and the existing Webhook keeps working</li>
         <li><strong>Security updates</strong></li>
+        <li><strong>Windows Desktop (1.2.3.2) critical fixes:</strong> fixed player sub-panel dropdown flyouts becoming unclickable in fullscreen mode (#803), high-DPI DVD menu hover and click coordinates (#801), TV Series/Season Mark as Watched rollup and immediate episode checkmark refresh (#804), rebuilding pre-1.2.3 folded multi-version seasons on upgrade (#800), AI and secondary subtitle handling for multi-line wrapped replies, prompt newline flattening, sidecar blank-line normalization, and bottom-stacked height estimation (#799), a crash when opening Settings → Media Library due to collapsed Photo AI status controls, and unified chapter navigation icons (#797); shared media library and subtitle fixes will roll out to Core and other platforms in a later update</li>
         </ol>
         <p><strong>Known issue (already in 1.1.0, not fixed yet):</strong> in a one-way backup with <strong>Sync delete from destination</strong> on and the delete rule set to <strong>Move to history folder</strong>, the <code>.clfs_history</code> folder in the destination is itself treated as extra content and moved into the history folder again, one level deeper on every scan. Until it is fixed, do not use these two options together.</p>
           <p><a class="arrow-link" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/tag/v1.1.1" rel="noopener">View this release on GitHub</a></p>
