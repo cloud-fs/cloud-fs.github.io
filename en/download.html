@@ -61,6 +61,19 @@
           The same core, installed two ways: as the app on a phone, tablet, TV or headset,
           or as a background service on a computer, NAS or Docker host. Sign in with the same CloudDrive account.
         </p>
+        <div class="note" id="beta">
+          <span class="note-title">1.2.5-beta public beta (Real-Time GPU AI Video Enhancements)</span>
+          <p>Core 1.2.5-beta (Web 3.2.5-beta) and App 1.2.5-beta (Build 32 / Android 353 / Quest 50 / Windows 1.2.5.1) are open for public testing, built on 1.2.4 with the built-in real-time GPU <a href="/en/ai-video.html">AI Video Enhancement suite</a> (no separate model downloads needed); 1.2.4 stable downloads remain below.</p>
+          <ul>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/releases/tag/v1.2.5-beta" rel="noopener">GitHub: Core 1.2.5-beta (Web 3.2.5-beta)</a></li>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/releases/tag/app-v1.2.5-32" rel="noopener">GitHub: App 1.2.5-beta prerelease (Windows / macOS / Android)</a></li>
+            <li><a href="https://115cdn.com/s/swlquiw3zde?password=oea4&amp;" rel="noopener">115 Drive mirror: App 1.2.5-beta installers (access code oea4)</a></li>
+            <li><a href="https://testflight.apple.com/join/SzcsXXSp" rel="noopener">TestFlight: iPhone / iPad / Mac / Apple TV / Vision Pro</a></li>
+            <li><a href="https://play.google.com/apps/testing/com.clouddrive2.CloudDrive2" rel="noopener">Google Play: Android open testing</a></li>
+            <li><a href="https://www.meta.com/s/5ZFFQbENf" rel="noopener">Meta Quest: BETA channel</a></li>
+          </ul>
+          <p class="chip-note">As of December 16, 2026: GitHub prereleases (v1.2.5-beta &amp; app-v1.2.5-32), the 115 app mirror, Google Play open testing (353), and Meta Quest BETA (50, direct upgrade from 1.2.3) are published; Apple TestFlight 1.2.5 (32) across iOS/iPadOS, macOS, tvOS, and visionOS is awaiting Apple Beta App Review and opens automatically upon approval.</p>
+        </div>
         <ul class="chips">
           <li><a class="chip chip-cloud" href="#apps">App stores</a></li>
           <li><a class="chip chip-cloud" href="#app">Direct app downloads</a></li>
@@ -100,7 +113,7 @@
           <p>Our MIIT app ICP filing (京ICP备2021040687号-2A) has been approved and verified in App Store Connect, and the <strong>China mainland App Store listing is back live</strong> across all 175 territories (<a href="https://apps.apple.com/cn/app/id6760897168" rel="noopener">China mainland App Store page</a>). Version 1.2.4 (Build 31) across iOS, iPadOS, macOS, tvOS and visionOS has been submitted for Apple App Review while 1.2.3 remains live in the store; in the meantime, macOS users can install the notarised <a href="#app">1.2.4 direct-download dmg below</a>.</p>
           <p><strong>Why the Simplified Chinese App Store name changed to “臻云盘管理工具”</strong>: MIIT app ICP naming rules require a compliant Chinese app name rather than an English-only name like CloudDrive2, and App Store Connect strictly requires the Simplified Chinese (zh-Hans) App Store name to match China’s MIIT records verbatim before accepting an ICP filing number. Starting with 1.2.3, the Simplified Chinese App Store display name is 臻云盘管理工具, with CloudDrive2 kept in the subtitle (CloudDrive2·多云管理·影音播放·AI字幕) and search keywords so searching either name returns the same listing. It remains the same app (App ID: id6760897168) with the same icon, features, accounts and memberships, and existing installs update in place; outside Simplified Chinese storefronts, the App Store name remains CloudDrive2 - Cloud Manager.</p>
         </div>
-        <p class="chip-note">iPhone, iPad, Mac, Apple TV and Vision Pro are on the App Store (1.2.4 under Apple review, 1.2.3 live now), Google Play has published 1.2.4 Production for Android phones, tablets and Android TV — the buttons above install them; Meta Quest BETA moves directly to 1.2.5-beta. On a device
+        <p class="chip-note">iPhone, iPad, Mac, Apple TV and Vision Pro are on the App Store (1.2.4 under Apple review, 1.2.3 live now), Google Play has published 1.2.4 Production for Android phones, tablets and Android TV — the buttons above install them; Meta Quest BETA now ships 1.2.5-beta (50). On a device
            without Google Play, the <a href="#app">universal APK below</a> does the same job.</p>
         <p class="chip-note">What each platform can do, what it requires and what it looks like is on the
            <a href="/en/apps/">apps pages</a>.</p>
@@ -272,9 +285,13 @@
 
         <h3>The app</h3>
         <ul class="dl-grid">
+          <li><a class="dl-item" href="https://115cdn.com/s/swlquiw3zde?password=oea4&amp;" rel="noopener">
+            <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
+            <span><b>115 (1.2.5-beta)</b><span>Access code oea4</span></span>
+          </a></li>
           <li><a class="dl-item" href="https://115cdn.com/s/swlq2hh3zde?password=n506&amp;" rel="noopener">
             <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
-            <span><b>115</b><span>Access code n506</span></span>
+            <span><b>115 (1.2.4 stable)</b><span>Access code n506</span></span>
           </a></li>
           <li><a class="dl-item" href="https://1819999602.share.123pan.cn/123pan/adWkjv-TABZh" rel="noopener">
             <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
@@ -433,6 +450,24 @@
           <p>Release notes for the core service and the web interface, newest first. Older releases are on the GitHub releases page.</p>
         </header>
       <details class="acc" open>
+        <summary>1.2.5-beta(Web3.2.5-beta) (Public Beta)</summary>
+        <div class="acc-body">
+        <p><strong>Built on 1.2.4 (Web 3.2.4)</strong>; includes everything in 1.2.4 and introduces a built-in real-time GPU <strong>AI Video Enhancement suite</strong> across Web (3.2.5-beta) and native clients (no separate model downloads required; all enhancements default to Off except AI Neural Deinterlacing, and in-player changes save locally per video):</p>
+        <ol>
+        <li><strong>AI SDR-to-HDR (Web / Windows / Apple / Android / Quest VR).</strong> Real-time HDR expansion with <code>Off</code>, <code>Auto (Cinema)</code>, and <code>Vivid</code> presets, natural skin-tone protection, and highlight detail preservation (<code>Shift+H</code>), automatically bypassing native HDR10 / HLG / Dolby Vision streams; Web adds WebGPU 10-bit wide-gamut output with WebGL2 fallback and preserves AI SDR-to-HDR across subtitle switches; compatible Android TV devices support direct hardware Dolby Vision and HLG output paths.</li>
+        <li><strong>AI Super-Resolution (≤1080p Flat 2D → Up to 4K on Web / Windows / Apple / Android / Quest 2D).</strong> Four real-time presets — Detail 4K (Fast), FSRCNNX (Live-Action A), SPAN AI (Live-Action B), and Anime (2D ArtCNN) (<code>Shift+S</code>) — automatically bypassing &gt;1080p and native Dolby Vision content.</li>
+        <li><strong>VR Viewport 2× Super-Resolution (Apple Vision Pro &amp; Meta Quest VR).</strong> World-locked 2× viewport upscaling for VR180 / 360 / fisheye / EAC immersive videos with <code>Off</code>, <code>Auto</code>, <code>Spatial 2x</code>, and <code>AI Neural</code> presets and instant original view compare (pinch-and-hold on Vision Pro, left <code>X</code> button hold on Meta Quest).</li>
+        <li><strong>AI Frame Interpolation (Web / Windows / Apple / Android Phone &amp; TV).</strong> Real-time GPU motion smoothing (<code>Off</code>, <code>Smooth 2x</code> for 24→48 / 30→60 fps, <code>AI 60 fps</code>, and <code>AI 120 fps</code> on high-refresh displays) with scene-cut and moving-object block artifact protection, automatically bypassing high-fps and native Dolby Vision streams.</li>
+        <li><strong>AI Stream Restorer &amp; AI Neural Deinterlacing (Web / Windows / Apple / Android Phone &amp; TV).</strong> AI Stream Restorer (<code>Off</code>, <code>Auto AI Adaptive</code>, <code>Stream Clean</code>, <code>Heavy Restore</code>) performs content-aware deblocking, denoising, and debanding while preserving film grain and anime line-art (auto-bypasses native HDR / Dolby Vision); AI Neural Deinterlacing activates automatically on interlaced 480i/576i/1080i streams to remove combing while keeping static subtitles sharp, with zero GPU cost on progressive video.</li>
+        <li><strong>Unified AI Badge, Instant A/B &amp; Side-by-Side Split Compare.</strong> Unified <code>AI</code> header badge; hold the AI badge, use a two-finger touch hold, hold <code>B</code>, or use the Picture panel / TV remote toggle to view Original with all AI paused; toggle <strong>Side-by-Side Split</strong> (<code>Shift+B</code>: Left Original, Right AI Enhanced). Help panels across Web, Desktop, Touch, TV, and VR are updated accordingly.</li>
+        <li><strong>Meta Quest VR (1.2.5-beta Build 50) Direct Upgrade from 1.2.3:</strong> Because Quest VR skipped 1.2.4, upgrading directly from 1.2.3 (48) to 1.2.5-beta (50) also includes 1.2.4 fixes and upgrades — embedded subtitle seek fix, UHD Blu-ray interactive menu end-of-title timing &amp; 4K 59.94 fps stability, HTTP/3 (QUIC) WAN tuning, compressed library sync, LRU Server cache limits, faster Books loading, CUE/audio queue sync, Series watched rollup (#804), and AI subtitle wrap fixes (#799).</li>
+        <li><strong>Security updates.</strong></li>
+        </ol>
+        <p><strong>Notes:</strong> See the <a href="/en/ai-video.html">AI Video Enhancement guide</a>, <a href="/en/web-player.html">Web Player guide</a>, and <a href="/en/help.html">help page</a>.</p>
+          <p><a class="arrow-link" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/tag/v1.2.5-beta" rel="noopener">View Core 1.2.5-beta on GitHub</a> · <a class="arrow-link" href="https://github.com/cloud-fs/cloud-fs.github.io/releases/tag/app-v1.2.5-32" rel="noopener">View App 1.2.5-beta prerelease</a></p>
+        </div>
+      </details>
+      <details class="acc">
         <summary>1.2.4(Web3.2.4)</summary>
         <div class="acc-body">
         <ol>

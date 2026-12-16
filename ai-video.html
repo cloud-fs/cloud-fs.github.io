@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 视频画质增强 — CloudDrive2</title>
+  <meta name="description" content="CloudDrive2 1.2.5-beta 内置实时 GPU AI 视频画质增强：AI SDR 转 HDR、AI 超分辨率至 4K、VR 视口 2 倍超分、AI 帧率插帧、AI 画质修复与 AI 神经网络反交错，配合统一 AI 徽章与即时对比原画 / 左右分屏对比，无需下载模型文件。">
+  <link rel="canonical" href="https://www.clouddrive2.com/ai-video.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/ai-video.html">
+  <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/ai-video.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/ai-video.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CloudDrive2">
+  <meta property="og:title" content="AI 视频画质增强 — CloudDrive2">
+  <meta property="og:description" content="全平台原生客户端与网页播放器内置实时 GPU AI 视频画质增强：SDR 转 HDR、1080p 升频 4K、VR 视口超分、插帧、去块修复与反交错，无需下载额外模型。">
+  <meta property="og:url" content="https://www.clouddrive2.com/ai-video.html">
+  <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/all.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{var t=localStorage.getItem("cd2-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script src="/js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="主导航">
+      <a class="brand" href="/"><img class="brand-mark" src="/img/clouddrive-h.svg" alt="CloudDrive2" width="170" height="30"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="170" height="30" aria-hidden="true"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="打开菜单">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="/">主页</a></li>
+        <li><a href="/apps/">应用</a></li>
+        <li><a href="/features.html">核心功能</a></li>
+        <li><a href="/pricing.html">会员</a></li>
+        <li><a href="/download.html">下载</a></li>
+        <li><a href="/partners.html">合作伙伴</a></li>
+        <li><a href="/help.html">帮助</a></li>
+        <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li class="nav-lang"><a lang="en" hreflang="en" href="/en/ai-video.html">English</a></li>
+        <li><button type="button" class="theme-toggle" aria-label="切换深色/浅色主题">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container">
+        <p class="eyebrow">1.2.5-beta 公测 · 实时 GPU 画质增强</p>
+        <h1 id="hero-h">AI 视频画质增强</h1>
+        <p class="release-line">适用于 Core 网页播放器（Web 3.2.5-beta）与全平台 CloudDrive2 原生应用（1.2.5-beta）：全部实时 GPU 着色与神经网络管线均已内置，无需下载额外模型文件。</p>
+        <p class="hero-lede">直接对云端与本地视频进行实时 GPU 画质重构，不需要服务器转码，也不需要占用磁盘空间下载模型包。涵盖 AI SDR 转 HDR、AI 超分辨率（至高 4K）、VR 视口 2 倍超分、AI 帧率插帧、AI 画质修复与 AI 神经网络反交错，并配合顶部统一「AI」状态徽章、随时按住对比原画以及左右分屏实时对比。</p>
+        <ul class="chips">
+          <li><a class="chip chip-video" href="#overview">架构与默认行为</a></li>
+          <li><a class="chip chip-video" href="#sdr-hdr">AI SDR 转 HDR</a></li>
+          <li><a class="chip chip-video" href="#super-res">AI 超分辨率</a></li>
+          <li><a class="chip chip-video" href="#vr-sr">VR 视口 2× 超分</a></li>
+          <li><a class="chip chip-video" href="#frame-interp">AI 帧率插帧</a></li>
+          <li><a class="chip chip-video" href="#restorer">AI 画质修复</a></li>
+          <li><a class="chip chip-video" href="#deinterlace">AI 神经网络反交错</a></li>
+          <li><a class="chip" href="#compare">AI 徽章与对比</a></li>
+          <li><a class="chip" href="#platforms">各平台支持</a></li>
+          <li><a class="chip" href="#faq">常见问题</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/web-player.html">网页播放器说明</a>
+          <a class="btn btn-ghost" href="/apps/">查看全平台应用</a>
+          <a class="btn btn-ghost" href="/download.html#beta">获取 1.2.5-beta 公测版</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark band-tight" id="overview" aria-labelledby="overview-h">
+      <div class="container">
+        <div class="port-card">
+          <div>
+            <p class="eyebrow">内置实时 GPU 管线</p>
+            <h2 id="overview-h">开箱即用 · 智能跳过与本地记忆</h2>
+          </div>
+          <div>
+            <p>与需要下载权重包的相册识别不同，AI 视频画质增强直接在播放端 GPU（WebGPU / WebGL2、Metal、OpenGL ES / Vulkan 或 DirectX）中实时运行，<strong>不需额外下载任何模型文件</strong>，也不经由媒体服务器预先转码。</p>
+            <p><strong>默认策略与本地持久化：</strong>除「AI 神经网络反交错」默认启用智能自适应检测（对隔行视频自动工作，对逐行视频零算力消耗）外，其余 AI 增强默认均处于关闭状态。可在应用或网页端「设置」中为当前设备配置默认预设；播放画面面板中的调整仅在当前设备对当前影片本地生效与记忆，不会同步覆盖其他设备。</p>
+            <p>每项增强均内置片源能力保护：原生 HDR10 / HLG / 杜比视界、高于 1080p 或已达目标帧率的影片会自动跳过不匹配的阶段。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="sdr-hdr" aria-labelledby="sdr-hdr-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">色彩与动态范围</p>
+          <h2 id="sdr-hdr-h">AI SDR 转 HDR</h2>
+          <p>为普通 8-bit SDR 老片、动漫、剧集与自制视频实时恢复高光层次与 P3 / BT.2020 广色域显示效果，同时保护自然肤色不过度饱和、高光细节不过曝。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>三档预设与片源保护</h3>
+            <ul>
+              <li><strong>三档预设</strong>：<strong>关闭</strong>、<strong>自动（影院）</strong>（均衡扩展高亮与影院肤色保护）、<strong>鲜艳</strong>（更积极的色彩与高光冲击力）。桌面与网页端支持快捷键 <code>Shift+H</code> 循环切换。</li>
+              <li><strong>肤色与高光保护</strong>：针对人物肤色区域采用保护映射曲线，避免将人脸与暖色背景误拉成过曝红色或橘色；高光压缩区域保持阶调过渡。</li>
+              <li><strong>自动旁路</strong>：检测到原生 HDR10、HLG 或杜比视界视频流时自动跳过转换，维持原始 HDR / 杜比视界信号通路。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>平台与输出路径</h3>
+            <ul>
+              <li><strong>网页播放器（Web 3.2.5-beta）</strong>：在支持 WebGPU 的 Chrome / Edge 与安全上下文下输出 10-bit 广色域 HDR 画面，不支持扩展 HDR 时平滑回退到高对比 WebGL2 / 兼容显示。</li>
+              <li><strong>Apple / Windows / Meta Quest</strong>：全平台 2D 播放与沉浸影院支持 Metal / DirectX / GPU 实时映射输出。</li>
+              <li><strong>Android 与 Android TV</strong>：移动与电视端支持实时 GPU 扩展 HDR；兼容杜比视界或 HLG 输出的 Android TV 盒子与电视还支持硬件杜比视界 RPU 与 HLG 信号直通路径。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="super-res" aria-labelledby="super-res-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">清晰度重构</p>
+          <h2 id="super-res-h">AI 超分辨率（≤1080p 实时升频至 4K）</h2>
+          <p>针对 1080p、720p 及更低分辨率的平面 2D 影片进行实时 GPU 空间升频，在桌面、电视、移动设备与浏览器中最高放大至 4K 输出。</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-wand-magic-sparkles card-icon" aria-hidden="true"></i>
+            <h3>细节增强 4K（快速）</h3>
+            <p>低延迟自适应边缘与纹理重构，适合在轻薄本、手机或浏览器 WebGL2 环境下兼顾清晰度提升与低功耗运行。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-film card-icon" aria-hidden="true"></i>
+            <h3>FSRCNNX（影视方案 A）</h3>
+            <p>面向实拍电影与剧集的神经网络卷积超分模型，重点还原毛发、织物与建筑纹理细节，抑制生硬锐化边缘。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-layer-group card-icon" aria-hidden="true"></i>
+            <h3>SPAN AI（影视方案 B）</h3>
+            <p>侧重平滑渐层与压制片源的现代超分结构，适合处理线条过渡细腻但原始清晰度受限的实拍片源。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-paintbrush card-icon" aria-hidden="true"></i>
+            <h3>动漫（2D ArtCNN）</h3>
+            <p>专为二维动画与线稿打造的神经网络着色管线，收紧黑线轮廓与平坦色块边界，减少传统缩放带来的锯齿和振铃伪影。</p>
+          </div></li>
+        </ul>
+        <p class="chip-note">桌面与网页端按 <code>Shift+S</code> 快速切换超分模式。分辨率高于 1080p 的片源以及原生杜比视界视频流会自动跳过 2D 超分辨率阶段。</p>
+      </div>
+    </section>
+
+    <section class="band" id="vr-sr" aria-labelledby="vr-sr-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Apple Vision Pro · Meta Quest VR</p>
+          <h2 id="vr-sr-h">VR 视口 2 倍超分辨率</h2>
+          <p>全景视频的总分辨率往往分散在 180° 或 360° 球面中，人眼每次只注视当前视场角。VR 视口 2× 超分专为当前目光视口提供实时局部 2 倍高清重构。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>支持格式与四档模式</h3>
+            <ul>
+              <li><strong>沉浸全景格式</strong>：覆盖 VR180、VR360、鱼眼与 EAC 立方体贴图沉浸视频，并保持世界锁定稳定感，转头时不出现像素蠕动。</li>
+              <li><strong>四档可选模式</strong>：<strong>关闭</strong>、<strong>自动</strong>、<strong>空间 2x</strong>（快速清晰放大）与 <strong>AI 神经网络</strong>（更高细节重建质量），在头显端高刷新率下保持流畅渲染。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>头显端即时对比原始画面</h3>
+            <ul>
+              <li><strong>Apple Vision Pro</strong>：播放时通过手势捏住保持按住，即可暂停 VR 视口超分并查看原始画面效果，松手立即恢复。</li>
+              <li><strong>Meta Quest VR</strong>：播放时按住左手柄 <code>X</code> 键即可即时对比原始画质，松开恢复。</li>
+              <li><strong>Quest 2D 影院屏幕</strong>：在巨幕 2D 播放模式下同样可用常规 2D AI SDR 转 HDR 与 AI 超分辨率。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="frame-interp" aria-labelledby="frame-interp-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">流畅运动</p>
+          <h2 id="frame-interp-h">AI 帧率插帧</h2>
+          <p>在支持高帧输出的网页播放器、Windows、Apple 与 Android 手机/TV 端，通过实时 GPU 双向运动补偿与场景切换保护提升 24/25/30 fps 视频的流畅度。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>四档预设</h3>
+            <ul>
+              <li><strong>关闭</strong>：保持影片原生帧率节奏。</li>
+              <li><strong>流畅 2x</strong>：将 24 fps 提升至 48 fps、25 fps 提升至 50 fps、30 fps 提升至 60 fps，保留与原片整数倍同步。</li>
+              <li><strong>AI 60 帧</strong>：无论片源原始帧率如何，统一插帧输出至 60 fps。</li>
+              <li><strong>AI 120 帧</strong>：在支持的 ProMotion / 高刷新率显示器与网页高刷环境下输出最高 120 fps。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>防重影与保护机制</h3>
+            <ul>
+              <li><strong>镜头切换与运动方块伪影抑制</strong>：实时监测画面转场与快速移动物体边缘，避免镜头切换瞬间的错帧撕裂以及人物/字幕周边色块拖影。</li>
+              <li><strong>自动旁路</strong>：当视频自身帧率已达到目标档位，或片源为原生杜比视界视频流时，自动跳过插帧处理。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="restorer" aria-labelledby="restorer-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">压缩伪影清理</p>
+          <h2 id="restorer-h">AI 画质修复</h2>
+          <p>针对低码率网盘分享视频、老旧压制资源或易产生压缩块与色彩断层的片源，按内容特征实时去块、降噪与去色带。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>四档模式与内容感知</h3>
+            <ul>
+              <li><strong>关闭 / 自动（智能自适应）/ 流媒体净化 / 强力修复</strong>：根据视频分辨率、码率与内容类型（包括二次元动画识别）自动选择合适修复力度，避免“涂抹塑料感”。</li>
+              <li><strong>保留质感</strong>：消除暗场大面积色带和马赛克的同时，刻意保护电影胶片颗粒纹理与二维动画清晰线条。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>自动跳过保护</h3>
+            <ul>
+              <li><strong>原生 HDR / 杜比视界自动旁路</strong>：通常高质量封装的原生 HDR 与杜比视界片源无需额外修复，系统会自动旁路避免改变其原有暗场编码。</li>
+              <li><strong>网页与原生同步生效</strong>：在 Web（3.2.5-beta）与各平面客户端内均可在画面设置面板即时启用并与超分串联。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="deinterlace" aria-labelledby="deinterlace-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">默认智能开启 · 零逐行开销</p>
+          <h2 id="deinterlace-h">AI 神经网络反交错</h2>
+          <p>观看未经过提前转换的 480i、576i 与 1080i 老式电视录像、演唱会原盘或 DVD/HDTV 广播片源时，消除水平交错拉丝，同时避免误伤普通逐行视频。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>为什么默认可放心开启</h3>
+            <ul>
+              <li><strong>逐行片源零负载</strong>：处于「AI 神经网络反交错」或「自动（快速）」模式下，系统检测视频流及帧标志确认为常规逐行扫描（Progressive）时，会完全待机跳过处理，不消耗任何额外 GPU 算力。</li>
+              <li><strong>隔行片源自动工作</strong>：检测到 480i / 576i / 1080i 隔行信号时立即接管。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>四档控制与静态细节保护</h3>
+            <ul>
+              <li><strong>关闭 / 自动（快速）/ AI 神经网络反交错 / 强制 AI 反交错</strong>：针对运动边缘与静态区域分别处理，在彻底清除横向拉丝的同时让静态台标和内嵌硬字幕依然清晰锐利；遇到未正确打标的隔行封装文件可手动切换「强制 AI 反交错」。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="compare" aria-labelledby="compare-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">控制与验证</p>
+          <h2 id="compare-h">统一 AI 徽章、即时原画对比与分屏对照</h2>
+          <p>播放器界面将所有 AI 视觉增强统一收敛在同一个状态徽章下，随时直观检验增强效果是否符合你的屏幕与片源。</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-sparkles card-icon" aria-hidden="true"></i>
+            <h3>统一「AI」状态徽章</h3>
+            <p>播放顶栏新增简洁的「AI」徽章：有任意 AI 视频增强实际生效时高亮提示当前启用项，一键点开 AI 控制或画面设置面板即可微调各个模块预设，不再需要在层层菜单里反复寻找。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-eye card-icon" aria-hidden="true"></i>
+            <h3>按住即时对比原始画面</h3>
+            <p>鼠标按住顶部 AI 徽章、触控屏双指长按画面、桌面与网页端按住键盘 <code>B</code> 键、在画面面板或电视遥控器上激活对比开关、或头显按住手势/按键，都会在按住期间立即暂停全部 AI 管线显示未修饰的原画，松手即恢复。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-table-columns card-icon" aria-hidden="true"></i>
+            <h3>左右分屏实时对比（Shift+B）</h3>
+            <p>按 <code>Shift+B</code> 或在画面面板中开启「左右分屏对比」，屏幕左侧渲染原始视频画面、右侧实时渲染叠加后的 AI 增强画面，动态视频播放过程中并排检视高光扩展、4K 清晰度、降噪修复与去拉丝效果。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-circle-question card-icon" aria-hidden="true"></i>
+            <h3>各平台操作帮助面板同步更新</h3>
+            <p>桌面键盘快捷键列表、触控手势提示、Apple TV / Android TV 遥控器操作面板以及 Vision Pro / Meta Quest 控制帮助页均已补全 AI 增强快捷键、双指按住与手柄对照操作说明。</p>
+          </div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="platforms" aria-labelledby="platforms-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">平台矩阵</p>
+          <h2 id="platforms-h">各平台功能覆盖对比</h2>
+          <p>以下列出了 1.2.5-beta（Web 3.2.5-beta）在所有客户端与网页端上各自提供的 AI 视频画质增强能力。</p>
+        </header>
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">AI 视频画质增强各平台支持对比矩阵</caption>
+            <thead>
+              <tr>
+                <th scope="col">功能</th>
+                <th scope="col">网页播放器<br><span class="cell-note">Web 3.2.5-beta</span></th>
+                <th scope="col">Windows</th>
+                <th scope="col">macOS / iOS / tvOS</th>
+                <th scope="col">Apple Vision Pro</th>
+                <th scope="col">Android 手机 / TV</th>
+                <th scope="col">Meta Quest VR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">AI SDR 转 HDR</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">WebGPU 10-bit / WebGL2</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">TV 含硬件 DV/HLG 路径</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">AI 超分辨率（≤1080p → 4K）</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">平面 2D</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">2D 巨幕模式</span></td>
+              </tr>
+              <tr>
+                <th scope="row">VR 视口 2× 超分辨率</th>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">AI 帧率插帧</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">AI 画质修复</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">AI 神经网络反交错</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">统一 AI 徽章 · 按住对比 / 分屏对比</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">徽章 · 双指 · B / Shift+B</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">徽章 · 触控 · B / Shift+B</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含 tvOS 面板切换</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含沉浸捏住按住对比</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含双指与 TV 对比</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含左手 X 键按住对比</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">常见问题</p>
+          <h2 id="faq-h">使用前常见问题</h2>
+        </header>
+
+        <details class="acc" open>
+          <summary>需要像相册人物/物体 AI 一样额外下载模型文件吗？</summary>
+          <div class="acc-body">
+            <p>不需要。所有 AI 视频画质增强算法和着色管线均已直接编译内置在 CloudDrive2 网页前端（Web 3.2.5-beta）与各原生应用安装包（1.2.5-beta）中，更新到对应版本即可直接在 GPU 上使用，不会占用额外磁盘空间下载模型文件，也不需要配置外部 API 密钥。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>开启之后会影响原本就是 HDR / 杜比视界或 4K 的电影吗？</summary>
+          <div class="acc-body">
+            <p>不会。管线会在解码后自动核对片源属性：检测到原生 HDR10、HLG 或杜比视界视频时会自动旁路跳过 AI SDR 转 HDR 与 AI 画质修复；高于 1080p 与原生杜比视界会自动旁路跳过 2D 超分辨率；已达到目标高帧率时会自动旁路插帧；而默认处于自适应开启状态的 AI 神经网络反交错在普通逐行视频上完全待机、零显卡开销。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>为什么网页播放器需要 HTTPS / 安全上下文才能获得最佳 WebGPU 效果？</summary>
+          <div class="acc-body">
+            <p>浏览器厂商规定 WebGPU 10-bit 广色域与硬件 WebCodecs 管线仅在安全上下文（HTTPS，或本机 <code>localhost</code> / <code>127.0.0.1</code>）中可用；通过普通局域网明文 <code>http://</code> 地址访问时浏览器会禁用 WebGPU，这时部分增强会回退为 WebGL2 兼容路径或受到限制。开启内置 HTTPS 即可在局域网与外网完整利用 GPU 能力，参见<a href="/web-player.html#chrome-secure-origin">在 Chrome 和 Edge 中使用硬件解码</a>。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>我在电脑或电视盒子上改了预设，会同步影响手机或平板吗？</summary>
+          <div class="acc-body">
+            <p>不会。因为手机、平板、笔记本、电视盒子与桌面显卡的算力和屏幕亮度/高刷能力截然不同，AI 视频画质增强的默认预设按本机设备在「设置」中保存；在某个视频播放期间临时的开关与挡位调节也只记忆在当前设备的当前影片本地，不会跨设备覆盖。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band band-alt cta-band" aria-labelledby="cta-h">
+      <div class="container">
+        <h2 id="cta-h">体验 1.2.5-beta 公测版</h2>
+        <p>实时 GPU AI 视频画质增强正在 1.2.5-beta（Web 3.2.5-beta）公测通道推进。欢迎在体验后通过 GitHub Issues 或 Telegram 交流群反馈显卡型号、浏览器版本与具体片源效果。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/download.html#beta">获取 1.2.5-beta 公测版</a>
+          <a class="btn btn-ghost" href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">在 GitHub 提 issue</a>
+          <a class="btn btn-ghost" href="https://t.me/cloudnaschat" rel="noopener">Telegram 交流群</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="brand-mark" src="/img/clouddrive-h.svg" alt="" width="147" height="26"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="147" height="26" aria-hidden="true">
+          <p>多云盘管理 · 本地挂载 · 影院级影音播放</p>
+        </div>
+        <div class="footer-col">
+          <h2>产品</h2>
+          <ul>
+            <li><a href="/apps/">应用</a></li>
+            <li><a href="/features.html">核心功能</a></li>
+            <li><a href="/pricing.html">会员与价格</a></li>
+            <li><a href="/download.html">下载</a></li>
+            <li><a href="/partners.html">合作伙伴</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>支持</h2>
+          <ul>
+            <li><a href="/help.html">帮助与安装</a></li>
+            <li><a href="/docker.html">Docker 部署</a></li>
+            <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API 文档</a></li>
+            <li><a href="https://t.me/cloudnaschat" rel="noopener">Telegram 交流群</a></li>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>法律与联系</h2>
+          <ul>
+            <li><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/eula.html">用户协议</a></li>
+            <li><a href="/account-deletion.html">删除账号</a></li>
+            <li><a href="mailto:waytechcloudfs@gmail.com">waytechcloudfs@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CloudDrive2</p>
+        <p><a lang="en" hreflang="en" href="/en/ai-video.html">English</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

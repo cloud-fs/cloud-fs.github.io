@@ -60,11 +60,12 @@
       <div class="container">
         <p class="eyebrow">核心服务 · 网页管理界面</p>
         <h1>网页播放器</h1>
-        <p class="release-line">1.2.0 起内置网页播放器 · 1.2.3 新增主/副双字幕独立样式、HDR/杜比视界缩略图 SDR 色调映射与相册视频前后切换对齐（1.2.2 已支持双字幕、音乐歌单编辑与 HTTP/3）</p>
+        <p class="release-line">1.2.0 起内置网页播放器 · 1.2.5-beta 公测（Web 3.2.5-beta）新增五大实时 GPU <a href="/ai-video.html">AI 视频画质增强</a>（SDR 转 HDR、4K 超分、插帧、画质修复与神经网络反交错）及统一 AI 徽章 / 分屏对比；1.2.3 已支持主/副双字幕独立样式与 HDR/杜比视界 SDR 缩略图</p>
         <p class="hero-lede">核心服务的网页管理界面自带播放器：在文件管理中点视频、音乐、光盘镜像或 CUE 整轨，就在浏览器里播放，不需要安装应用，也不需要开启媒体服务器。开启<a href="/media-server.html">媒体服务器</a>后，「媒体」页面中的影片和音乐也用它播放。浏览器能直接播放的格式交给浏览器，其他受支持的格式在页面中解封装、解码和渲染，覆盖绝大多数常见音视频格式，服务器不转码。具体格式和输出限制见下文。</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#where">在哪里使用</a></li>
           <li><a class="chip chip-video" href="#video">视频</a></li>
+          <li><a class="chip chip-video" href="#ai-video">AI 视频画质增强</a></li>
           <li><a class="chip chip-video" href="#two-ways">两种播放方式</a></li>
           <li><a class="chip chip-audio" href="#music">音乐</a></li>
           <li><a class="chip" href="#web-requirements">浏览器和电脑的要求</a></li>
@@ -133,7 +134,7 @@
               <li><strong>画面</strong>：浏览器直接播放时，可以选择适应、填充或拉伸，有「裁切填满」按钮和画中画，Safari 中还可以 AirPlay；在页面中解码时没有这些。</li>
               <li><strong>倍速</strong>：浏览器播放时 0.25 至 3 倍，在页面中解码时最高 2 倍。</li>
               <li><strong>全屏</strong>：双击画面或按 F。手机上全屏时转为横屏；iPhone 上在页面中解码的视频也能全屏。</li>
-              <li><strong>按键</strong>：空格或 K 暂停，← → 快退快进 5 秒（按住 Shift 为 10 秒），↑ ↓ 音量，M 静音，F 全屏，N 和 P 下一个和上一个，A 和 C 切换音轨和字幕，Esc 退出。手机上双击画面左右两侧快退快进 10 秒。</li>
+              <li><strong>按键</strong>：空格或 K 暂停，← → 快退快进 5 秒（按住 Shift 为 10 秒），↑ ↓ 音量，M 静音，F 全屏，N 和 P 下一个和上一个，A 和 C 切换音轨和字幕，Esc 退出；1.2.5-beta 起按 <code>Shift+H</code> 切换 AI SDR 转 HDR、<code>Shift+S</code> 切换 AI 超分辨率、按住 <code>B</code> 键对比原始画面、按 <code>Shift+B</code> 开启左右分屏对比。手机上双击画面左右两侧快退快进 10 秒，双指长按画面即时对比原画。</li>
               <li>进度条末尾的时间可以在总时长和剩余时间之间切换。用 HTTPS 打开的网页，播放时屏幕保持常亮。</li>
             </ul>
             <div class="note">
@@ -164,6 +165,38 @@
               <tr><th scope="row">外挂字幕、章节、全屏、按键、视频信息</th><td class="yes">✓</td><td class="yes">✓</td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ai video enhancement ──────────────────────────────────────── -->
+    <section class="band band-dark" id="ai-video" aria-labelledby="ai-video-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">1.2.5-beta 公测 · Web 3.2.5-beta</p>
+          <h2 id="ai-video-h">实时 GPU AI 视频画质增强（WebGPU / WebGL2）</h2>
+          <p>网页播放器内置全套实时 GPU 画质增强管线，直接在浏览器本地运算，<strong>无需下载额外模型文件</strong>，也不经服务器转码。详细预设与片源保护说明见 <a href="/ai-video.html">AI 视频画质增强专题页</a>，体验通道见 <a href="/download.html#beta">1.2.5-beta 公测下载</a>。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>五大网页端实时 AI 增强</h3>
+            <ul>
+              <li><strong>AI SDR 转 HDR（Shift+H）</strong>：提供关闭 / 自动（影院）/ 鲜艳预设，带自然肤色与高光保护（自动旁路原生 HDR 与杜比视界）；支持 WebGPU 10-bit 广色域 HDR 输出与 WebGL2 兼容回退。</li>
+              <li><strong>AI 超分辨率（Shift+S）</strong>：将 ≤1080p 视频实时升频至最高 4K，提供细节增强 4K（快速）、FSRCNNX（影视 A）、SPAN AI（影视 B）与动漫（2D ArtCNN）四种模式（高于 1080p 与原生杜比视界自动跳过）。</li>
+              <li><strong>AI 帧率插帧</strong>：提供关闭 / 流畅 2x（24→48、30→60）/ AI 60 帧 / AI 120 帧预设，带转场防重影检测（已达目标帧率与原生杜比视界自动跳过）。</li>
+              <li><strong>AI 画质修复</strong>：提供关闭 / 自动（智能自适应）/ 流媒体净化 / 强力修复，实时去块、降噪与去色带并保留胶片颗粒与动画线条（原生 HDR / 杜比视界自动跳过）。</li>
+              <li><strong>AI 神经网络反交错</strong>：默认保持智能自适应开启，检测到 480i / 576i / 1080i 隔行片源自动消除运动横向条纹并保持静态字幕清晰，播放逐行视频时零显卡开销。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>统一 AI 徽章与即时 / 分屏对比</h3>
+            <ul>
+              <li><strong>统一 AI 徽章</strong>：播放顶栏新增「AI」状态徽章，一目了然查看已生效的增强功能并一键调节预设。</li>
+              <li><strong>按住对比原始画面</strong>：按住顶部「AI」徽章、在触控屏双指长按、或按住键盘 <code>B</code> 键即可暂停全部 AI 查看原片，松手立即恢复。</li>
+              <li><strong>左右分屏对比（Shift+B）</strong>：按 <code>Shift+B</code> 或在画面面板开启「左右分屏对比」，实时对照左侧原始画面与右侧 AI 增强画面。</li>
+              <li><strong>默认与记忆范围</strong>：除 AI 反交错外其余默认关闭；网页「设置」可配置当前浏览器的默认预设，播放中更改仅在当前浏览器对当前影片本地生效。使用 HTTPS 或本机安全地址可启用 WebGPU 完整能力。</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -257,7 +290,7 @@
         <header class="band-head">
           <p class="eyebrow">对比</p>
           <h2 id="compare-h">网页播放器与 App 对比</h2>
-          <p>网页播放器不需要安装，打开网页管理界面就能看；<a href="/apps/">CloudDrive2 App</a> 的播放器能播放的格式更多，能把声音源码输出到功放、切换电视的显示模式，并有光碟菜单和实时 AI 字幕。表中的 Apple 指 Mac、iPhone、iPad、Apple TV 和 Apple Vision Pro，Android 指 Android 手机、平板、电视盒子和 Meta Quest，以 1.2.2 为准。</p>
+          <p>网页播放器不需要安装，打开网页管理界面就能看；<a href="/apps/">CloudDrive2 App</a> 的播放器能播放的格式更多，能把声音源码输出到功放、切换电视的显示模式，并有光碟菜单和实时 AI 字幕。表中的 Apple 指 Mac、iPhone、iPad、Apple TV 和 Apple Vision Pro，Android 指 Android 手机、平板、电视盒子和 Meta Quest，以 1.2.5-beta（Web 3.2.5-beta）为准。</p>
         </header>
         <h3>视频与 HDR</h3>
         <div class="table-scroll">
@@ -274,6 +307,7 @@
               <tr><th scope="row">杜比视界 Profile 5、8</th><td>Safari 以杜比视界播放；Chrome、Edge 支持 WebGPU 动态显示映射（HDR 显示器支持扩展范围 HDR，其余为正确颜色 SDR）</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">杜比视界 Profile 7 完整增强层</th><td>只显示 HDR10 基础层（软件解码时经动态显示映射）</td><td class="yes">✓</td><td>✓ 视设备而定（不含 Quest）</td><td class="yes">✓</td></tr>
               <tr><th scope="row">切换电视的帧率和 HDR 模式</th><td class="no">—</td><td>Apple TV；Mac 只匹配刷新率</td><td>电视盒子</td><td class="yes">✓</td></tr>
+              <tr><th scope="row"><a href="/ai-video.html">AI 视频画质增强（1.2.5-beta 公测）</a></th><td>✓ 五大实时 GPU 增强（WebGPU / WebGL2，无需下载模型）</td><td>✓ 五大实时增强；Vision Pro 另含 VR 视口 2× 超分</td><td>✓ 五大实时增强（TV 含硬件 DV/HLG 路径）；Quest 含 VR 视口 2× 超分与 2D SDR/SR</td><td class="yes">✓ 五大实时 GPU 增强（无需下载模型）</td></tr>
             </tbody>
           </table>
         </div>

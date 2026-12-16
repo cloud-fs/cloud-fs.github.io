@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Video Enhancement — CloudDrive2</title>
+  <meta name="description" content="CloudDrive2 1.2.5-beta real-time GPU AI Video Enhancement suite: AI SDR-to-HDR, AI Super-Resolution up to 4K, VR Viewport 2x Super-Resolution, AI Frame Interpolation, AI Stream Restorer, and AI Neural Deinterlacing — built in with zero extra model downloads.">
+  <link rel="canonical" href="https://www.clouddrive2.com/en/ai-video.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/ai-video.html">
+  <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/ai-video.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/ai-video.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CloudDrive2">
+  <meta property="og:title" content="AI Video Enhancement — CloudDrive2">
+  <meta property="og:description" content="Real-time GPU AI SDR-to-HDR, 4K Super-Resolution, VR Viewport 2x SR, Frame Interpolation, Stream Restorer, and Neural Deinterlacing across the Web Player and native CloudDrive2 apps.">
+  <meta property="og:url" content="https://www.clouddrive2.com/en/ai-video.html">
+  <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/all.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{var t=localStorage.getItem("cd2-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script src="/js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+      <a class="brand" href="/en/"><img class="brand-mark" src="/img/clouddrive-h.svg" alt="CloudDrive2" width="170" height="30"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="170" height="30" aria-hidden="true"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/apps/">Apps</a></li>
+        <li><a href="/en/features.html">Core features</a></li>
+        <li><a href="/en/pricing.html">Pricing</a></li>
+        <li><a href="/en/download.html">Download</a></li>
+        <li><a href="/en/partners.html">Partners</a></li>
+        <li><a href="/en/help.html">Help</a></li>
+        <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li class="nav-lang"><a lang="zh-CN" hreflang="zh-CN" href="/ai-video.html">中文</a></li>
+        <li><button type="button" class="theme-toggle" aria-label="Switch between light and dark theme">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container">
+        <p class="eyebrow">1.2.5-beta Public Beta · Real-time GPU Video Enhancement</p>
+        <h1 id="hero-h">AI Video Enhancement</h1>
+        <p class="release-line">Currently in public beta in the Core Web Player (Web 3.2.5-beta) and native CloudDrive2 apps (1.2.5-beta): all real-time GPU and neural video pipelines ship inside the player with zero separate model downloads.</p>
+        <p class="hero-lede">Upgrade SDR classics, compressed cloud rips, interlaced recordings, and VR180/360 streams in real time on your own GPU — with no server transcoding and no model packs to download. Includes AI SDR-to-HDR, AI Super-Resolution up to 4K, VR Viewport 2x Super-Resolution, AI Frame Interpolation, AI Stream Restorer, and AI Neural Deinterlacing, unified under one AI badge with instant hold-to-compare Original and side-by-side split views.</p>
+        <ul class="chips">
+          <li><a class="chip chip-video" href="#overview">Architecture &amp; defaults</a></li>
+          <li><a class="chip chip-video" href="#sdr-hdr">AI SDR-to-HDR</a></li>
+          <li><a class="chip chip-video" href="#super-res">AI Super-Resolution</a></li>
+          <li><a class="chip chip-video" href="#vr-sr">VR Viewport 2× SR</a></li>
+          <li><a class="chip chip-video" href="#frame-interp">AI Frame Interpolation</a></li>
+          <li><a class="chip chip-video" href="#restorer">AI Stream Restorer</a></li>
+          <li><a class="chip chip-video" href="#deinterlace">AI Neural Deinterlacing</a></li>
+          <li><a class="chip" href="#compare">AI Badge &amp; Compare</a></li>
+          <li><a class="chip" href="#platforms">Platform matrix</a></li>
+          <li><a class="chip" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/en/web-player.html">Web Player guide</a>
+          <a class="btn btn-ghost" href="/en/apps/">Explore the apps</a>
+          <a class="btn btn-ghost" href="/en/download.html#beta">Get 1.2.5-beta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark band-tight" id="overview" aria-labelledby="overview-h">
+      <div class="container">
+        <div class="port-card">
+          <div>
+            <p class="eyebrow">Built-in GPU pipeline</p>
+            <h2 id="overview-h">Zero model downloads · Smart bypass &amp; local defaults</h2>
+          </div>
+          <div>
+            <p>Unlike Photo Library face and object indexing that requires downloading recognition models, the AI Video Enhancement suite runs directly in your playback GPU pipeline (WebGPU / WebGL2, Metal, OpenGL ES / Vulkan, or DirectX) with <strong>no extra model files to download</strong> and no media-server transcoding.</p>
+            <p><strong>Defaults &amp; per-device storage:</strong> Every enhancement defaults to Off except <strong>AI Neural Deinterlacing</strong>, which defaults to adaptive auto and engages only on interlaced streams (zero GPU overhead on progressive content). Default presets live per device in Settings; in-player adjustments are remembered locally per video on that device without overwriting other devices.</p>
+            <p>Built-in stream guards automatically bypass incompatible stages — native HDR10, HLG, Dolby Vision, &gt;1080p video, or streams already at your target refresh rate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="sdr-hdr" aria-labelledby="sdr-hdr-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Dynamic range &amp; color</p>
+          <h2 id="sdr-hdr-h">AI SDR-to-HDR</h2>
+          <p>Expands standard 8-bit SDR movies, anime, series, and home videos in real time to wide-gamut P3 / BT.2020 HDR highlights while protecting natural skin tones and bright highlight rolloff.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Presets &amp; stream guards</h3>
+            <ul>
+              <li><strong>Three presets</strong>: <strong>Off</strong>, <strong>Auto (Cinema)</strong> for balanced cinematic highlight expansion with skin-tone protection, and <strong>Vivid</strong> for bolder contrast and color saturation. Cycle with <code>Shift+H</code> on desktop and Web.</li>
+              <li><strong>Skin-tone &amp; highlight protection</strong>: Preserves natural facial tones against oversaturation while keeping sunlit highlights textured instead of clipping to flat white.</li>
+              <li><strong>Automatic bypass</strong>: Automatically bypasses native HDR10, HLG, and Dolby Vision streams so true HDR sources pass through untouched.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Platform output paths</h3>
+            <ul>
+              <li><strong>Web Player (Web 3.2.5-beta)</strong>: Outputs 10-bit wide-gamut HDR via WebGPU on supported browsers/displays (Chrome, Edge in secure contexts) with WebGL2 compatibility fallback.</li>
+              <li><strong>Apple / Windows / Meta Quest</strong>: Runs in real time across Metal, DirectX, and VR rendering paths for 2D playback and cinema theater environments.</li>
+              <li><strong>Android Phones &amp; Android TV</strong>: Real-time GPU HDR expansion on mobile and TV, plus hardware Dolby Vision RPU and HLG signal output paths on compatible Android TV boxes and televisions.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="super-res" aria-labelledby="super-res-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Detail reconstruction</p>
+          <h2 id="super-res-h">AI Super-Resolution (≤1080p up to 4K)</h2>
+          <p>Upscales 1080p, 720p, and SD flat 2D video in real time up to 4K across browsers, desktops, phones, TVs, and headsets.</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-wand-magic-sparkles card-icon" aria-hidden="true"></i>
+            <h3>Detail 4K (Fast)</h3>
+            <p>Low-latency edge and fine-texture enhancement tuned for laptops, mobile GPUs, and WebGL2 fallback paths where efficiency matters.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-film card-icon" aria-hidden="true"></i>
+            <h3>FSRCNNX (Live-Action A)</h3>
+            <p>Neural convolutional super-resolution tailored for live-action films and TV shows, restoring hair, fabric, and architectural detail without brittle over-sharpening.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-layer-group card-icon" aria-hidden="true"></i>
+            <h3>SPAN AI (Live-Action B)</h3>
+            <p>Modern neural upscaling tuned for clean gradients and softer or re-encoded sources where crisp edge continuity is key.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-paintbrush card-icon" aria-hidden="true"></i>
+            <h3>Anime (2D ArtCNN)</h3>
+            <p>Purpose-built 2D cel-animation network that tightens ink outlines and flat shaded regions without ringing or jagged aliasing.</p>
+          </div></li>
+        </ul>
+        <p class="chip-note">Cycle presets on desktop and Web with <code>Shift+S</code>. Sources above 1080p and native Dolby Vision streams are automatically bypassed.</p>
+      </div>
+    </section>
+
+    <section class="band" id="vr-sr" aria-labelledby="vr-sr-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Apple Vision Pro · Meta Quest VR</p>
+          <h2 id="vr-sr-h">VR Viewport 2× Super-Resolution</h2>
+          <p>Immersive VR180 and 360° streams spread their pixel budget over an entire sphere while your eyes look through one viewport at a time. VR Viewport 2× sharpens the active viewing field in real time.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Formats &amp; presets</h3>
+            <ul>
+              <li><strong>Immersive projections</strong>: Covers VR180, VR360, fisheye, and EAC cubemap playback with world-locked stability so textures do not shimmer as you look around.</li>
+              <li><strong>Four presets</strong>: <strong>Off</strong>, <strong>Auto</strong>, <strong>Spatial 2x</strong>, and <strong>AI Neural</strong>, engineered to keep headset frame pacing smooth.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Headset hold-to-compare Original</h3>
+            <ul>
+              <li><strong>Apple Vision Pro</strong>: Pinch-and-hold during immersive playback to pause viewport super-resolution and inspect the original frame; release to resume.</li>
+              <li><strong>Meta Quest VR</strong>: Hold the left controller <code>X</code> button to compare the unprocessed source instantly; release to restore.</li>
+              <li><strong>Quest 2D theater screen</strong>: Standard 2D AI SDR-to-HDR and AI Super-Resolution also apply in flat cinema view.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="frame-interp" aria-labelledby="frame-interp-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Motion smoothing</p>
+          <h2 id="frame-interp-h">AI Frame Interpolation</h2>
+          <p>Real-time GPU bidirectional motion estimation with scene-cut protection across Web, Windows, Apple, and Android Phone/TV.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Four presets</h3>
+            <ul>
+              <li><strong>Off</strong>: Preserves original source frame cadence.</li>
+              <li><strong>Smooth 2x</strong>: Doubles 24→48 fps, 25→50 fps, and 30→60 fps while preserving integer cadence alignment with the original frames.</li>
+              <li><strong>AI 60 fps</strong>: Targets smooth 60 fps output regardless of source frame rate.</li>
+              <li><strong>AI 120 fps</strong>: Targets 120 fps output on ProMotion and supported high-refresh displays and browsers.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Artifact suppression &amp; bypass</h3>
+            <ul>
+              <li><strong>Scene-cut &amp; moving-object protection</strong>: Guards rapid scene cuts and foreground motion edges against ghosting and moving-object color blocks.</li>
+              <li><strong>Automatic bypass</strong>: Skips interpolation automatically when the video already meets the target frame rate or is a native Dolby Vision stream.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="restorer" aria-labelledby="restorer-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Compression cleanup</p>
+          <h2 id="restorer-h">AI Stream Restorer</h2>
+          <p>Content-aware real-time deblocking, denoising, and debanding tailored for low-bitrate cloud rips, web encodes, and anime streams.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Four modes &amp; content awareness</h3>
+            <ul>
+              <li><strong>Off / Auto AI Adaptive / Stream Clean / Heavy Restore</strong>: Classifies resolution, bitrate, and content type (including 2D anime detection) to match cleanup strength without turning faces plastic.</li>
+              <li><strong>Texture preservation</strong>: Removes macroblocking and dark-scene color banding while intentionally preserving authentic film grain and crisp anime line art.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Automatic HDR bypass</h3>
+            <ul>
+              <li><strong>Native HDR / Dolby Vision bypass</strong>: High-dynamic-range masters skip compression restoration automatically so original HDR tone curves stay intact.</li>
+              <li><strong>Unified across Web &amp; apps</strong>: Available in the Web Player (3.2.5-beta) and native flat-screen apps, stacking cleanly before super-resolution.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="deinterlace" aria-labelledby="deinterlace-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Smart default · Zero overhead on progressive video</p>
+          <h2 id="deinterlace-h">AI Neural Deinterlacing</h2>
+          <p>Eliminates horizontal combing lines on interlaced 480i, 576i, and 1080i TV broadcasts, concerts, and camcorder archives without affecting modern progressive films.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Automatic progressive standby</h3>
+            <ul>
+              <li><strong>Zero GPU overhead on progressive sources</strong>: In <strong>AI Neural Adaptive</strong> or <strong>Auto (Fast)</strong> mode, progressive streams keep the deinterlacer completely idle.</li>
+              <li><strong>Automatic interlaced handoff</strong>: As soon as 480i, 576i, or 1080i interlaced video is detected, neural deinterlacing engages immediately.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Four presets &amp; static detail lock</h3>
+            <ul>
+              <li><strong>Off / Auto (Fast) / AI Neural Adaptive / Force Neural</strong>: Smooths horizontal motion lines while keeping static broadcast logos and burned-in subtitles sharp; choose <strong>Force Neural</strong> for mis-flagged interlaced encodes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="compare" aria-labelledby="compare-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Controls &amp; inspection</p>
+          <h2 id="compare-h">Unified AI Badge, Fast A/B &amp; Side-by-Side Split Compare</h2>
+          <p>Every visual enhancement lives under one player-header AI badge so you can tune presets and verify before/after results at any moment.</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-sparkles card-icon" aria-hidden="true"></i>
+            <h3>Unified AI header badge</h3>
+            <p>A single <code>AI</code> status badge in the player header lights up whenever any enhancement is actively processing and opens the unified controls in one click or tap.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-eye card-icon" aria-hidden="true"></i>
+            <h3>Hold-to-Compare Original</h3>
+            <p>Press and hold the top <code>AI</code> badge, use a two-finger touch hold, hold <code>B</code> on desktop or Web, toggle Compare in the Picture panel or TV remote menu, or use the VR headset hold gesture/button to pause all AI while held and restore on release.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-table-columns card-icon" aria-hidden="true"></i>
+            <h3>Side-by-Side Split Compare (Shift+B)</h3>
+            <p>Press <code>Shift+B</code> or enable <strong>Side-by-Side Split</strong> in the Picture panel to view Original on the left and AI Enhanced on the right during live playback.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-circle-question card-icon" aria-hidden="true"></i>
+            <h3>Updated help panels everywhere</h3>
+            <p>Desktop keyboard shortcut overlays, touch gesture sheets, TV remote guides, and Vision Pro / Meta Quest control panels all document the new AI shortcuts and compare gestures.</p>
+          </div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="platforms" aria-labelledby="platforms-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Availability</p>
+          <h2 id="platforms-h">AI Video Enhancement by platform</h2>
+          <p>Feature coverage across the 1.2.5-beta apps and Web 3.2.5-beta player.</p>
+        </header>
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">AI Video Enhancement feature matrix across CloudDrive2 platforms</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Web Player<br><span class="cell-note">Web 3.2.5-beta</span></th>
+                <th scope="col">Windows</th>
+                <th scope="col">macOS / iOS / tvOS</th>
+                <th scope="col">Apple Vision Pro</th>
+                <th scope="col">Android Phone / TV</th>
+                <th scope="col">Meta Quest VR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">AI SDR-to-HDR</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">WebGPU 10-bit / WebGL2</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">TV hardware DV/HLG paths</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">AI Super-Resolution (≤1080p → 4K)</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Flat 2D</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">2D theater screen</span></td>
+              </tr>
+              <tr>
+                <th scope="row">VR Viewport 2× Super-Resolution</th>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">AI Frame Interpolation</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">AI Stream Restorer</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">AI Neural Deinterlacing</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">AI badge · Hold A/B &amp; Split Compare</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Badge · 2-finger · B / Shift+B</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Badge · Touch · B / Shift+B</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Incl. tvOS toggle</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Incl. pinch-and-hold</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">2-finger &amp; TV toggle</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Left X button hold</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-h">Frequently asked questions</h2>
+        </header>
+
+        <details class="acc" open>
+          <summary>Do I need to download separate AI models like Photo Library recognition?</summary>
+          <div class="acc-body">
+            <p>No. Every AI Video Enhancement shader and neural pipeline is built directly into Web 3.2.5-beta and the 1.2.5-beta native apps. Update the Core/App and enhancements run locally on your GPU immediately with no model downloads and no external API keys.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Will enabled AI modes alter native HDR, Dolby Vision, or 4K titles?</summary>
+          <div class="acc-body">
+            <p>No. Stream guards automatically skip mismatched stages: native HDR10, HLG, and Dolby Vision sources bypass AI SDR-to-HDR and AI Stream Restorer; titles above 1080p and native Dolby Vision bypass flat 2D AI Super-Resolution; high-fps streams at or above the target rate bypass AI Frame Interpolation; and progressive videos leave AI Neural Deinterlacing idle at zero GPU cost.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Why does the Web Player work best over HTTPS / a secure context?</summary>
+          <div class="acc-body">
+            <p>Browsers expose WebGPU 10-bit wide-gamut output and WebCodecs hardware decoding only in secure contexts (HTTPS or local <code>localhost</code> / <code>127.0.0.1</code>). Over plain LAN <code>http://</code> URLs, WebGPU is unavailable and enhancements fall back or run with browser limits. Enable built-in HTTPS on Core; see <a href="/en/web-player.html#chrome-secure-origin">Hardware decoding in Chrome and Edge</a>.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Do my AI presets sync across phones, TVs, and desktops?</summary>
+          <div class="acc-body">
+            <p>No. Because phones, TV boxes, laptops, and desktop GPUs have very different compute and display capabilities, device defaults stay in Settings on each device and per-video adjustments save locally on the device where you made them.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band band-alt cta-band" aria-labelledby="cta-h">
+      <div class="container">
+        <h2 id="cta-h">Try the 1.2.5-beta public beta</h2>
+        <p>The real-time GPU AI Video Enhancement suite is rolling out in the 1.2.5-beta (Web 3.2.5-beta) beta channel. Share your GPU hardware, browser, and playback feedback via GitHub Issues or Telegram.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/en/download.html#beta">Get 1.2.5-beta</a>
+          <a class="btn btn-ghost" href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">File a GitHub issue</a>
+          <a class="btn btn-ghost" href="https://t.me/cloudnaschat" rel="noopener">Telegram group</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="brand-mark" src="/img/clouddrive-h.svg" alt="" width="147" height="26"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="147" height="26" aria-hidden="true">
+          <p>Multi-cloud management · local mounting · cinema-grade playback</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/en/apps/">Apps</a></li>
+            <li><a href="/en/features.html">Core features</a></li>
+            <li><a href="/en/pricing.html">Plans and pricing</a></li>
+            <li><a href="/en/download.html">Download</a></li>
+            <li><a href="/en/partners.html">Partners</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Support</h2>
+          <ul>
+            <li><a href="/en/help.html">Help and setup</a></li>
+            <li><a href="/en/docker.html">Docker deployment</a></li>
+            <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API guide</a></li>
+            <li><a href="https://t.me/cloudnaschat" rel="noopener">Telegram group</a></li>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal and contact</h2>
+          <ul>
+            <li><a href="/privacy.html">Privacy policy</a></li>
+            <li><a href="/eula.html">User agreement</a></li>
+            <li><a href="/account-deletion.html">Delete your account</a></li>
+            <li><a href="mailto:waytechcloudfs@gmail.com">waytechcloudfs@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CloudDrive2</p>
+        <p><a lang="zh-CN" hreflang="zh-CN" href="/ai-video.html">中文</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

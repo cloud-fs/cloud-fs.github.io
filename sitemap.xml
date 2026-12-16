@@ -302,6 +302,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/ai-translation.html"/>
   </url>
   <url>
+    <loc>https://www.clouddrive2.com/ai-video.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/ai-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/ai-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/ai-video.html"/>
+  </url>
+  <url>
+    <loc>https://www.clouddrive2.com/en/ai-video.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/ai-video.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/ai-video.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/ai-video.html"/>
+  </url>
+  <url>
     <loc>https://www.clouddrive2.com/partners.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/partners.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/partners.html"/>

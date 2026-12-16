@@ -96,11 +96,12 @@
     <section class="band band-alt" id="new-120" aria-labelledby="new-120-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">1.2.3 · 1.2.2 · 1.2.0</p>
-          <h2 id="new-120-h">1.2.3 与近期版本的新增功能</h2>
-          <p>1.2.3 新增直接从媒体库<a href="/media-library.html#delete-media">删除媒体</a>、主/副双字幕独立字体/字号/位置样式与底部防重叠、修复字幕纯白阴影及 HDR 全屏播放器打开设置面板导致的闪烁、HDR10 / HLG / 杜比视界视频 SDR 缩略图与网格视图保持纯粹云盘缩略图、相册查看器视频上一张/下一张切换，以及「设置 → 媒体 → 媒体服务器」整合入口与「服务器缓存」清理；同时列出 1.2.2 与 1.2.0 核心升级。1.2.3 需应用与服务器均升级到 1.2.3 及以上。<a href="/download.html">前往下载</a>。</p>
+          <p class="eyebrow">1.2.5-beta 公测 · 1.2.4 · 1.2.3</p>
+          <h2 id="new-120-h">1.2.5-beta 公测与近期版本的新增功能</h2>
+          <p><strong>1.2.5-beta</strong> 公测为 Windows 桌面端带来五大内置实时 GPU <a href="/ai-video.html">AI 视频画质增强</a>（SDR 转 HDR、1080p 升频至 4K、最高 120 帧插帧、画质修复与神经网络反交错，无需下载额外模型，含统一 AI 徽章、按住 B 键原画对比与 Shift+B 左右分屏对比）；<strong>1.2.4</strong> 修复多显示器不同 DPI 缩放拖动、任务栏遮挡（#801/#805/#806）、CUE/SACD/SMTC 进度与 HTTP/3 广域网传输。<a href="/download.html#beta">获取 1.2.5-beta 公测版</a> · <a href="/download.html">正式版下载</a>。</p>
         </header>
         <ul class="card-grid card-grid-2">
+          <li><a class="card" href="/ai-video.html"><h3>五大实时 GPU AI 视频画质增强（1.2.5-beta 公测，无需下载模型）</h3><p>Windows 播放器内置全套实时 GPU 着色与神经网络管线：AI SDR 转 HDR（Shift+H）、AI 超分辨率（Shift+S，≤1080p 升频至 4K：细节 4K / FSRCNNX / SPAN AI / 动漫 2D ArtCNN）、AI 帧率插帧（最高 120 帧）、AI 画质修复与零逐行开销的 AI 神经网络反交错；配统一「AI」徽章、按住 B / 触控双指对比原画与 Shift+B 左右分屏。</p></a></li>
           <li><a class="card" href="/media-library.html#photos"><h3>相册媒体库与无边框查看器（1.2.2 – 1.2.3）</h3><p>支持 18 种常见图片、29 种相机 RAW、RAW+JPG 配对（全分辨率查看与下载优先配对 JPG）、实况照片与可选家庭视频，提供时间轴、聚类地图、64 位本地 AI 人物与物体识别（不支持 32 位设备）、EXIF 筛选与文件夹视图；无边框查看器在 1.2.3 起支持照片与视频统一上一张/下一张连续切换。</p></a></li>
           <li><a class="card" href="/media-library.html#music-playlists"><h3>音乐播放列表（1.2.2 起）</h3><p>内置「喜欢的歌曲」、跨音乐库同步的自定义播放列表与外部 .m3u / .m3u8 播放列表，带四宫格封面拼图、单曲缩略图、队列另存为播放列表，以及继续收听和历史同步。</p></a></li>
           <li><a class="card" href="/features.html#http3"><h3>HTTP/3（QUIC）与内置 Web 服务器（1.2.2 起）</h3><p>连接 1.2.2+ 媒体服务器（含局域网内置 HTTPS 媒体服务器、不可达时自动回退纯文本 HTTP）、远程 CloudDrive 或已开启 HTTP/3 的反向代理时自动协商 HTTP/3；在「设置 → Web 服务器」中可管理本机 HTTPS 与 HTTP/3（核心 19799/UDP，应用 29799/UDP）；本地代理拦截 IPv4 <code>127.0.0.1</code> 时自动回退 IPv6 环回（<code>[::1]</code>）。</p></a></li>
