@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Video Enhancement — CloudDrive2</title>
-  <meta name="description" content="CloudDrive2 1.2.5-beta real-time GPU AI Video Enhancement suite: AI SDR-to-HDR, AI Super-Resolution up to 4K, VR Viewport 2x Super-Resolution, AI Frame Interpolation, AI Stream Restorer, and AI Neural Deinterlacing — built in with zero extra model downloads.">
+  <meta name="description" content="CloudDrive2 1.2.5-beta2 real-time GPU AI Video Enhancement suite: major cross-platform AI Frame Interpolation (AI FPS) upgrade, AI SDR-to-HDR, AI Super-Resolution up to 4K, VR Viewport 2x Super-Resolution, AI Stream Restorer, and AI Neural Deinterlacing — dedicated AI tab, playlist carry-over, built in with zero model downloads.">
   <link rel="canonical" href="https://www.clouddrive2.com/en/ai-video.html">
   <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/ai-video.html">
   <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/ai-video.html">
@@ -55,9 +55,9 @@
 
     <section class="hero" aria-labelledby="hero-h">
       <div class="container">
-        <p class="eyebrow">1.2.5-beta Public Beta · Real-time GPU Video Enhancement</p>
+        <p class="eyebrow">1.2.5-beta2 Public Beta · Real-time GPU Video Enhancement</p>
         <h1 id="hero-h">AI Video Enhancement</h1>
-        <p class="release-line">Currently in public beta in the Core Web Player (Web 3.2.5-beta) and native CloudDrive2 apps (1.2.5-beta): all real-time GPU and neural video pipelines ship inside the player with zero separate model downloads.</p>
+        <p class="release-line">Currently in public beta in the Core Web Player (Web 3.2.5-beta2) and native CloudDrive2 apps (1.2.5-beta2): all real-time GPU and neural video pipelines ship inside the player with zero separate model downloads.</p>
         <p class="hero-lede">Upgrade SDR classics, compressed cloud rips, interlaced recordings, and VR180/360 streams in real time on your own GPU — with no server transcoding and no model packs to download. Includes AI SDR-to-HDR, AI Super-Resolution up to 4K, VR Viewport 2x Super-Resolution, AI Frame Interpolation, AI Stream Restorer, and AI Neural Deinterlacing, unified under one AI badge with instant hold-to-compare Original and side-by-side split views.</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#overview">Architecture &amp; defaults</a></li>
@@ -74,7 +74,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="/en/web-player.html">Web Player guide</a>
           <a class="btn btn-ghost" href="/en/apps/">Explore the apps</a>
-          <a class="btn btn-ghost" href="/en/download.html#beta">Get 1.2.5-beta</a>
+          <a class="btn btn-ghost" href="/en/download.html#beta">Get 1.2.5-beta2</a>
         </div>
       </div>
     </section>
@@ -88,7 +88,7 @@
           </div>
           <div>
             <p>Unlike Photo Library face and object indexing that requires downloading recognition models, the AI Video Enhancement suite runs directly in your playback GPU pipeline (WebGPU / WebGL2, Metal, OpenGL ES / Vulkan, or DirectX) with <strong>no extra model files to download</strong> and no media-server transcoding.</p>
-            <p><strong>Defaults &amp; per-device storage:</strong> Every enhancement defaults to Off except <strong>AI Neural Deinterlacing</strong>, which defaults to adaptive auto and engages only on interlaced streams (zero GPU overhead on progressive content). Default presets live per device in Settings; in-player adjustments are remembered locally per video on that device without overwriting other devices.</p>
+            <p><strong>Defaults, playlist carry-over &amp; App Pro preview:</strong> Every enhancement defaults to Off except <strong>AI Neural Deinterlacing</strong>, which defaults to adaptive auto and engages only on interlaced streams (zero GPU overhead on progressive content). Toggle <strong>Keep for All Episodes</strong> in the dedicated <code>AI</code> tab (or in Settings) to carry chosen modes across upcoming playlist episodes; leave it off for per-episode isolation. AI Video Enhancements require <a href="/en/pricing.html#app-h">App Pro</a> (<code>Off</code> and <code>Auto Fast</code> deinterlacing stay free), with a <strong>10-second live preview</strong> per video before reverting cleanly with Upgrade / Continue Watching options.</p>
             <p>Built-in stream guards automatically bypass incompatible stages — native HDR10, HLG, Dolby Vision, &gt;1080p video, or streams already at your target refresh rate.</p>
           </div>
         </div>
@@ -114,7 +114,7 @@
           <div>
             <h3>Platform output paths</h3>
             <ul>
-              <li><strong>Web Player (Web 3.2.5-beta)</strong>: Outputs 10-bit wide-gamut HDR via WebGPU on supported browsers/displays (Chrome, Edge in secure contexts) with WebGL2 compatibility fallback.</li>
+              <li><strong>Web Player (Web 3.2.5-beta2)</strong>: Outputs 10-bit wide-gamut HDR via WebGPU on supported browsers/displays (Chrome, Edge in secure contexts) with WebGL2 compatibility fallback.</li>
               <li><strong>Apple / Windows / Meta Quest</strong>: Runs in real time across Metal, DirectX, and VR rendering paths for 2D playback and cinema theater environments.</li>
               <li><strong>Android Phones &amp; Android TV</strong>: Real-time GPU HDR expansion on mobile and TV, plus hardware Dolby Vision RPU and HLG signal output paths on compatible Android TV boxes and televisions.</li>
             </ul>
@@ -186,25 +186,26 @@
     <section class="band band-alt" id="frame-interp" aria-labelledby="frame-interp-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">Motion smoothing</p>
-          <h2 id="frame-interp-h">AI Frame Interpolation</h2>
-          <p>Real-time GPU bidirectional motion estimation with scene-cut protection across Web, Windows, Apple, and Android Phone/TV.</p>
+          <p class="eyebrow">Motion smoothing · Major 1.2.5-beta2 upgrade</p>
+          <h2 id="frame-interp-h">AI Frame Interpolation (AI FPS)</h2>
+          <p>1.2.5-beta2 overhauls AI Frame Interpolation across Windows, Apple, Android, and Web for smoother 48/60/120 fps motion with crisp moving edges free of ringing halos and color blocks.</p>
         </header>
         <div class="split">
           <div>
-            <h3>Four presets</h3>
+            <h3>Four presets &amp; platform upgrades</h3>
             <ul>
-              <li><strong>Off</strong>: Preserves original source frame cadence.</li>
-              <li><strong>Smooth 2x</strong>: Doubles 24→48 fps, 25→50 fps, and 30→60 fps while preserving integer cadence alignment with the original frames.</li>
-              <li><strong>AI 60 fps</strong>: Targets smooth 60 fps output regardless of source frame rate.</li>
-              <li><strong>AI 120 fps</strong>: Targets 120 fps output on ProMotion and supported high-refresh displays and browsers.</li>
+              <li><strong>Four presets</strong>: <strong>Off</strong> (native cadence), <strong>Smooth 2x</strong> (24→48 / 25→50 / 30→60 fps), <strong>AI 60 fps</strong>, and <strong>AI 120 fps</strong> on ProMotion and supported high-refresh displays.</li>
+              <li><strong>Windows</strong>: Replaces temporal blending with a native real-time neural network interpolation engine featuring multi-level bidirectional optical-flow fallback, scene-cut anti-ghosting, and automatic GPU load stepping.</li>
+              <li><strong>Apple (iOS / iPadOS / macOS / tvOS / visionOS)</strong>: Uses system neural frame interpolation where supported with upgraded optical-flow fallback, unlocks 120 fps on ProMotion iPhones, resolves severe frame drops under combined SR + HDR + FPS on iPhone, and improves 1080i Blu-ray handling.</li>
+              <li><strong>Android Phone &amp; TV</strong>: Adds neural network frame interpolation on flagship devices alongside upgraded multi-level optical-flow fallback, scene-cut protection, 1080i field-rate handling, and immediate recovery when switching super-resolution modes.</li>
+              <li><strong>Web (Web 3.2.5-beta2)</strong>: Upgraded optical-flow motion estimation and exact frame pairing eliminate fast-motion block artifacts. Note: browser shaders cannot access system neural frame-interpolation hardware, so complex motion may briefly show halos — use the native apps for best results.</li>
             </ul>
           </div>
           <div>
             <h3>Artifact suppression &amp; bypass</h3>
             <ul>
               <li><strong>Scene-cut &amp; moving-object protection</strong>: Guards rapid scene cuts and foreground motion edges against ghosting and moving-object color blocks.</li>
-              <li><strong>Automatic bypass</strong>: Skips interpolation automatically when the video already meets the target frame rate or is a native Dolby Vision stream.</li>
+              <li><strong>Automatic load stepping &amp; bypass</strong>: Steps down automatically under heavy GPU load to stay smooth, and skips interpolation when the video already meets the target frame rate or is native Dolby Vision.</li>
             </ul>
           </div>
         </div>
@@ -230,7 +231,7 @@
             <h3>Automatic HDR bypass</h3>
             <ul>
               <li><strong>Native HDR / Dolby Vision bypass</strong>: High-dynamic-range masters skip compression restoration automatically so original HDR tone curves stay intact.</li>
-              <li><strong>Unified across Web &amp; apps</strong>: Available in the Web Player (3.2.5-beta) and native flat-screen apps, stacking cleanly before super-resolution.</li>
+              <li><strong>Unified across Web &amp; apps</strong>: Available in the dedicated <code>AI</code> tab on Web (3.2.5-beta2) and native flat-screen apps, stacking cleanly before super-resolution.</li>
             </ul>
           </div>
         </div>
@@ -266,24 +267,24 @@
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">Controls &amp; inspection</p>
-          <h2 id="compare-h">Unified AI Badge, Fast A/B &amp; Side-by-Side Split Compare</h2>
-          <p>Every visual enhancement lives under one player-header AI badge so you can tune presets and verify before/after results at any moment.</p>
+          <h2 id="compare-h">Dedicated AI Tab, Unified Badge &amp; Fast / Split Compare</h2>
+          <p>1.2.5-beta2 gives every visual enhancement a dedicated <code>AI</code> tab with compact cards and a unified header badge so you can tune presets and verify before/after results in one tap.</p>
         </header>
         <ul class="card-grid card-grid-2">
           <li><div class="card">
             <i class="fa-solid fa-sparkles card-icon" aria-hidden="true"></i>
-            <h3>Unified AI header badge</h3>
-            <p>A single <code>AI</code> status badge in the player header lights up whenever any enhancement is actively processing and opens the unified controls in one click or tap.</p>
+            <h3>Dedicated AI tab &amp; header badge</h3>
+            <p>A control-bar shortcut opens the dedicated <code>AI</code> tab featuring compact mode cards, single active-mode descriptions, a <strong>Keep for All Episodes</strong> toggle, and quick reset controls. The top <code>AI</code> badge lights up whenever an enhancement is active.</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-eye card-icon" aria-hidden="true"></i>
-            <h3>Hold-to-Compare Original</h3>
-            <p>Press and hold the top <code>AI</code> badge, use a two-finger touch hold, hold <code>B</code> on desktop or Web, toggle Compare in the Picture panel or TV remote menu, or use the VR headset hold gesture/button to pause all AI while held and restore on release.</p>
+            <h3>Pinned compare bar &amp; hold-to-compare Original</h3>
+            <p>A pinned tap-toggle <strong>Original / Split</strong> bar sits at the bottom of the <code>AI</code> tab. Holding the top <code>AI</code> badge, using a two-finger hold, holding <code>B</code>, or using TV/VR controls also pauses all AI while held and restores on release.</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-table-columns card-icon" aria-hidden="true"></i>
             <h3>Side-by-Side Split Compare (Shift+B)</h3>
-            <p>Press <code>Shift+B</code> or enable <strong>Side-by-Side Split</strong> in the Picture panel to view Original on the left and AI Enhanced on the right during live playback.</p>
+            <p>Press <code>Shift+B</code> or tap <strong>Split</strong> in the compare bar to view Original on the left and AI Enhanced on the right during live playback.</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-circle-question card-icon" aria-hidden="true"></i>
@@ -299,7 +300,7 @@
         <header class="band-head">
           <p class="eyebrow">Availability</p>
           <h2 id="platforms-h">AI Video Enhancement by platform</h2>
-          <p>Feature coverage across the 1.2.5-beta apps and Web 3.2.5-beta player.</p>
+          <p>Feature coverage across the 1.2.5-beta2 apps and Web 3.2.5-beta2 player.</p>
         </header>
         <div class="table-scroll">
           <table class="matrix-table">
@@ -307,7 +308,7 @@
             <thead>
               <tr>
                 <th scope="col">Feature</th>
-                <th scope="col">Web Player<br><span class="cell-note">Web 3.2.5-beta</span></th>
+                <th scope="col">Web Player<br><span class="cell-note">Web 3.2.5-beta2</span></th>
                 <th scope="col">Windows</th>
                 <th scope="col">macOS / iOS / tvOS</th>
                 <th scope="col">Apple Vision Pro</th>
@@ -371,6 +372,15 @@
                 <td class="c"><span class="no">—</span></td>
               </tr>
               <tr>
+                <th scope="row">Dedicated AI tab · Keep for All Episodes</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Flat 2D</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span></td>
+              </tr>
+              <tr>
                 <th scope="row">AI badge · Hold A/B &amp; Split Compare</th>
                 <td class="c"><span class="yes">✓</span><br><span class="cell-note">Badge · 2-finger · B / Shift+B</span></td>
                 <td class="c"><span class="yes">✓</span><br><span class="cell-note">Badge · Touch · B / Shift+B</span></td>
@@ -395,7 +405,14 @@
         <details class="acc" open>
           <summary>Do I need to download separate AI models like Photo Library recognition?</summary>
           <div class="acc-body">
-            <p>No. Every AI Video Enhancement shader and neural pipeline is built directly into Web 3.2.5-beta and the 1.2.5-beta native apps. Update the Core/App and enhancements run locally on your GPU immediately with no model downloads and no external API keys.</p>
+            <p>No. Every AI Video Enhancement shader and neural pipeline is built directly into Web 3.2.5-beta2 and the 1.2.5-beta2 native apps. Update the Core/App and enhancements run locally on your GPU immediately with no model downloads and no external API keys.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Do AI Video Enhancements require App Pro?</summary>
+          <div class="acc-body">
+            <p>Yes. AI SDR-to-HDR, AI Super-Resolution, AI Stream Restorer, AI Frame Interpolation, AI Neural Deinterlacing (<code>Off</code> and <code>Auto Fast</code> stay free), and VR Viewport 2× / 8K Super-Resolution require <a href="/en/pricing.html#app-h">App Pro</a> (account-bound across all platforms). Non-Pro accounts get a <strong>10-second live preview</strong> per video before playback reverts cleanly with Upgrade / Continue Watching options.</p>
           </div>
         </details>
 
@@ -416,7 +433,7 @@
         <details class="acc">
           <summary>Do my AI presets sync across phones, TVs, and desktops?</summary>
           <div class="acc-body">
-            <p>No. Because phones, TV boxes, laptops, and desktop GPUs have very different compute and display capabilities, device defaults stay in Settings on each device and per-video adjustments save locally on the device where you made them.</p>
+            <p>No. Because phones, TV boxes, laptops, and desktop GPUs have very different compute and display capabilities, device defaults stay in Settings on each device. Per-video choices stay local to that device (isolated per episode when <strong>Keep for All Episodes</strong> is off, or carried only within the current playlist when enabled).</p>
           </div>
         </details>
       </div>
@@ -424,10 +441,10 @@
 
     <section class="band band-alt cta-band" aria-labelledby="cta-h">
       <div class="container">
-        <h2 id="cta-h">Try the 1.2.5-beta public beta</h2>
-        <p>The real-time GPU AI Video Enhancement suite is rolling out in the 1.2.5-beta (Web 3.2.5-beta) beta channel. Share your GPU hardware, browser, and playback feedback via GitHub Issues or Telegram.</p>
+        <h2 id="cta-h">Try the 1.2.5-beta2 public beta</h2>
+        <p>The real-time GPU AI Video Enhancement suite is rolling out in the 1.2.5-beta2 (Web 3.2.5-beta2) beta channel. Share your GPU hardware, browser, and playback feedback via GitHub Issues or Telegram.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/en/download.html#beta">Get 1.2.5-beta</a>
+          <a class="btn btn-primary" href="/en/download.html#beta">Get 1.2.5-beta2</a>
           <a class="btn btn-ghost" href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">File a GitHub issue</a>
           <a class="btn btn-ghost" href="https://t.me/cloudnaschat" rel="noopener">Telegram group</a>
         </div>

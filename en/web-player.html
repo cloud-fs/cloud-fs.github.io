@@ -60,7 +60,7 @@
       <div class="container">
         <p class="eyebrow">Core service · web interface</p>
         <h1>The web player</h1>
-        <p class="release-line">Web player introduced in 1.2.0 · 1.2.5-beta public beta (Web 3.2.5-beta) adds five real-time GPU <a href="/en/ai-video.html">AI Video Enhancements</a> (SDR-to-HDR, 4K Super-Resolution, Frame Interpolation, Stream Restorer &amp; Neural Deinterlacing) with a unified AI badge and split compare (building on 1.2.3 subtitle styling &amp; HDR/DV SDR thumbnails)</p>
+        <p class="release-line">Web player introduced in 1.2.0 · 1.2.5-beta2 public beta (Web 3.2.5-beta2) overhauls AI Frame Interpolation (AI FPS) smoothness and quality and adds a dedicated <code>AI</code> tab, Keep for All Episodes, and App Pro 10-second preview for the built-in real-time GPU <a href="/en/ai-video.html">AI Video Enhancements</a> (zero model downloads), plus dual-subtitle anti-overlap (#829, #832), stronger overlay contrast (#833), and nested BoxSet routing (#831)</p>
         <p class="hero-lede">The core service's web interface has a player of its own: click a video, a song, a disc image or a CUE sheet in the file manager and it plays right in the browser, with no app to install and no media server needed. With the <a href="/en/media-server.html">media server</a> on, films and music on the Media pages play in it too. The browser handles formats it can play directly; other supported formats are demuxed, decoded and rendered in the page. This covers most common audio and video formats without server transcoding; supported formats and output limits are detailed below.</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#where">Where it plays</a></li>
@@ -134,7 +134,7 @@
               <li><strong>Picture</strong>: when the browser plays the video itself you can choose Fit, Fill or Stretch, and there is a Pan &amp; Scan button, picture-in-picture, and AirPlay in Safari; decoded in the page, none of these are there.</li>
               <li><strong>Speed</strong>: 0.25× to 3× when the browser plays it, up to 2× when decoded in the page.</li>
               <li><strong>Full screen</strong>: double-click the picture or press F. A phone turns to landscape in full screen, and on iPhone videos decoded in the page go full screen too.</li>
-              <li><strong>Keys</strong>: Space or K to pause, ← → to go back or forward 5 seconds (10 with Shift), ↑ ↓ for volume, M to mute, F for full screen, N and P for next and previous, A and C to cycle audio and subtitles, Esc to leave; from 1.2.5-beta press <code>Shift+H</code> for AI SDR-to-HDR, <code>Shift+S</code> for AI Super-Resolution, hold <code>B</code> to compare Original, and press <code>Shift+B</code> for Side-by-Side Split compare. On a phone, double-tap the left or right side to skip 10 seconds, and press and hold with two fingers to compare Original.</li>
+              <li><strong>Keys</strong>: Space or K to pause, ← → to go back or forward 5 seconds (10 with Shift), ↑ ↓ for volume, M to mute, F for full screen, N and P for next and previous, A and C to cycle audio and subtitles, Esc to leave; from 1.2.5-beta2 press <code>Shift+H</code> for AI SDR-to-HDR, <code>Shift+S</code> for AI Super-Resolution, hold <code>B</code> to compare Original, and press <code>Shift+B</code> for Side-by-Side Split compare. On a phone, double-tap the left or right side to skip 10 seconds, and press and hold with two fingers to compare Original.</li>
               <li>The time at the end of the seek bar switches between the length and the time left. On a page opened over HTTPS the screen stays on while a video plays.</li>
             </ul>
             <div class="note">
@@ -173,9 +173,9 @@
     <section class="band band-dark" id="ai-video" aria-labelledby="ai-video-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">1.2.5-beta Public Beta · Web 3.2.5-beta</p>
+          <p class="eyebrow">1.2.5-beta2 Public Beta · Web 3.2.5-beta2</p>
           <h2 id="ai-video-h">Real-time GPU AI Video Enhancement (WebGPU / WebGL2)</h2>
-          <p>The Web Player runs all five AI Video Enhancements directly on your GPU inside the browser — <strong>with zero separate model files to download</strong> and no server-side transcoding. See the dedicated <a href="/en/ai-video.html">AI Video Enhancement guide</a> for all presets and stream guards, or install via the <a href="/en/download.html#beta">1.2.5-beta public beta</a>.</p>
+          <p>The Web Player runs all five AI Video Enhancements directly on your GPU inside the browser — <strong>with zero separate model files to download</strong> and no server-side transcoding. Requires App Pro (Off and Auto Fast deinterlacing stay free), with a 10-second live preview per video for non-Pro accounts. See the dedicated <a href="/en/ai-video.html">AI Video Enhancement guide</a> for all presets and stream guards, or install via the <a href="/en/download.html#beta">1.2.5-beta2 public beta</a>.</p>
         </header>
         <div class="split">
           <div>
@@ -183,18 +183,18 @@
             <ul>
               <li><strong>AI SDR-to-HDR (Shift+H)</strong>: Off / Auto (Cinema) / Vivid presets with skin-tone and highlight protection, bypassing native HDR and Dolby Vision streams automatically; supports WebGPU 10-bit wide-gamut HDR output with WebGL2 fallback.</li>
               <li><strong>AI Super-Resolution (Shift+S)</strong>: Upscales ≤1080p video in real time up to 4K via Detail 4K (Fast), FSRCNNX (Live-Action A), SPAN AI (Live-Action B), and Anime (2D ArtCNN), bypassing &gt;1080p and native Dolby Vision.</li>
-              <li><strong>AI Frame Interpolation</strong>: Off / Smooth 2x (24→48, 30→60) / AI 60 fps / AI 120 fps motion smoothing with scene-cut protection, bypassing high-fps and native Dolby Vision streams.</li>
+              <li><strong>AI Frame Interpolation (upgraded in 1.2.5-beta2)</strong>: Off / Smooth 2x (24→48, 30→60) / AI 60 fps / AI 120 fps motion smoothing with upgraded optical-flow motion estimation, exact frame pairing to eliminate fast-motion block artifacts, and scene-cut protection (bypasses high-fps and native Dolby Vision streams).</li>
               <li><strong>AI Stream Restorer</strong>: Content-aware deblocking, denoising, and debanding (Off / Auto AI Adaptive / Stream Clean / Heavy Restore) preserving film grain and anime line-art while bypassing native HDR / Dolby Vision.</li>
               <li><strong>AI Neural Deinterlacing</strong>: Enabled in adaptive auto mode by default — engages on interlaced 480i/576i/1080i streams with sharp static subtitles and stays idle at zero GPU cost on progressive videos.</li>
             </ul>
           </div>
           <div>
-            <h3>Unified AI badge, fast A/B &amp; split compare</h3>
+            <h3>Dedicated AI tab, playlist carry-over &amp; compare</h3>
             <ul>
-              <li><strong>Unified AI badge</strong>: A single header <code>AI</code> status badge shows active modules at a glance and opens quick controls.</li>
-              <li><strong>Hold-to-Compare Original</strong>: Hold the header <code>AI</code> badge, hold with two fingers on touchscreens, or hold <code>B</code> on a keyboard to pause all AI and view Original; release to resume.</li>
-              <li><strong>Side-by-Side Split (Shift+B)</strong>: Press <code>Shift+B</code> or toggle Side-by-Side Split in the Picture panel to compare Left Original vs. Right AI Enhanced live.</li>
-              <li><strong>Local defaults</strong>: Everything except AI Neural Deinterlacing starts Off; configure per-browser defaults in Web Settings while per-title overrides stay local. Open over HTTPS or a local secure context for full WebGPU capabilities.</li>
+              <li><strong>Dedicated AI tab &amp; shortcut</strong>: AI Video Enhancements live in their own compact <code>AI</code> tab with a header/control-bar shortcut, pinned tap-toggle Original / Split compare bar, and quick reset controls.</li>
+              <li><strong>Hold-to-Compare &amp; Side-by-Side Split (Shift+B)</strong>: Hold the header <code>AI</code> badge, hold with two fingers on touchscreens, or hold <code>B</code> on a keyboard to view Original and release to resume; press <code>Shift+B</code> or tap Split in the compare bar for Left Original vs. Right AI Enhanced.</li>
+              <li><strong>Keep for All Episodes &amp; local defaults</strong>: Everything except AI Neural Deinterlacing starts Off. Turn on "Keep for All Episodes" in the AI tab (or "Keep AI Enhancements Across Playlist" in Web Settings) to carry modes across upcoming playlist episodes; turn it off to isolate overrides per episode. Open over HTTPS or a local secure context for full WebGPU capabilities.</li>
+              <li><strong>App Pro &amp; 10-second preview</strong>: Requires App Pro (Off and Auto Fast deinterlacing stay free); non-Pro accounts can try a 10-second live preview per video before playback returns cleanly to the original picture.</li>
             </ul>
           </div>
         </div>
@@ -290,7 +290,7 @@
         <header class="band-head">
           <p class="eyebrow">Comparison</p>
           <h2 id="compare-h">The web player and the apps</h2>
-          <p>The web player needs nothing installed: open the web interface and watch. The <a href="/en/apps/">CloudDrive2 App</a>'s player plays more formats, can bitstream sound to an AV receiver and switch the TV's display mode, and has disc menus and live AI subtitles. Apple here means Mac, iPhone, iPad, Apple TV and Apple Vision Pro; Android means Android phones, tablets, TV boxes and Meta Quest. As of 1.2.5-beta (Web 3.2.5-beta).</p>
+          <p>The web player needs nothing installed: open the web interface and watch. The <a href="/en/apps/">CloudDrive2 App</a>'s player plays more formats, can bitstream sound to an AV receiver and switch the TV's display mode, and has disc menus and live AI subtitles. Apple here means Mac, iPhone, iPad, Apple TV and Apple Vision Pro; Android means Android phones, tablets, TV boxes and Meta Quest. As of 1.2.5-beta2 (Web 3.2.5-beta2).</p>
         </header>
 
         <h3>Video and HDR</h3>
@@ -308,7 +308,7 @@
               <tr><th scope="row">Dolby Vision profiles 5 and 8</th><td>Dolby Vision in Safari; WebGPU dynamic display mapping in Chrome and Edge (extended HDR on HDR displays, SDR fallback)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Dolby Vision profile 7 full enhancement layer</th><td>HDR10 base layer only (dynamic display mapping when software decoded)</td><td class="yes">✓</td><td>✓ device-dependent (not Quest)</td><td class="yes">✓</td></tr>
               <tr><th scope="row">Switch the TV's frame rate and HDR mode</th><td class="no">—</td><td>Apple TV; Mac refresh rate only</td><td>TV boxes</td><td class="yes">✓</td></tr>
-              <tr><th scope="row"><a href="/en/ai-video.html">AI Video Enhancement (1.2.5-beta public beta)</a></th><td>✓ Five real-time GPU modes (WebGPU / WebGL2, no model download)</td><td>✓ Five real-time modes; Vision Pro adds VR Viewport 2× SR</td><td>✓ Five real-time modes (TV hardware DV/HLG paths); Quest adds VR Viewport 2× SR &amp; 2D SDR/SR</td><td class="yes">✓ Five real-time GPU modes (no model download)</td></tr>
+              <tr><th scope="row"><a href="/en/ai-video.html">AI Video Enhancement (1.2.5-beta2 public beta)</a></th><td>✓ Five real-time GPU modes (WebGPU / WebGL2, no model download)</td><td>✓ Five real-time modes; Vision Pro adds VR Viewport 2× SR</td><td>✓ Five real-time modes (TV hardware DV/HLG paths); Quest adds VR Viewport 2× SR &amp; 2D SDR/SR</td><td class="yes">✓ Five real-time GPU modes (no model download)</td></tr>
             </tbody>
           </table>
         </div>
