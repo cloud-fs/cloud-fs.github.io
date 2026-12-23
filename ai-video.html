@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI 视频画质增强 — CloudDrive2</title>
-  <meta name="description" content="CloudDrive2 1.2.5-beta2 内置实时 GPU AI 视频画质增强：大幅升级跨平台 AI 帧率插帧（AI FPS），涵盖 AI SDR 转 HDR、AI 超分辨率至 4K、VR 视口 2 倍超分、AI 画质修复与 AI 神经网络反交错，配独立 AI 标签页、剧集沿用与对比栏，无需下载模型文件。">
+  <meta name="description" content="CloudDrive2 1.2.5 内置实时 GPU AI 视频画质增强：涵盖 AI 帧率插帧（AI FPS）、AI SDR 转 HDR、AI 超分辨率至 4K、VR 视口 2 倍超分、AI 画质修复与 AI 神经网络反交错，配独立 AI 标签页、可移动分屏对比线、2x/4x 放大镜与剧集沿用，无需下载模型文件。">
   <link rel="canonical" href="https://www.clouddrive2.com/ai-video.html">
   <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/ai-video.html">
   <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/ai-video.html">
@@ -55,9 +55,9 @@
 
     <section class="hero" aria-labelledby="hero-h">
       <div class="container">
-        <p class="eyebrow">1.2.5-beta2 公测 · 实时 GPU 画质增强</p>
+        <p class="eyebrow">1.2.5 起 · 实时 GPU 画质增强</p>
         <h1 id="hero-h">AI 视频画质增强</h1>
-        <p class="release-line">适用于 Core 网页播放器（Web 3.2.5-beta2）与全平台 CloudDrive2 原生应用（1.2.5-beta2）：全部实时 GPU 着色与神经网络管线均已内置，无需下载额外模型文件。</p>
+        <p class="release-line">适用于 Core 网页播放器（Web 3.2.5）与全平台 CloudDrive2 原生应用（1.2.5）：全部实时 GPU 着色与神经网络管线均已内置，无需下载额外模型文件。</p>
         <p class="hero-lede">直接对云端与本地视频进行实时 GPU 画质重构，不需要服务器转码，也不需要占用磁盘空间下载模型包。涵盖 AI SDR 转 HDR、AI 超分辨率（至高 4K）、VR 视口 2 倍超分、AI 帧率插帧、AI 画质修复与 AI 神经网络反交错，并配合顶部统一「AI」状态徽章、随时按住对比原画以及左右分屏实时对比。</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#overview">架构与默认行为</a></li>
@@ -74,7 +74,7 @@
         <div class="btn-row">
           <a class="btn btn-primary" href="/web-player.html">网页播放器说明</a>
           <a class="btn btn-ghost" href="/apps/">查看全平台应用</a>
-          <a class="btn btn-ghost" href="/download.html#beta">获取 1.2.5-beta2 公测版</a>
+          <a class="btn btn-ghost" href="/download.html">下载 1.2.5 正式版</a>
         </div>
       </div>
     </section>
@@ -114,7 +114,7 @@
           <div>
             <h3>平台与输出路径</h3>
             <ul>
-              <li><strong>网页播放器（Web 3.2.5-beta2）</strong>：在支持 WebGPU 的 Chrome / Edge 与安全上下文下输出 10-bit 广色域 HDR 画面，不支持扩展 HDR 时平滑回退到高对比 WebGL2 / 兼容显示。</li>
+              <li><strong>网页播放器（Web 3.2.5）</strong>：在支持 WebGPU 的 Chrome / Edge 与安全上下文下输出 10-bit 广色域 HDR 画面，不支持扩展 HDR 时平滑回退到高对比 WebGL2 / 兼容显示。</li>
               <li><strong>Apple / Windows / Meta Quest</strong>：全平台 2D 播放与沉浸影院支持 Metal / DirectX / GPU 实时映射输出。</li>
               <li><strong>Android 与 Android TV</strong>：移动与电视端支持实时 GPU 扩展 HDR；兼容杜比视界或 HLG 输出的 Android TV 盒子与电视还支持硬件杜比视界 RPU 与 HLG 信号直通路径。</li>
             </ul>
@@ -186,9 +186,9 @@
     <section class="band band-alt" id="frame-interp" aria-labelledby="frame-interp-h">
       <div class="container">
         <header class="band-head">
-          <p class="eyebrow">流畅运动 · 1.2.5-beta2 大幅升级</p>
+          <p class="eyebrow">流畅运动 · 1.2.5 全平台升级</p>
           <h2 id="frame-interp-h">AI 帧率插帧（AI FPS）</h2>
-          <p>1.2.5-beta2 对 Windows、Apple、Android 与网页端 AI 帧率插帧进行了全面升级，带来更顺滑的 48 / 60 / 120 帧播放效果，运动边缘清晰锐利、减少光晕与色块。</p>
+          <p>1.2.5 对 Windows、Apple、Android 与网页端 AI 帧率插帧进行了全面升级，带来更顺滑的 48 / 60 / 120 帧播放效果，运动边缘清晰锐利、减少光晕与色块。</p>
         </header>
         <div class="split">
           <div>
@@ -198,7 +198,7 @@
               <li><strong>Windows</strong>：升级为原生实时神经网络插帧引擎，提供多级双向光流自动回退、场景切换防重影与显卡负载自动降档。</li>
               <li><strong>Apple（iOS / iPadOS / macOS / tvOS / visionOS）</strong>：支持系统神经网络帧率插帧与高精度光流回退，解锁 ProMotion iPhone 120 帧播放，优化 iPhone 同时开启超分、HDR 与插帧时的流畅度，并改进 1080i 蓝光处理。</li>
               <li><strong>Android 手机与 TV</strong>：旗舰设备支持神经网络 AI 帧率插帧，并升级多级光流回退与场景切换防重影保护；改进 1080i 隔行帧率处理，切换超分后插帧立即恢复。</li>
-              <li><strong>网页端（Web 3.2.5-beta2）</strong>：大幅改进高速运动光流估计与帧配对准确性以消除运动物体色块。提示：浏览器着色器插帧无法调用系统级神经网络插帧硬件，复杂快速运动下可能短暂出现边缘光晕，原生应用效果最佳。</li>
+              <li><strong>网页端（Web 3.2.5）</strong>：大幅改进高速运动光流估计与帧配对准确性以消除运动物体色块。提示：浏览器着色器插帧无法调用系统级神经网络插帧硬件，复杂快速运动下可能短暂出现边缘光晕，原生应用效果最佳。</li>
             </ul>
           </div>
           <div>
@@ -231,7 +231,7 @@
             <h3>自动跳过保护</h3>
             <ul>
               <li><strong>原生 HDR / 杜比视界自动旁路</strong>：通常高质量封装的原生 HDR 与杜比视界片源无需额外修复，系统会自动旁路避免改变其原有暗场编码。</li>
-              <li><strong>网页与原生同步生效</strong>：在 Web（3.2.5-beta2）与各平面客户端内均可在独立「AI」标签页即时启用并与超分串联。</li>
+              <li><strong>网页与原生同步生效</strong>：在 Web（3.2.5）与各平面客户端内均可在独立「AI」标签页即时启用并与超分串联。</li>
             </ul>
           </div>
         </div>
@@ -267,8 +267,8 @@
       <div class="container">
         <header class="band-head">
           <p class="eyebrow">控制与验证</p>
-          <h2 id="compare-h">独立「AI」标签页、统一徽章与即时 / 分屏对比</h2>
-          <p>1.2.5-beta2 将所有 AI 视频增强整合到独立的「AI」标签页与顶部状态徽章下，卡片更紧凑，随时一键检验前后对比效果。</p>
+          <h2 id="compare-h">独立「AI」标签页、可移动分屏线与 2x/4x 放大镜</h2>
+          <p>1.2.5 将所有 AI 视频增强整合到独立的「AI」标签页与顶部状态徽章下，卡片更紧凑，配可拖动分屏对比线与圆形原画对比放大镜，随时一键检验前后对比效果。</p>
         </header>
         <ul class="card-grid card-grid-2">
           <li><div class="card">
@@ -283,8 +283,8 @@
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-table-columns card-icon" aria-hidden="true"></i>
-            <h3>左右分屏实时对比（Shift+B）</h3>
-            <p>按 <code>Shift+B</code> 或点击对比栏「分屏对比」，屏幕左侧渲染原始视频画面、右侧实时渲染叠加后的 AI 增强画面，动态视频播放过程中并排检视高光扩展、4K 清晰度、插帧流畅度、降噪修复与去拉丝效果。</p>
+            <h3>可移动分屏线（Shift+B）与 2x/4x 放大镜（Shift+L）</h3>
+            <p>按 <code>Shift+B</code> 或点击对比栏「分屏对比」，屏幕左侧渲染原始画面、右侧实时渲染叠加后的 AI 增强画面，分割线支持在 5%–95% 范围自由拖动（双击复位）；按 <code>Shift+L</code> 或点击放大镜开关呼出圆形 2 倍 / 4 倍原画与增强对比放大镜，实时检视细节差异。</p>
           </div></li>
           <li><div class="card">
             <i class="fa-solid fa-circle-question card-icon" aria-hidden="true"></i>
@@ -300,7 +300,7 @@
         <header class="band-head">
           <p class="eyebrow">平台矩阵</p>
           <h2 id="platforms-h">各平台功能覆盖对比</h2>
-          <p>以下列出了 1.2.5-beta2（Web 3.2.5-beta2）在所有客户端与网页端上各自提供的 AI 视频画质增强能力。</p>
+          <p>以下列出了 1.2.5（Web 3.2.5）在所有客户端与网页端上各自提供的 AI 视频画质增强能力。</p>
         </header>
         <div class="table-scroll">
           <table class="matrix-table">
@@ -308,7 +308,7 @@
             <thead>
               <tr>
                 <th scope="col">功能</th>
-                <th scope="col">网页播放器<br><span class="cell-note">Web 3.2.5-beta2</span></th>
+                <th scope="col">网页播放器<br><span class="cell-note">Web 3.2.5</span></th>
                 <th scope="col">Windows</th>
                 <th scope="col">macOS / iOS / tvOS</th>
                 <th scope="col">Apple Vision Pro</th>
@@ -381,13 +381,13 @@
                 <td class="c"><span class="no">—</span></td>
               </tr>
               <tr>
-                <th scope="row">统一 AI 徽章 · 按住对比 / 分屏对比</th>
-                <td class="c"><span class="yes">✓</span><br><span class="cell-note">徽章 · 双指 · B / Shift+B</span></td>
-                <td class="c"><span class="yes">✓</span><br><span class="cell-note">徽章 · 触控 · B / Shift+B</span></td>
-                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含 tvOS 面板切换</span></td>
+                <th scope="row">统一 AI 徽章 · 按住对比 / 可移动分屏线 / 2x·4x 放大镜</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">徽章 · 双指 · B / Shift+B / Shift+L</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">徽章 · 触控 · B / Shift+B / Shift+L</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含 tvOS 面板切换与放大镜</span></td>
                 <td class="c"><span class="yes">✓</span><br><span class="cell-note">含沉浸捏住按住对比</span></td>
-                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含双指与 TV 对比</span></td>
-                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含左手 X 键按住对比</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含双指、放大镜与 TV 对比</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含左手 X 键按住对比与分屏线</span></td>
               </tr>
             </tbody>
           </table>
@@ -405,7 +405,7 @@
         <details class="acc" open>
           <summary>需要像相册人物/物体 AI 一样额外下载模型文件吗？</summary>
           <div class="acc-body">
-            <p>不需要。所有 AI 视频画质增强算法和着色管线均已直接编译内置在 CloudDrive2 网页前端（Web 3.2.5-beta2）与各原生应用安装包（1.2.5-beta2）中，更新到对应版本即可直接在 GPU 上使用，不会占用额外磁盘空间下载模型文件，也不需要配置外部 API 密钥。</p>
+            <p>不需要。所有 AI 视频画质增强算法和着色管线均已直接编译内置在 CloudDrive2 网页前端（Web 3.2.5）与各原生应用安装包（1.2.5）中，更新到对应版本即可直接在 GPU 上使用，不会占用额外磁盘空间下载模型文件，也不需要配置外部 API 密钥。</p>
           </div>
         </details>
 
@@ -441,10 +441,10 @@
 
     <section class="band band-alt cta-band" aria-labelledby="cta-h">
       <div class="container">
-        <h2 id="cta-h">体验 1.2.5-beta2 公测版</h2>
-        <p>实时 GPU AI 视频画质增强正在 1.2.5-beta2（Web 3.2.5-beta2）公测通道推进。欢迎在体验后通过 GitHub Issues 或 Telegram 交流群反馈显卡型号、浏览器版本与具体片源效果。</p>
+        <h2 id="cta-h">升级至 1.2.5 立即体验</h2>
+        <p>实时 GPU AI 视频画质增强已在 CloudDrive2 1.2.5（Web 3.2.5）正式版中全平台上线。欢迎在体验后通过 GitHub Issues 或 Telegram 交流群反馈显卡型号、浏览器版本与具体片源效果。</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/download.html#beta">获取 1.2.5-beta2 公测版</a>
+          <a class="btn btn-primary" href="/download.html">下载 1.2.5 正式版</a>
           <a class="btn btn-ghost" href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">在 GitHub 提 issue</a>
           <a class="btn btn-ghost" href="https://t.me/cloudnaschat" rel="noopener">Telegram 交流群</a>
         </div>

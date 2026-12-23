@@ -61,7 +61,7 @@
       <div class="container">
         <p class="eyebrow">核心会员 + App Pro</p>
         <h1>媒体服务器</h1>
-        <p class="release-line">1.2.0 起内置媒体服务器 · 1.2.2 新增相册媒体库、音乐播放列表、中文拼音首字母搜索、双字幕、客户端本地 AI 字幕回传、按库暂停后台处理与 HTTP/3 支持 · 1.2.3 新增从客户端删除媒体、官方 Emby 与原生 Jellyfin 10.11.x 兼容、单视频整季合集识别与「设置 → 媒体 → 媒体服务器」整合入口</p>
+        <p class="release-line">1.2.0 起内置媒体服务器 · 1.2.2 新增相册媒体库、音乐播放列表、中文拼音首字母搜索、双字幕、客户端本地 AI 字幕回传、按库暂停后台处理与 HTTP/3 支持 · 1.2.3 新增从客户端删除媒体、官方 Emby 与原生 Jellyfin 10.11.x 兼容 · 1.2.4 – 1.2.5 新增多设备压缩同步与 Sync 存储清理、Emby 4.8 / Kodi 深度兼容与全类别增量同步、以及多服务端私有媒体库删除同步（无界面服务端与锁屏期间继续后台同步）</p>
         <p class="hero-lede">电脑或 NAS 上的 CloudDrive2 核心服务可以作为媒体服务器：由它统一扫描你的<a href="/media-library.html">媒体库</a>（电影、剧集、混合、音乐、图书与<a href="/media-library.html#photos">相册</a>），识别影片、整理音乐播放列表和本地相册，再提供给你的各台设备。CloudDrive2 应用连接后直接显示服务器上的媒体库，不再自己扫描；Infuse、SenPlayer 以及 Emby 和 Jellyfin 的播放器可以像连接 Jellyfin 服务器一样连接它；在浏览器中也可以浏览和播放。第三方播放器和媒体网页通过服务器转发原文件播放，不会收到网盘直链；CloudDrive2 应用仍可通过本机的同账号网盘播放。服务器不转码。</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#overview">概览</a></li>
@@ -319,7 +319,7 @@
         <header class="band-head">
           <p class="eyebrow">其他播放器</p>
           <h2 id="players-h">Emby 和 Jellyfin 播放器</h2>
-          <p>Infuse、SenPlayer 以及官方 Emby（4.7+/4.8+/4.9+）和原生 Jellyfin 10.11.x 客户端可以像连接对应服务器一样连接媒体服务器（1.2.3 起支持与原版 Jellyfin、Emby 客户端兼容，不再只是 Web 包装；「最新剧集」查询也更快）。播放器不需要自己的会员，使用服务器账号的会员即可。</p>
+          <p>Infuse、SenPlayer 以及官方 Emby（4.7+/4.8+/4.9+）、Kodi（含 SyncQueue 增量同步）和原生 Jellyfin 10.11.x 客户端可以像连接对应服务器一样连接媒体服务器（1.2.5 深度兼容 Emby 4.8 请求头与 API 密钥、稳定数字 ID、跨电影/剧集/分季/人物/合集/播放列表增量同步、直连原文件地址，并修复个人资料收藏持久化）。播放器不需要自己的会员，使用服务器账号的会员即可。</p>
         </header>
         <ol class="steps">
           <li>

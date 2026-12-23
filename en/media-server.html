@@ -61,7 +61,7 @@
       <div class="container">
         <p class="eyebrow">Core plan + App Pro</p>
         <h1>Media Server</h1>
-        <p class="release-line">Introduced in 1.2.0 · 1.2.2 adds Photo Library, Music Playlists, Chinese Pinyin-initial search, Dual Subtitles, device-side subtitle sync-back, per-library pause/resume and HTTP/3 support · 1.2.3 adds remote Media Deletion, official Emby &amp; native Jellyfin 10.11.x compatibility, single-video season-pack scanning and consolidated Settings → Media → Media Server</p>
+        <p class="release-line">Introduced in 1.2.0 · 1.2.2 adds Photo Library, Music Playlists, Chinese Pinyin-initial search, Dual Subtitles, device-side subtitle sync-back, per-library pause/resume and HTTP/3 support · 1.2.3 adds remote Media Deletion and official Emby / Jellyfin 10.11.x compatibility · 1.2.4 – 1.2.5 adds compressed multi-device sync &amp; Sync storage cleanup, deep Emby 4.8 / Kodi compatibility with incremental sync, and cross-server private library deletion sync (continuing in background on headless servers and while locked)</p>
         <p class="hero-lede">The CloudDrive2 core service on a computer or NAS can work as a media server. It scans your <a href="/en/media-library.html">media libraries</a> (movies, TV shows, mixed, music, books and <a href="/en/media-library.html#photos">photos</a>) once, identifies titles, organizes music playlists and local photo libraries, and serves the result to all your devices. A CloudDrive2 app connected to it shows the server's libraries and stops scanning on its own; Infuse, SenPlayer and Emby and Jellyfin players connect to it as they would to a Jellyfin server; and a browser can browse and play too. Third-party players and the Media web page play original files relayed by the server, without receiving cloud-provider direct links. CloudDrive2 apps can still play through their own CloudDrive2 with the same cloud account. The server never transcodes.</p>
         <ul class="chips">
           <li><a class="chip chip-video" href="#overview">Overview</a></li>
@@ -319,7 +319,7 @@
         <header class="band-head">
           <p class="eyebrow">Other players</p>
           <h2 id="players-h">Emby and Jellyfin players</h2>
-          <p>Infuse, SenPlayer, official Emby apps (4.7+/4.8+/4.9+) and native Jellyfin 10.11.x clients can connect to the media server just like their own servers (1.2.3 fixes protocol compatibility and speeds up Latest Episode queries). Players need no plan of their own; the server account's plans cover them.</p>
+          <p>Infuse, SenPlayer, official Emby apps (4.7+/4.8+/4.9+), Kodi (with SyncQueue incremental sync), and native Jellyfin 10.11.x clients can connect to the media server just like their own servers (1.2.5 adds full Emby 4.8 headers/API-key support, deterministic numeric IDs, incremental sync across movies, shows, seasons, people, box sets, and playlists, direct original stream URLs, and persistent profile favorites). Players need no plan of their own; the server account's plans cover them.</p>
         </header>
         <ol class="steps">
           <li>
