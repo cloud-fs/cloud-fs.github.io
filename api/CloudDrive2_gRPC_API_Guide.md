@@ -1,9 +1,10 @@
 # CloudDrive2 gRPC API Developer's Guide
 
-Version: 1.2.0
+Version: 1.2.7-beta
 
 ## Table of Contents
 
+- [What's New in 1.2.7-beta](#whats-new-in-127-beta)
 - [What's New in 1.2.0](#whats-new-in-120)
 - [What's New in 1.1.2](#whats-new-in-112)
 - [What's New in 1.1.1](#whats-new-in-111)
@@ -47,6 +48,18 @@ Version: 1.2.0
 - [Data Types Reference](#data-types-reference)
 - [Error Handling](#error-handling)
 - [Best Practices](#best-practices)
+
+---
+
+## What's New in 1.2.7-beta
+
+The downloadable [Proto schema](clouddrive.proto) is updated for 1.2.7-beta. Existing RPC names remain compatible; the additions below require a 1.2.7-beta core.
+
+- `ExportUploadFileList(ExportUploadFileListRequest)` returns `ExportUploadFileListResult`: performs a chunked server-side export of filtered upload tasks to a CloudDrive cloud folder (`DestType.CloudFolder = 0`) or a server local folder (`DestType.LocalFolder = 1`) in UTF-8 CSV (with BOM and formula-injection guard) or TXT format. Supports `filter`, optional `statusFilter`, optional `operatorTypeFilter`, and `failedOnly`. When `fileName` is empty the server generates a name (appending `_1`..`_50` on cloud folder collision). Returns `exportedCount = 0` without creating a file when no tasks match, and rejects cloud root `/` with `INVALID_ARGUMENT`. Requires `allow_get_transfer_tasks`, `allow_create_file`, and `allow_write` (plus `allow_list_local` for `LocalFolder`). See [ExportUploadFileList](#exportuploadfilelist).
+- `UploadFileInfo.sourcePath` (field 9) returns the display source path of an upload task (root-trimmed for cloud paths; local source paths require `allow_list_local`).
+- `GetUploadFileListResult.totalCountFiltered` (field 6) reports the total number of tasks matching the active filters.
+
+CloudDrive Connect / Server Music Receiver and Media Server pairing use separate protocols outside the core file-management gRPC API.
 
 ---
 
@@ -1174,7 +1187,7 @@ The `clouddrive.proto` file contains:
 
 ### Version Compatibility
 
-**Current Version:** 1.2.0
+**Current Version:** 1.2.7-beta
 
 Always use the proto file from the same version as your CloudDrive2 server to ensure compatibility. You can check your server version using the `GetRuntimeInfo` method.
 
@@ -3496,8 +3509,11 @@ message GetUploadFileListResult {
   double globalBytesPerSecond = 3;
   uint64 totalBytes = 4;
   uint64 finishedBytes = 5;
+  uint32 totalCountFiltered = 6;
 }
 ```
+
+Each `UploadFileInfo` also includes `string sourcePath = 9;` in 1.2.7-beta (root-trimmed for cloud paths; local source paths require `allow_list_local`).
 
 **Example (Python):**
 ```python
@@ -3512,6 +3528,65 @@ request = clouddrive_pb2.GetUploadFileListRequest(
 result = stub.GetUploadFileList(request, metadata=auth_metadata)
 print(f"Total uploads: {result.totalCount}")
 print(f"Upload speed: {result.globalBytesPerSecond / 1024 / 1024:.2f} MB/s")
+```
+
+---
+
+#### ExportUploadFileList
+
+Exports upload tasks (chunked server-side) matching the specified filters to a CloudDrive cloud folder or a server local folder as UTF-8 CSV or TXT.
+
+**Required permissions:** `allow_get_transfer_tasks`, `allow_create_file`, and `allow_write` (`allow_list_local` is also required when `destType` is `LocalFolder`).
+
+**Request:** `ExportUploadFileListRequest`
+```protobuf
+message ExportUploadFileListRequest {
+  enum DestType {
+    CloudFolder = 0;
+    LocalFolder = 1;
+  }
+  enum ExportFormat {
+    Csv = 0;
+    Txt = 1;
+  }
+  DestType destType = 1;
+  string destFolder = 2;
+  string fileName = 3;
+  ExportFormat format = 4;
+  string filter = 5;
+  optional UploadFileInfo.Status statusFilter = 6;
+  optional UploadFileInfo.OperatorType operatorTypeFilter = 7;
+  bool failedOnly = 8;
+}
+```
+
+**Response:** `ExportUploadFileListResult`
+```protobuf
+message ExportUploadFileListResult {
+  bool success = 1;
+  string errorMessage = 2;
+  uint64 exportedCount = 3;
+  string destFilePath = 4;
+}
+```
+
+**Notes:**
+- CSV exports start with a UTF-8 BOM, guard leading spreadsheet formula characters, and use the columns `Status,Operator,SourcePath,DestPath,Size,TransferredBytes,ErrorMessage`.
+- Leaving `fileName` empty lets the server generate a filename automatically (appending `_1`..`_50` if a file with that name already exists in a cloud folder).
+- If no tasks match, no file is created and `exportedCount` is `0`.
+- Exporting to the cloud root `/` fails with `INVALID_ARGUMENT`.
+
+**Example (Python):**
+```python
+request = clouddrive_pb2.ExportUploadFileListRequest(
+    destType=clouddrive_pb2.ExportUploadFileListRequest.CloudFolder,
+    destFolder="/123云盘/exports",
+    fileName="",
+    format=clouddrive_pb2.ExportUploadFileListRequest.Csv,
+    failedOnly=True,
+)
+result = stub.ExportUploadFileList(request, metadata=auth_metadata)
+print(f"Exported {result.exportedCount} tasks to {result.destFilePath}")
 ```
 
 ---
@@ -9856,9 +9931,9 @@ This guide covers the complete CloudDrive2 gRPC API with:
 - ✅ **Security guidelines**
 - ✅ **Complete working examples**
 
-**API Version:** 1.2.0
+**API Version:** 1.2.7-beta
 
 ---
 
-*Last Updated: 2026-11-25*
+*Last Updated: 2027-01-01*
 *Copyright © 2026 CloudDrive. All rights reserved.*

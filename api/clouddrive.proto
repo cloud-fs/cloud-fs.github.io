@@ -11,7 +11,7 @@ import "google/protobuf/descriptor.proto";
 // Define a custom option for versioning.
 extend google.protobuf.FileOptions { string version = 50001; }
 
-option (version) = "1.2.0";
+option (version) = "1.2.7-beta";
 
 service CloudDriveFileSrv {
   // public methods, no authorization is required
@@ -225,6 +225,9 @@ service CloudDriveFileSrv {
   // file name filter
   rpc GetUploadFileList(GetUploadFileListRequest)
       returns (GetUploadFileListResult) {}
+  // export upload tasks (chunked server-side) to a cloud folder or server local folder
+  rpc ExportUploadFileList(ExportUploadFileListRequest)
+      returns (ExportUploadFileListResult) {}
   // cancel all upload tasks
   rpc CancelAllUploadFiles(google.protobuf.Empty)
       returns (google.protobuf.Empty) {}
@@ -1347,6 +1350,7 @@ message UploadFileInfo {
   string errorMessage = 6;
   OperatorType operatorType = 7;
   Status statusEnum = 8;
+  string sourcePath = 9;
 }
 message GetUploadFileListRequest {
   bool getAll = 1;
@@ -1363,6 +1367,30 @@ message GetUploadFileListResult {
   uint64 totalBytes = 4;
   uint64 finishedBytes = 5;
   uint32 totalCountFiltered = 6;
+}
+message ExportUploadFileListRequest {
+  enum DestType {
+    CloudFolder = 0;
+    LocalFolder = 1;
+  }
+  enum ExportFormat {
+    Csv = 0;
+    Txt = 1;
+  }
+  DestType destType = 1;
+  string destFolder = 2;
+  string fileName = 3;
+  ExportFormat format = 4;
+  string filter = 5;
+  optional UploadFileInfo.Status statusFilter = 6;
+  optional UploadFileInfo.OperatorType operatorTypeFilter = 7;
+  bool failedOnly = 8;
+}
+message ExportUploadFileListResult {
+  bool success = 1;
+  string errorMessage = 2;
+  uint64 exportedCount = 3;
+  string destFilePath = 4;
 }
 message TaskError {
   google.protobuf.Timestamp time = 1;

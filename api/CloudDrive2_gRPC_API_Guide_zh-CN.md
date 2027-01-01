@@ -1,9 +1,10 @@
 # CloudDrive2 gRPC API 开发者指南
 
-版本: 1.2.0
+版本: 1.2.7-beta
 
 ## 目录
 
+- [1.2.7-beta 新增功能](#127-beta-新增功能)
 - [1.2.0 新增功能](#120-新增功能)
 - [1.1.2 版本新特性](#112-版本新特性)
 - [1.1.1 版本新特性](#111-版本新特性)
@@ -47,6 +48,18 @@
 - [数据类型参考](#数据类型参考)
 - [错误处理](#错误处理)
 - [最佳实践](#最佳实践)
+
+---
+
+## 1.2.7-beta 新增功能
+
+[可下载的 Proto 定义](clouddrive.proto)已更新到 1.2.7-beta。现有 RPC 名称保持兼容，以下新增接口和字段需要 1.2.7-beta 核心。
+
+- `ExportUploadFileList(ExportUploadFileListRequest)` 返回 `ExportUploadFileListResult`：在服务端按块筛选并导出上传任务到 CloudDrive 云端文件夹（`DestType.CloudFolder = 0`）或服务端本地文件夹（`DestType.LocalFolder = 1`），支持 UTF-8 CSV（带 BOM 及公式注入防护）和 TXT 格式。支持 `filter`、可选 `statusFilter`、可选 `operatorTypeFilter` 和 `failedOnly`。`fileName` 留空时由服务端自动命名（云端同名时追加 `_1`..`_50`）。无匹配任务时不创建文件并返回 `exportedCount = 0`；云端根目录 `/` 会返回 `INVALID_ARGUMENT`。调用需要 `allow_get_transfer_tasks`、`allow_create_file` 与 `allow_write` 权限（导出到 `LocalFolder` 还需 `allow_list_local`）。详见 [ExportUploadFileList](#exportuploadfilelist)。
+- `UploadFileInfo.sourcePath`（字段 9）返回上传任务的源路径显示值（云端路径会裁剪令牌根目录前缀；本地源路径需要 `allow_list_local` 权限）。
+- `GetUploadFileListResult.totalCountFiltered`（字段 6）返回符合当前筛选条件的上传任务总数。
+
+CloudDrive Connect / 服务端音乐接收端与媒体服务器配对使用独立协议，不属于本文档描述的核心文件管理 gRPC API。
 
 ---
 
@@ -1172,7 +1185,7 @@ python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. clouddrive.pr
 
 ### 版本兼容性
 
-**当前版本:** 1.2.0
+**当前版本:** 1.2.7-beta
 
 始终使用与 CloudDrive2 服务器相同版本的 proto 文件以确保兼容性。您可以使用 `GetRuntimeInfo` 方法检查服务器版本。
 
@@ -3497,8 +3510,11 @@ message GetUploadFileListResult {
   double globalBytesPerSecond = 3;
   uint64 totalBytes = 4;
   uint64 finishedBytes = 5;
+  uint32 totalCountFiltered = 6;
 }
 ```
+
+在 1.2.7-beta 中，每条 `UploadFileInfo` 新增 `string sourcePath = 9;`（云端路径会裁剪令牌根目录前缀；本地源路径需要 `allow_list_local` 权限）。
 
 **示例 (Python):**
 ```python
@@ -3513,6 +3529,65 @@ request = clouddrive_pb2.GetUploadFileListRequest(
 result = stub.GetUploadFileList(request, metadata=auth_metadata)
 print(f"总上传数: {result.totalCount}")
 print(f"上传速度: {result.globalBytesPerSecond / 1024 / 1024:.2f} MB/s")
+```
+
+---
+
+#### ExportUploadFileList
+
+在服务端分块导出符合筛选条件的上传任务到 CloudDrive 云端文件夹或服务端本地文件夹（支持 UTF-8 CSV 或 TXT）。
+
+**所需权限：** `allow_get_transfer_tasks`、`allow_create_file` 和 `allow_write`（当 `destType` 为 `LocalFolder` 时还需 `allow_list_local`）。
+
+**请求:** `ExportUploadFileListRequest`
+```protobuf
+message ExportUploadFileListRequest {
+  enum DestType {
+    CloudFolder = 0;
+    LocalFolder = 1;
+  }
+  enum ExportFormat {
+    Csv = 0;
+    Txt = 1;
+  }
+  DestType destType = 1;
+  string destFolder = 2;
+  string fileName = 3;
+  ExportFormat format = 4;
+  string filter = 5;
+  optional UploadFileInfo.Status statusFilter = 6;
+  optional UploadFileInfo.OperatorType operatorTypeFilter = 7;
+  bool failedOnly = 8;
+}
+```
+
+**响应:** `ExportUploadFileListResult`
+```protobuf
+message ExportUploadFileListResult {
+  bool success = 1;
+  string errorMessage = 2;
+  uint64 exportedCount = 3;
+  string destFilePath = 4;
+}
+```
+
+**说明：**
+- CSV 导出文件带 UTF-8 BOM，对以公式字符开头的单元格进行防护，列名为 `Status,Operator,SourcePath,DestPath,Size,TransferredBytes,ErrorMessage`。
+- `fileName` 留空时由服务端自动生成文件名；云端目录存在同名文件时会自动追加 `_1`..`_50`。
+- 没有匹配任务时不会创建文件，直接返回 `exportedCount = 0`。
+- 目标为云端根目录 `/` 时返回 `INVALID_ARGUMENT`。
+
+**示例 (Python):**
+```python
+request = clouddrive_pb2.ExportUploadFileListRequest(
+    destType=clouddrive_pb2.ExportUploadFileListRequest.CloudFolder,
+    destFolder="/123云盘/exports",
+    fileName="",
+    format=clouddrive_pb2.ExportUploadFileListRequest.Csv,
+    failedOnly=True,
+)
+result = stub.ExportUploadFileList(request, metadata=auth_metadata)
+print(f"已导出 {result.exportedCount} 条任务至 {result.destFilePath}")
 ```
 
 ---
@@ -9908,9 +9983,9 @@ class FileManager
 - ✅ **安全准则**
 - ✅ **完整的工作示例**
 
-**API 版本:** 1.2.0
+**API 版本:** 1.2.7-beta
 
 ---
 
-*最后更新: 2026-11-25*
+*最后更新: 2027-01-01*
 *版权所有 © 2026 CloudDrive. 保留所有权利.*
