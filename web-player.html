@@ -102,6 +102,10 @@
           <span class="note-title">会员</span>
           <p>文件管理中的播放不需要会员。HDR、杜比视界、蓝光 ISO、DSD 和 SACD 需要 App Pro，没有时可以试播 10 秒。「媒体」页面需要媒体服务器，也就是服务器账号同时有核心会员和 App Pro。见<a href="/pricing.html#app-h">会员与价格</a>。</p>
         </div>
+        <div class="note">
+          <span class="note-title">1.2.7-beta（Web 3.2.7-beta）公测新增</span>
+          <p>浏览器端新增<a href="/audiophile-audio.html#browser-dop">纯浏览器 Float32 DoP（最高 705.6 kHz）与 Hi-Res AudioWorklet</a>（含流式 PCM / <strong>64-bit 浮点 WAV 解码</strong>、文件管理内嵌封面与<a href="/audiophile-audio.html#dac-sample-rate">各系统 DAC 采样率设置指南</a>）、<strong>逐字增强 LRC 歌词</strong>、<strong>HDR Vivid</strong> 与 <a href="/video-grading.html#web-hdr">WebGPU 16-bit 扩展 HDR 输出</a>、3D LUT 与实时监看示波器、<a href="/video-grading.html#pip-and-parity">文档画中画（独立双字幕小窗）</a>，以及 <a href="/connect.html">CloudDrive Connect 免登录 <code>/?page=remote</code> 远程音乐控制</a>（并在文件、设置与媒体页面自动监测本机服务器接收端的实时状态栏、封面与专辑信息；播放器内 <code>Q</code> 键多版本切换已在 1.2.6 上线）。</p>
+        </div>
       </div>
     </section>
 
@@ -212,8 +216,8 @@
           <div>
             <h3>格式</h3>
             <ul>
-              <li>支持 MP3、AAC、FLAC、Apple Lossless（ALAC）和 APE，解码方式见下方「两种播放方式」；WAV、Opus、OGG 通常由浏览器播放，是否支持取决于浏览器。WavPack、TTA 等不能播放。</li>
-              <li><strong>DSD</strong>：DSF 和 DSDIFF（包括 DST 压缩的）在页面中转为 PCM 播放。<strong>SACD ISO</strong> 播放立体声区的音轨，由服务器按音轨切分。</li>
+              <li>支持 MP3、AAC、FLAC、Apple Lossless（ALAC）和 APE，解码方式见下方「两种播放方式」；WAV、Opus、OGG 通常由浏览器播放，是否支持取决于浏览器（Web 3.2.7-beta 起新增页面内流式 PCM 解码，支持 <strong>64-bit 浮点 WAV</strong>，并在文件管理播放音频时自动读取内嵌封面）。WavPack、TTA 等不能播放。</li>
+              <li><strong>DSD</strong>：DSF 和 DSDIFF（包括 DST 压缩的）默认在页面中转为 PCM 播放；在系统采样率匹配外接 USB DAC 时，也支持纯浏览器 DoP 输出（见<a href="/audiophile-audio.html#dac-sample-rate">各系统 DAC 采样率设置指南</a>）。<strong>SACD ISO</strong> 播放立体声区的音轨，由服务器按音轨切分。</li>
               <li><strong>CUE 整轨</strong>按音轨播放。DTS-CD 抓轨（WAV 中的 DTS）解码后以立体声播放。</li>
               <li><strong>杜比全景声</strong>：M4A 中的 E-AC-3 全景声在 Safari 和 Edge 中由系统的杜比解码器播放；其他浏览器播放其 5.1 声床，以立体声输出。</li>
               <li>高解析度音乐按浏览器的输出采样率播放。</li>
@@ -274,7 +278,7 @@
           <div>
             <h3>网页播放器做不到的</h3>
             <ul>
-              <li>浏览器不能把杜比、DTS、TrueHD 的源码输出到功放，也不能独占声卡或把 DSD 原样送到解码器；在页面中解码的声音以立体声输出。</li>
+              <li>浏览器不能把杜比、DTS、TrueHD 的源码输出到功放，也不能独占声卡或输出 Native DSD（外接 USB DAC 匹配系统采样率后可使用纯浏览器 DoP，见<a href="/audiophile-audio.html#dac-sample-rate">设置指南</a>）；在页面中解码的声音以立体声输出。</li>
               <li>浏览器不能切换电视或显示器的帧率和 HDR 模式。</li>
               <li>没有蓝光和 DVD 的光碟菜单，DVD 和 VC-1 编码的视频不能播放（可以「复制链接」用其他播放器打开）。</li>
               <li>需要这些的，请用 <a href="/apps/">CloudDrive2 App</a>，连接同一个媒体服务器即可。</li>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comic Super-Resolution, Redesigned Windows App &amp; Library Upgrades — CloudDrive2</title>
+  <meta name="description" content="CloudDrive2 1.2.7-beta (public beta): real-time 2×/4× Comic Super-Resolution, a faster and smoother Windows desktop app (no extra runtimes, seamless upgrade), quick private library lock/unlock, global TMDB image quality &amp; full-page backdrops, chunked upload task export, and Web book/PDF progress sync.">
+  <link rel="canonical" href="https://www.clouddrive2.com/en/comic-reading.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/comic-reading.html">
+  <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/comic-reading.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/comic-reading.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CloudDrive2">
+  <meta property="og:title" content="Comic Super-Resolution, Redesigned Windows App &amp; Library Upgrades — CloudDrive2">
+  <meta property="og:description" content="Built-in real-time 2×/4× Comic Super-Resolution, a faster and smoother Windows desktop app, quick private library lock, global TMDB image quality, and chunked upload task export.">
+  <meta property="og:url" content="https://www.clouddrive2.com/en/comic-reading.html">
+  <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/all.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{var t=localStorage.getItem("cd2-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script src="/js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+      <a class="brand" href="/en/"><img class="brand-mark" src="/img/clouddrive-h.svg" alt="CloudDrive2" width="170" height="30"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="170" height="30" aria-hidden="true"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/apps/">Apps</a></li>
+        <li><a href="/en/features.html">Core features</a></li>
+        <li><a href="/en/pricing.html">Pricing</a></li>
+        <li><a href="/en/download.html">Download</a></li>
+        <li><a href="/en/partners.html">Partners</a></li>
+        <li><a href="/en/help.html">Help</a></li>
+        <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li class="nav-lang"><a lang="zh-CN" hreflang="zh-CN" href="/comic-reading.html">中文</a></li>
+        <li><button type="button" class="theme-toggle" aria-label="Switch between light and dark theme">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container">
+        <p class="eyebrow">1.2.7-beta · Web 3.2.7-beta · Public Beta</p>
+        <h1 id="hero-h">Comic Super-Resolution, Redesigned Windows App &amp; Library Upgrades</h1>
+        <p class="release-line">Available now in CloudDrive2 1.2.7-beta and Web 3.2.7-beta: upgraded comic upscaling, a faster and smoother Windows desktop experience, quick private library lock/unlock, global TMDB image quality, fixed full-page detail backdrops, and chunked upload task export.</p>
+        <p class="hero-lede">Real-time comic upscaling ships inside the apps and web reader with zero model downloads — sharpening scanned line art up to 2×/4× with debanding while keeping OCR text selection and screen-reader layers intact. On Windows, the desktop client launches faster, scrolls smoother, and installs more cleanly than ever.</p>
+        <ul class="chips">
+          <li><a class="chip chip-subs" href="#overview">Reading overview</a></li>
+          <li><a class="chip chip-video" href="#comic-sr">Comic Super-Resolution</a></li>
+          <li><a class="chip chip-cloud" href="#windows-upgrade">Redesigned Windows app</a></li>
+          <li><a class="chip chip-cloud" href="#library-upgrades">Library &amp; transfer upgrades</a></li>
+          <li><a class="chip" href="#platforms">Platform matrix</a></li>
+          <li><a class="chip" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/en/media-library.html">Media Library guide</a>
+          <a class="btn btn-ghost" href="/en/connect.html">CloudDrive Connect</a>
+          <a class="btn btn-ghost" href="/en/download.html#beta">Download 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark band-tight" id="overview" aria-labelledby="overview-h">
+      <div class="container">
+        <div class="port-card">
+          <div>
+            <p class="eyebrow">Comic &amp; ebook reading</p>
+            <h2 id="overview-h">Built-in 2×/4× upscaling · Instant compare · Accessible text layer</h2>
+          </div>
+          <div>
+            <p><strong>Comic Super-Resolution</strong> needs no separate model download, toggles cleanly between 2×/4× modes and debanding, and keeps OCR text selection and screen-reader overlays layered right on top of the upscaled page.</p>
+          </div>
+        </div>
+        <div class="table-scroll" style="margin-top: var(--s6);">
+          <svg class="ui-sketch" viewBox="0 0 880 220" role="img" aria-labelledby="comic-sketch-title comic-sketch-desc">
+            <title id="comic-sketch-title">Comic Super-Resolution 4x split preview</title>
+            <desc id="comic-sketch-desc">A comic page split between Original on the left and 4x Anime AI with Deband on the right with a hold-B compare divider.</desc>
+
+            <rect x="130" y="18" width="620" height="184" rx="14" class="sk-chrome" />
+            <rect x="130" y="18" width="620" height="184" rx="14" class="sk-off" />
+
+            <!-- Split comparison line -->
+            <line x1="440" y1="30" x2="440" y2="192" class="sk-on-stroke" stroke-width="2" />
+            <circle cx="440" cy="112" r="12" class="sk-on" />
+            <text x="440" y="116" text-anchor="middle" class="sk-btn-text" font-size="11">⇄</text>
+
+            <!-- Left half: Original -->
+            <rect x="156" y="42" width="128" height="24" rx="12" class="sk-off" />
+            <text x="220" y="58" text-anchor="middle" class="sk-sub">Original (hold B)</text>
+            <rect x="166" y="84" width="246" height="28" rx="6" class="sk-off" />
+            <rect x="166" y="122" width="180" height="36" rx="6" class="sk-off" />
+
+            <!-- Right half: 4x Anime AI -->
+            <rect x="462" y="42" width="150" height="24" rx="12" class="sk-on" />
+            <text x="537" y="58" text-anchor="middle" class="sk-btn-text" font-size="11">4× Anime AI + Deband</text>
+            <rect x="466" y="84" width="250" height="28" rx="6" class="sk-on-stroke" />
+            <rect x="466" y="122" width="204" height="36" rx="6" class="sk-on-stroke" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="comic-sr" aria-labelledby="comic-sr-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Comic &amp; manga clarity</p>
+          <h2 id="comic-sr-h">Comic Super-Resolution (2× / 4×)</h2>
+          <p>Reconstruct sharp ink lines and clean shaded areas in real time on compressed <code>.cbz</code> / <code>.cbr</code> archives and fixed-layout comic pages.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Modes &amp; instant compare</h3>
+            <ul>
+              <li><strong>Four modes</strong>: <strong>Off</strong>, <strong>2× Detail</strong>, <strong>2× Anime AI</strong>, and <strong>4× Anime AI</strong>, paired with an independent <strong>Deband &amp; Clean</strong> toggle.</li>
+              <li><strong>Compare Original</strong>: Hold <code>B</code> on desktop or click <strong>Compare Original</strong> to inspect line detail before and after upscaling.</li>
+              <li><strong>Pro preview</strong>: Part of <a href="/en/pricing.html#app-h">App Pro</a>, with a <strong>10-second live preview</strong> that reverts automatically to Off on non-Pro accounts.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Cross-platform engines &amp; accessibility</h3>
+            <ul>
+              <li><strong>Web</strong>: Runs built-in anime neural upscaling via WebGPU with automatic WebGL2 fallback — zero model downloads.</li>
+              <li><strong>Apple / Android / Windows</strong>: Uses Metal, OpenGL ES 3.0, and fast anti-ringing edge-directed sharpening respectively, with memory-safe resolution caps.</li>
+              <li><strong>Preserves text layers</strong>: OCR selection and screen-reader semantics remain layered above the upscaled page.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="windows-upgrade" aria-labelledby="windows-upgrade-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">1.2.7-beta · Windows Desktop Upgrade</p>
+          <h2 id="windows-upgrade-h">A faster, smoother Windows desktop app</h2>
+          <p>Redesigned for quicker startup, smoother scrolling, and cleaner installation (version <code>1.2.7.1</code>) across Windows x64 and ARM64.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Faster, cleaner &amp; effortless to upgrade</h3>
+            <ul>
+              <li><strong>Faster startup &amp; fluid browsing</strong>: A redesigned GPU-accelerated interface keeps large cloud folders and poster walls smooth with lower resource usage across Windows x64 and ARM64.</li>
+              <li><strong>Clean standalone install</strong>: No extra system runtimes to install beforehand (the installer only handles WinFsp for mounting drives) — download, install, and start right away.</li>
+              <li><strong>Seamless in-place upgrade</strong>: First launch automatically carries over your existing settings, mounts, media server connections, libraries, watch/reading progress, custom <code>.cube</code> LUTs, and Blu-ray caches with nothing to reconfigure.</li>
+              <li><strong>Complete desktop experience</strong>: File Manager, multi-cloud mounts, transfers (including chunked upload task export), performance monitor, system tray, screen-reader accessibility, file associations, and in-app auto-updater.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Upgraded playback, audio &amp; readers</h3>
+            <ul>
+              <li><strong>Cinema-grade video &amp; dual subtitles</strong>: Built-in AI Video Enhancements and frame interpolation, 3D LUTs &amp; live scopes, Dolby Vision &amp; HDR Vivid, Blu-ray disc menus, embedded/secondary PGS &amp; styled secondary ASS subtitles, on-device Live AI subtitles (source track picker &amp; resume), portrait-video window sizing, and customizable keyboard shortcuts.</li>
+              <li><strong>Audiophile audio &amp; Remote Controller</strong>: WASAPI exclusive &amp; <strong>ASIO</strong> output (DoP up to DSD1024), SACD ISO &amp; XML sidecars, gapless playback, four-mode visualizer stage &amp; 10-band DSP, word-by-word &amp; embedded lyrics, plus login-less Remote Controller and Remote Music Receiver under Settings → Audio.</li>
+              <li><strong>All-in-one built-in readers</strong>: Dedicated image viewer, fast PDF reader, text reader, and EPUB/comic reader with 2×/4× Comic Super-Resolution and vertical CJK layout.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="library-upgrades" aria-labelledby="library-upgrades-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">More in 1.2.7-beta</p>
+          <h2 id="library-upgrades-h">Private libraries, TMDB artwork &amp; transfer upgrades</h2>
+          <p>Building on 1.2.6, 1.2.7-beta introduces practical library and transfer upgrades across platforms.</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-lock card-icon" aria-hidden="true"></i>
+            <h3>Quick private library lock/unlock &amp; auto-focused PIN</h3>
+            <p>Media Home adds a one-click toolbar Lock/Unlock button, sidebar library items show private lock badges, and PIN modals auto-focus input across Web, Apple, Android, and Windows.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-image card-icon" aria-hidden="true"></i>
+            <h3>Global TMDB image quality &amp; full-page backdrops</h3>
+            <p>Choose Standard / High / Original TMDB artwork resolution globally (automatically refreshes saved artwork and improves Apple TV 4K clarity), enjoy fixed full-page backdrops on actor and title detail pages, and get instant cached-first Home loading and faster Next Up.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-file-export card-icon" aria-hidden="true"></i>
+            <h3>Chunked upload task export</h3>
+            <p>Export queued or failed chunked upload tasks to a cloud or local folder via Core, the Web Tasks page, and the Windows desktop app.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-arrows-rotate card-icon" aria-hidden="true"></i>
+            <h3>Web book/PDF progress sync &amp; platform polish</h3>
+            <p>Adds CloudDrive2 Sync book/PDF reading progress sync to the Web reader, alongside unified season-poster selection styling, vertical episode hero posters, and hardened downloader resume recovery.</p>
+          </div></li>
+        </ul>
+        <div class="note">
+          <span class="note-title">Already live in 1.2.6 (carried forward in 1.2.7-beta)</span>
+          <p>Cross-library auto version grouping (shared progress, deduplicated Continue Watching / Next Up, and Web in-player <code>Q</code> version switching), default-on <code>.nomedia</code> folder exclusion across all six library types, direct <code>.strm</code> playback in Files, and the leaner Android universal APK (~377 MB → ~142 MB) shipped in <strong>1.2.6</strong> and remain included in 1.2.7-beta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="platforms" aria-labelledby="platforms-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Platform matrix</p>
+          <h2 id="platforms-h">Platform support in 1.2.7-beta</h2>
+          <p>Platform availability of comic super-resolution, the redesigned Windows desktop app, and library upgrades across CloudDrive2 1.2.7-beta (Web 3.2.7-beta).</p>
+        </header>
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">Comic super-resolution, redesigned Windows app, and library upgrades matrix</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Web<br><span class="cell-note">3.2.7-beta</span></th>
+                <th scope="col">Apple</th>
+                <th scope="col">Android / Quest VR</th>
+                <th scope="col">Windows<br><span class="cell-note">x64 / ARM64</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Comic Super-Resolution (2× / 4× + Deband)</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Redesigned fast Windows desktop app (no extra runtimes / seamless upgrade)</th>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Quick private library lock/unlock &amp; sidebar badge</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Global TMDB image quality &amp; full-page detail backdrops</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Chunked upload task export (cloud / local folder)</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">Via Core</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">Via Core</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-h">Common questions</h2>
+        </header>
+
+        <details class="acc" open>
+          <summary>Does Comic Super-Resolution require downloading model files?</summary>
+          <div class="acc-body">
+            <p>No. Everything ships built into the apps and web reader. Comic Super-Resolution requires <a href="/en/pricing.html#app-h">App Pro</a>, with a <strong>10-second live preview</strong> that reverts automatically to Off for non-Pro accounts.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Do I need to reconfigure anything when upgrading to the new 1.2.7-beta Windows app?</summary>
+          <div class="acc-body">
+            <p>No. Installing over your existing version automatically carries over all settings, mounts, media server connections, libraries, watch/reading progress, custom <code>.cube</code> LUTs, and Blu-ray caches. There are no extra system runtimes to install — the installer only handles WinFsp for drive mounting.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Do global TMDB image quality and quick private lock change server library visibility?</summary>
+          <div class="acc-body">
+            <p>Global TMDB image quality lets you choose Standard / High / Original artwork resolution and refreshes stored artwork URLs accordingly. Quick private lock/unlock and PIN prompts only toggle your active session's unlocked state without altering a library's privacy flag on the server. Default-on <code>.nomedia</code> exclusion and direct <code>.strm</code> playback (introduced in 1.2.6) remain active in 1.2.7-beta.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band cta-band" aria-labelledby="cta-h">
+      <div class="container">
+        <h2 id="cta-h">Explore more of 1.2.7-beta</h2>
+        <p>Return to the homepage overview of all 1.2.7-beta features or download the 1.2.7-beta public beta and 1.2.6 stable release.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/en/#upcoming-1-2-7">1.2.7-beta overview</a>
+          <a class="btn btn-ghost" href="/en/connect.html">CloudDrive Connect</a>
+          <a class="btn btn-ghost" href="/en/download.html#beta">Download 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="brand-mark" src="/img/clouddrive-h.svg" alt="" width="147" height="26"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="147" height="26" aria-hidden="true">
+          <p>Multi-cloud storage · local mounting · cinema-grade media playback</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/en/apps/">Apps</a></li>
+            <li><a href="/en/features.html">Core features</a></li>
+            <li><a href="/en/pricing.html">Pricing</a></li>
+            <li><a href="/en/download.html">Download</a></li>
+            <li><a href="/en/partners.html">Partners</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Support</h2>
+          <ul>
+            <li><a href="/en/help.html">Help &amp; setup</a></li>
+            <li><a href="/en/docker.html">Docker</a></li>
+            <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API docs</a></li>
+            <li><a href="https://t.me/cloudnaschat" rel="noopener">Telegram chat</a></li>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal &amp; contact</h2>
+          <ul>
+            <li><a href="/privacy.html">Privacy policy</a></li>
+            <li><a href="/eula.html">User agreement</a></li>
+            <li><a href="/account-deletion.html">Delete your account</a></li>
+            <li><a href="mailto:waytechcloudfs@gmail.com">waytechcloudfs@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CloudDrive2</p>
+        <p><a lang="zh-CN" hreflang="zh-CN" href="/comic-reading.html">中文</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

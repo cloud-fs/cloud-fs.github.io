@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>专业视频调色、监看示波器与扩展 HDR — CloudDrive2</title>
+  <meta name="description" content="CloudDrive2 1.2.7-beta（公开测试）带来 3D 色彩 LUT (.cube)、创意后处理着色器、实时监看示波器、HDR Vivid 动态色调映射、WebGPU 16-bit 扩展 HDR、文档画中画、自定义桌面快捷键（macOS / Windows）、macOS 画面缩放平移、MKV 实时 AI 字幕源轨选择及 Android TV DV+EL 零卡顿预读。">
+  <link rel="canonical" href="https://www.clouddrive2.com/video-grading.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/video-grading.html">
+  <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/video-grading.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/video-grading.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CloudDrive2">
+  <meta property="og:title" content="专业视频调色、监看示波器与扩展 HDR — CloudDrive2">
+  <meta property="og:description" content="内置与自定义 3D LUT、后处理着色器、实时亮度与色彩示波器、WebGPU 扩展 HDR 输出、独立画中画与播放器内多版本切换。">
+  <meta property="og:url" content="https://www.clouddrive2.com/video-grading.html">
+  <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/all.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{var t=localStorage.getItem("cd2-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script src="/js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="主导航">
+      <a class="brand" href="/"><img class="brand-mark" src="/img/clouddrive-h.svg" alt="CloudDrive2" width="170" height="30"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="170" height="30" aria-hidden="true"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="打开菜单">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="/">主页</a></li>
+        <li><a href="/apps/">应用</a></li>
+        <li><a href="/features.html">核心功能</a></li>
+        <li><a href="/pricing.html">会员</a></li>
+        <li><a href="/download.html">下载</a></li>
+        <li><a href="/partners.html">合作伙伴</a></li>
+        <li><a href="/help.html">帮助</a></li>
+        <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li class="nav-lang"><a lang="en" hreflang="en" href="/en/video-grading.html">English</a></li>
+        <li><button type="button" class="theme-toggle" aria-label="切换深色/浅色主题">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container">
+        <p class="eyebrow">1.2.7-beta 测试版 · Web 3.2.7-beta</p>
+        <h1 id="hero-h">专业视频调色、监看示波器与扩展 HDR</h1>
+        <p class="release-line">适用于 CloudDrive2 1.2.7-beta 与 Web 3.2.7-beta（现已开放公测）：全平台新增内置与自定义 3D LUT、胶片级后处理着色器、实时亮度与色彩监看示波器、HDR Vivid 动态色调映射、浏览器扩展 HDR、文档画中画、自定义桌面快捷键及实时 AI 字幕源轨选择。</p>
+        <p class="hero-lede">所有画面风格化、HDR 动态映射与亮度监看均在播放端 GPU 实时完成，不经服务器转码。支持为整季剧集一键沿用画面设置、自定义播放器键盘快捷键，并在受限硬件路径（如 Apple 杜比视界 Profile 5 系统原生通路）下明确提示可用状态。</p>
+        <ul class="chips">
+          <li><a class="chip chip-video" href="#overview">渲染管线与剧集沿用</a></li>
+          <li><a class="chip chip-video" href="#luts-shaders">3D LUT 与着色器</a></li>
+          <li><a class="chip chip-subs" href="#scopes">监看示波器与逐帧</a></li>
+          <li><a class="chip chip-video" href="#web-hdr">Web 扩展 HDR</a></li>
+          <li><a class="chip" href="#pip-and-parity">画中画与操作对齐</a></li>
+          <li><a class="chip" href="#platforms">平台矩阵</a></li>
+          <li><a class="chip" href="#faq">常见问题</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/ai-video.html">AI 视频画质增强</a>
+          <a class="btn btn-ghost" href="/web-player.html">网页播放器说明</a>
+          <a class="btn btn-ghost" href="/download.html#beta">下载 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark band-tight" id="overview" aria-labelledby="overview-h">
+      <div class="container">
+        <div class="port-card">
+          <div>
+            <p class="eyebrow">本机 GPU 管线</p>
+            <h2 id="overview-h">应用于所有剧集 · 硬件能力透明提示</h2>
+          </div>
+          <div>
+            <p>画面调色、着色器与示波器直接串联在客户端或浏览器的本地 GPU 渲染管线中。开启<strong>「应用于所有剧集」</strong>后，当前剧集选定的画面参数（包含网页端画面比例、旋转与翻转）会自动沿用到播放列表的后续剧集。</p>
+            <p>当某些影片运行在系统原生杜比视界渲染通道（例如 Apple 平台的杜比视界 Profile 5）而无法叠加自定义 LUT 着色器时，界面会显示明确的不可用提示。</p>
+          </div>
+        </div>
+        <div class="table-scroll" style="margin-top: var(--s6);">
+          <svg class="ui-sketch" viewBox="0 0 880 210" role="img" aria-labelledby="video-pipe-title video-pipe-desc">
+            <title id="video-pipe-title">GPU 视频调色、监看示波器与输出管线示意</title>
+            <desc id="video-pipe-desc">视频帧解码或经过 WebGPU HDR 映射后，依次通过 3D 色彩 LUT、创意后处理着色器，最后同时输出至显示屏幕或文档画中画窗口，并分流提供实时监看示波器 HUD 数据。</desc>
+
+            <rect x="20" y="64" width="154" height="82" rx="10" class="sk-chrome" />
+            <rect x="20" y="64" width="154" height="82" rx="10" class="sk-off" />
+            <text x="97" y="99" text-anchor="middle" class="sk-title">解码 / HDR 映射</text>
+            <text x="97" y="122" text-anchor="middle" class="sk-sub">WebGPU / Metal / DX</text>
+
+            <line x1="174" y1="105" x2="210" y2="105" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="210,105 202,100 202,110" class="sk-on" />
+
+            <rect x="214" y="64" width="150" height="82" rx="10" class="sk-chrome" />
+            <rect x="214" y="64" width="150" height="82" rx="10" class="sk-on-stroke" />
+            <text x="289" y="99" text-anchor="middle" class="sk-title">3D 色彩 LUT</text>
+            <text x="289" y="122" text-anchor="middle" class="sk-sub">内置 / 自定义 .cube</text>
+
+            <line x1="364" y1="105" x2="400" y2="105" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="400,105 392,100 392,110" class="sk-on" />
+
+            <rect x="404" y="64" width="158" height="82" rx="10" class="sk-chrome" />
+            <rect x="404" y="64" width="158" height="82" rx="10" class="sk-on-stroke" />
+            <text x="483" y="99" text-anchor="middle" class="sk-title">后处理着色器</text>
+            <text x="483" y="122" text-anchor="middle" class="sk-sub">胶片光晕 / CAS / .wgsl</text>
+
+            <line x1="562" y1="90" x2="626" y2="62" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="626,62 616,60 620,69" class="sk-on" />
+            <line x1="562" y1="120" x2="626" y2="148" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="626,148 620,141 616,150" class="sk-on" />
+
+            <rect x="630" y="24" width="228" height="72" rx="10" class="sk-on" />
+            <text x="744" y="55" text-anchor="middle" class="sk-btn-text">主画面 / 文档画中画</text>
+            <text x="744" y="77" text-anchor="middle" class="sk-btn-text" font-size="11" font-weight="400">含主副双字幕与比例/旋转</text>
+
+            <rect x="630" y="114" width="228" height="72" rx="10" class="sk-chrome" />
+            <rect x="630" y="114" width="228" height="72" rx="10" class="sk-off" />
+            <text x="744" y="145" text-anchor="middle" class="sk-title">实时监看示波器 HUD</text>
+            <text x="744" y="167" text-anchor="middle" class="sk-sub">亮度热力图 / 波形 / 分量 / 直方图</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="luts-shaders" aria-labelledby="luts-shaders-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">风格化与校色</p>
+          <h2 id="luts-shaders-h">3D 色彩 LUT（.cube）与后处理着色器</h2>
+          <p>为影片赋予胶片质感或执行合法范围校色，同时支持按个人喜好调节叠加强度与导入外部文件。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>3D 色彩 LUT（.cube）</h3>
+            <ul>
+              <li><strong>五款内置预设</strong>：<strong>胶片 2383</strong>、<strong>留银冲洗</strong>（Bleach Bypass）、<strong>青橙电影感</strong>、<strong>暖色复古</strong> 与 <strong>Rec.709 合法范围</strong>。</li>
+              <li><strong>自定义 .cube 导入</strong>：可直接加载本地 <code>.cube</code> 色彩查找表（网页端保存在浏览器 IndexedDB 中，不会上传至任何服务器），并配有连续 LUT 强度滑块与一键清除按钮。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>后处理着色器</h3>
+            <ul>
+              <li><strong>内置风格着色器</strong>：<strong>CAS 锐化</strong>、<strong>动画细线</strong>、<strong>胶片光晕</strong>（Halation）与 <strong>胶片颗粒</strong>，均可连续调节强度。</li>
+              <li><strong>自定义 .wgsl（WebGPU）</strong>：网页播放器在 WebGPU 环境下支持加载自定义 <code>.wgsl</code> 后处理着色器脚本。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="scopes" aria-labelledby="scopes-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">画面分析与精看</p>
+          <h2 id="scopes-h">实时监看示波器与逐帧步进</h2>
+          <p>紧凑型浮动示波器面板便于检视 HDR 高光分布、色彩平衡与暗部细节，而不遮挡整个画面宽度。</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-fire card-icon" aria-hidden="true"></i>
+            <h3>亮度热力图（Nit Heatmap）</h3>
+            <p>使用伪彩色实时标示画面各区域的绝对亮度分布，配合 0 至 1000+ cd/m² 亮度标尺快速判断高光层次。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-chart-line card-icon" aria-hidden="true"></i>
+            <h3>波形图 · RGB 分量图 · 直方图</h3>
+            <p>随时切换亮度波形图、三通道 RGB 分量图与亮度直方图，紧凑停靠于画面角落并支持一键关闭或循环切换。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-forward-step card-icon" aria-hidden="true"></i>
+            <h3>上一帧 / 下一帧精确定位</h3>
+            <p>暂停后支持逐帧前进与后退，桌面端提供对应快捷键，移动端触控界面提供无需键盘即可操作的触控按钮与手势。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-magnifying-glass card-icon" aria-hidden="true"></i>
+            <h3>可移动分屏线与放大镜协同</h3>
+            <p>与 1.2.5 引入的 AI 视频增强对比工具无缝配合：分屏对比线支持 5%–95% 自由拖动，圆形 2×/4× 放大镜支持键盘微调与一键居中复位。</p>
+          </div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="web-hdr" aria-labelledby="web-hdr-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">1.2.7-beta · 全平台实时动态映射</p>
+          <h2 id="web-hdr-h">扩展 HDR 输出、杜比视界与 HDR Vivid 动态映射</h2>
+          <p>在支持 WebGPU 的 Chrome / Edge 浏览器及全平台原生客户端中，提供清晰透明的 HDR 与动态元数据色调映射能力。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>三档 WebGPU 输出模式</h3>
+            <ul>
+              <li><strong>自动</strong>：根据当前显示器与片源特征自动平衡亮度与色彩。</li>
+              <li><strong>扩展 HDR</strong>：输出 16-bit 浮点 Display-P3 扩展动态范围画面，提供更充裕的高光余量（相比「自动」模式整体亮度动态范围更充足），界面内附清晰说明。</li>
+              <li><strong>SDR 色调映射</strong>：面向普通 SDR 屏幕稳定映射高光，防止亮部溢出。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>HDR10、杜比视界与 HDR Vivid 全面覆盖</h3>
+            <ul>
+              <li>全面覆盖 <strong>HDR10</strong>、<strong>杜比视界 Profile 5</strong>、<strong>Profile 8</strong> 与 <strong>Profile 10</strong> 片源的 RPU 动态元数据解析与色调映射；改进 MKV / MP4 / TS 的 HLG SEI 147 检测并统一网页端 8K / HDR / DV 徽章配色。</li>
+              <li><strong>HDR Vivid（CUVA 005.1 / GY/T 358-2022）</strong>：全栈支持 MKV / MP4 / TS 动态元数据探测、媒体库筛选与 UI 徽章，并在 Apple（Metal）、Android / TV / Quest VR、网页端（WebGPU）与 Windows 提供实时动态色调映射。</li>
+              <li>建议通过 HTTPS 或 <code>localhost</code> 安全上下文打开网页端以启用完整 WebGPU 16-bit 浮点渲染，详情见<a href="/web-player.html#chrome-secure-origin">硬件解码配置说明</a>。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="pip-and-parity" aria-labelledby="pip-and-parity-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">跨平台操作对齐</p>
+          <h2 id="pip-and-parity-h">文档画中画、多版本切换与播放体验升级</h2>
+          <p>围绕桌面、网页与移动端的日常观影细节进行了系统补齐，让不同平台拥有一致的操控习惯。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>网页文档画中画（Document PiP）</h3>
+            <ul>
+              <li>将播放器独立弹出到浏览器置顶小窗，主标签页可自由切换至文件管理或媒体库继续浏览。</li>
+              <li>小窗内完整保留主、副双字幕（副字幕自动位于顶部）；关闭主窗口播放器视图不会终止正在播放的画中画小窗。</li>
+            </ul>
+            <h3>播放器内多版本切换（Web，1.2.6 起已上线）</h3>
+            <ul>
+              <li>影片拥有多个版本（含跨媒体库自动聚合的同部影片版本）时，可在网页播放器工具栏、右键菜单、面板或快捷键 <code>Q</code> 直接切换版本，自动继承当前播放进度以及音轨和字幕偏好。</li>
+            </ul>
+            <h3>自定义快捷键、画面缩放平移与字幕/流媒体升级</h3>
+            <ul>
+              <li><strong>自定义桌面快捷键（macOS / Windows）</strong>：在「设置 → 播放 → 键盘快捷键」中自由修改播放器快捷键，提供默认 / mpv / 自定义预设、搜索筛选、按键冲突检测，并可直接从 <code>?</code> 快捷键帮助面板点击「自定义…」。</li>
+              <li><strong>macOS 画面缩放平移与 Windows 竖屏自适应</strong>：macOS「画面」面板新增交互式缩放与 X/Y 平移控制（带快捷键复位与 OSD 读数）；Windows 新增动态视频比例、竖屏视频窗口自动尺寸适配，以及内嵌/副 PGS 与样式化副 ASS 双字幕渲染。</li>
+              <li><strong>实时 AI 字幕源轨选择与 Android DV+EL 流畅优化</strong>：支持快速加载 MKV 内嵌字幕与外挂文本字幕，并在实时 AI 字幕面板自由选择源字幕轨（Windows 同步支持本机离线语音识别与断点续接，并自动对齐 MPEG-TS 外挂字幕时间轴）；Android / Android TV 引入异步预读缓冲环与轨道按需过滤，大幅消除高码率蓝光 ISO 与杜比视界 P7+EL 缓冲卡顿（无桥接 TV 默认回退标准 DV）。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>倍速、画面几何与字幕操控</h3>
+            <ul>
+              <li><strong>12 档倍速与画面比例</strong>：覆盖 <code>0.25×</code> 至 <code>8×</code> 倍速（网页端解码模式 <code>0.5×</code>–<code>2×</code>）、<code>16:9 / 4:3 / 21:9 / 2.35:1 / 2.39:1 / 1.85:1 / 1:1</code> 等影院比例预设（Android 端支持 Fit / Pan&amp;Scan / Letterbox 模式）、0°/90°/180°/270° 旋转与水平/垂直翻转。</li>
+              <li><strong>网页端本地字幕与触控手势</strong>：支持加载本机 <code>.srt / .vtt / .ass / .ssa / .sup</code> 字幕文件、主字幕时间偏移（<code>Z / X</code>）、视频单曲/列表循环与非阻塞续播提示；移动端支持双击播放/暂停、左右滑动快进退与长按 2× 倍速。</li>
+              <li><strong>桌面右键菜单、播放全部与快捷键</strong>：macOS、Windows 与网页端补齐视频区域右键菜单与统一快捷键帮助面板（按 <code>?</code> 打开），并在媒体库、文件夹、合集、筛选与搜索结果支持「播放全部」视频队列与详情页上一部/下一部快捷切换。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="platforms" aria-labelledby="platforms-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">平台矩阵</p>
+          <h2 id="platforms-h">各平台支持情况（1.2.7-beta）</h2>
+          <p>以下列出 1.2.7-beta（Web 3.2.7-beta）中视频调色、示波器与控制能力分布。</p>
+        </header>
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">视频调色与监看示波器各平台支持矩阵</caption>
+            <thead>
+              <tr>
+                <th scope="col">功能</th>
+                <th scope="col">网页端<br><span class="cell-note">Web 3.2.7-beta</span></th>
+                <th scope="col">Apple 全平台</th>
+                <th scope="col">Android 手机 / TV</th>
+                <th scope="col">Windows<br><span class="cell-note">x64 / ARM64</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">3D LUT 预设与自定义 .cube</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">DV P5 原生通道提示不可用</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">后处理着色器（胶片光晕 / CAS 等）</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含自定义 .wgsl</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">实时监看示波器 HUD（紧凑悬浮）</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">画面设置「应用于所有剧集」</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">HDR Vivid 识别、徽章与实时动态色调映射</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含 VR</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">WebGPU 16-bit 扩展 HDR</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">原生 Metal EDR</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">原生 HDR / DV</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">原生 DX / Vulkan HDR</span></td>
+              </tr>
+              <tr>
+                <th scope="row">自定义播放器键盘快捷键</th>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">固定快捷键面板</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">macOS</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">MKV 实时 AI 字幕源轨选择与快速提取</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含本机离线语音识别</span></td>
+              </tr>
+              <tr>
+                <th scope="row">文档画中画（独立双字幕小窗）</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">系统 PiP</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">系统 PiP</span></td>
+                <td class="c"><span class="no">—</span></td>
+              </tr>
+              <tr>
+                <th scope="row">播放器内多版本切换（Q 快捷键）</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">1.2.6 起已上线</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="no">—</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">常见问题</p>
+          <h2 id="faq-h">使用前常见问题</h2>
+        </header>
+
+        <details class="acc" open>
+          <summary>导入的自定义 .cube LUT 文件会上传到服务器吗？</summary>
+          <div class="acc-body">
+            <p>不会。自定义 <code>.cube</code> 文件仅在本机读取并缓存（网页端保存在当前浏览器的 IndexedDB 中），所有色彩计算均在本地 GPU 上实时完成。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>网页端「自动」「扩展 HDR」和「SDR 色调映射」有什么区别？</summary>
+          <div class="acc-body">
+            <p>「扩展 HDR」使用 16-bit 浮点 Display-P3 扩展动态范围输出，能为支持 HDR 的显示器保留更高的峰值亮度空间；「自动」根据显示环境自适应平衡；「SDR 色调映射」则面向标准动态范围屏幕压缩高光，避免高亮区域过曝。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>为什么 Apple 平台播放杜比视界 Profile 5 时，3D LUT 会显示不可用提示？</summary>
+          <div class="acc-body">
+            <p>杜比视界 Profile 5 在 Apple 设备上直接交由系统原生杜比视界通路硬解与显示映射，自定义 Metal LUT 着色器无法插入该硬件通路。因此播放器会显示明确的禁用说明，避免出现选择了预设却无视觉变化的情况。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>文档画中画（Document PiP）支持哪些浏览器？</summary>
+          <div class="acc-body">
+            <p>基于 Chromium 的桌面浏览器（如最新版 Chrome 与 Edge）支持完整的文档画中画小窗及顶部副字幕显示；不支持文档画中画的浏览器会保留常规原生画中画能力。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>开启「应用于所有剧集」后，会同步覆盖其他设备吗？</summary>
+          <div class="acc-body">
+            <p>不会。与 AI 视频增强一样，「应用于所有剧集」仅将当前选择的画面参数沿用到本机当前播放列表的后续剧集，不会跨设备同步覆盖。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band cta-band" aria-labelledby="cta-h">
+      <div class="container">
+        <h2 id="cta-h">延伸了解 1.2.7-beta</h2>
+        <p>继续查看漫画超分辨率、全新升级的 Windows 桌面端、私有媒体库快捷锁定、TMDB 图片画质与上传任务导出等新功能。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/comic-reading.html">漫画超分、Windows 升级与媒体库</a>
+          <a class="btn btn-ghost" href="/ai-video.html">AI 视频画质增强</a>
+          <a class="btn btn-ghost" href="/download.html#beta">下载 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="brand-mark" src="/img/clouddrive-h.svg" alt="" width="147" height="26"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="147" height="26" aria-hidden="true">
+          <p>多云盘管理 · 本地挂载 · 影院级影音播放</p>
+        </div>
+        <div class="footer-col">
+          <h2>产品</h2>
+          <ul>
+            <li><a href="/apps/">应用</a></li>
+            <li><a href="/features.html">核心功能</a></li>
+            <li><a href="/pricing.html">会员与价格</a></li>
+            <li><a href="/download.html">下载</a></li>
+            <li><a href="/partners.html">合作伙伴</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>支持</h2>
+          <ul>
+            <li><a href="/help.html">帮助与安装</a></li>
+            <li><a href="/docker.html">Docker 部署</a></li>
+            <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API 文档</a></li>
+            <li><a href="https://t.me/cloudnaschat" rel="noopener">Telegram 交流群</a></li>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>法律与联系</h2>
+          <ul>
+            <li><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/eula.html">用户协议</a></li>
+            <li><a href="/account-deletion.html">删除账号</a></li>
+            <li><a href="mailto:waytechcloudfs@gmail.com">waytechcloudfs@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CloudDrive2</p>
+        <p><a lang="en" hreflang="en" href="/en/video-grading.html">English</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audiophile Audio — Visualizer Stage, DSP &amp; Browser DoP — CloudDrive2</title>
+  <meta name="description" content="CloudDrive2 1.2.7-beta (public beta): cross-platform aligned four-mode visualizer stage (Cover, 22s/rev sheen Turntable, VU &amp; 28-segment LED Spectrum, stereo/7.1.4 spatial Vectorscope), audiophile DSP, word-by-word enhanced LRC lyrics, SACD multi-language track list names &amp; XML sidecars, pure-browser Float32 DoP up to 705.6 kHz, and 64-bit float WAV decoding.">
+  <link rel="canonical" href="https://www.clouddrive2.com/en/audiophile-audio.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/audiophile-audio.html">
+  <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/audiophile-audio.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/audiophile-audio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CloudDrive2">
+  <meta property="og:title" content="Audiophile Audio — Visualizer Stage, DSP &amp; Browser DoP — CloudDrive2">
+  <meta property="og:description" content="Four-mode high-refresh audio visualizer stage, multichannel spatial vectorscope, 10-band PEQ and binaural DSP, plus zero-install browser Float32 DoP output.">
+  <meta property="og:url" content="https://www.clouddrive2.com/en/audiophile-audio.html">
+  <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/all.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{var t=localStorage.getItem("cd2-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script src="/js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+      <a class="brand" href="/en/"><img class="brand-mark" src="/img/clouddrive-h.svg" alt="CloudDrive2" width="170" height="30"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="170" height="30" aria-hidden="true"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/apps/">Apps</a></li>
+        <li><a href="/en/features.html">Core features</a></li>
+        <li><a href="/en/pricing.html">Pricing</a></li>
+        <li><a href="/en/download.html">Download</a></li>
+        <li><a href="/en/partners.html">Partners</a></li>
+        <li><a href="/en/help.html">Help</a></li>
+        <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li class="nav-lang"><a lang="zh-CN" hreflang="zh-CN" href="/audiophile-audio.html">中文</a></li>
+        <li><button type="button" class="theme-toggle" aria-label="Switch between light and dark theme">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container">
+        <p class="eyebrow">1.2.7-beta · Web 3.2.7-beta · Public Beta</p>
+        <h1 id="hero-h">Audiophile Audio — Visualizer Stage, DSP &amp; Browser DoP</h1>
+        <p class="release-line">Available now in CloudDrive2 1.2.7-beta and Web 3.2.7-beta: cross-platform aligned four-mode high-refresh visualizers, audiophile DSP, word-by-word enhanced LRC lyrics, SACD XML sidecars, and zero-install pure-browser DoP (up to 705.6 kHz) with 64-bit float WAV decoding.</p>
+        <p class="hero-lede">Designed around signal integrity and serious listening: DSD/DoP and bitstream tracks automatically bypass DSP and level taps for pure passthrough, while PCM playback unlocks a 10-band Parametric EQ, headphone crossfeed and binaural surround, convolution IR reverb, backlit analog VU meters, a 72-band spectrum, and a 360° spatial vectorscope.</p>
+        <ul class="chips">
+          <li><a class="chip chip-audio" href="#overview">Signal integrity</a></li>
+          <li><a class="chip chip-audio" href="#stage">Visualizer stage</a></li>
+          <li><a class="chip chip-cloud" href="#browser-dop">Browser DoP</a></li>
+          <li><a class="chip chip-cloud" href="#dac-sample-rate">DAC Sample-Rate Guide</a></li>
+          <li><a class="chip chip-audio" href="#dsp">Audiophile DSP</a></li>
+          <li><a class="chip chip-audio" href="#lyrics-sacd">Lyrics &amp; SACD</a></li>
+          <li><a class="chip" href="#signal-flow">Signal flow</a></li>
+          <li><a class="chip" href="#platforms">Platform matrix</a></li>
+          <li><a class="chip" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/en/connect.html">CloudDrive Connect</a>
+          <a class="btn btn-ghost" href="/en/web-player.html">Web Player guide</a>
+          <a class="btn btn-ghost" href="/en/download.html#beta">Download 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark band-tight" id="overview" aria-labelledby="overview-h">
+      <div class="container">
+        <div class="port-card">
+          <div>
+            <p class="eyebrow">Bit-perfect first</p>
+            <h2 id="overview-h">Passthrough bypass · Full metering &amp; DSP for PCM</h2>
+          </div>
+          <div>
+            <p>During 1-bit DSD (DoP / Native DSD), Dolby Atmos, or bitstream passthrough, the player automatically bypasses DSP processing and real-time level taps and shows an informative notice card on the stage instead of disabling tabs or drawing meaningless meters.</p>
+            <p>During PCM playback (FLAC, ALAC, WAV, or DSD-to-PCM), live EBU R128 loudness metering, 10-band Parametric EQ, Crossfeed &amp; Binaural Surround, <code>.wav</code> IR convolution, and high-refresh visualizers are all available in real time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="signal-flow" aria-labelledby="signal-flow-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Dual signal path</p>
+          <h2 id="signal-flow-h">Audio signal flow</h2>
+          <p>Playback selects the bit-perfect bypass path or the PCM DSP and metering path automatically based on the active stream and output mode.</p>
+        </header>
+        <div class="table-scroll">
+          <svg class="ui-sketch" viewBox="0 0 880 250" role="img" aria-labelledby="audio-flow-title audio-flow-desc">
+            <title id="audio-flow-title">Audiophile dual audio signal flow diagram</title>
+            <desc id="audio-flow-desc">Audio streams split into either the Bit-Perfect Direct Path (DSD, DoP, or bitstream bypassing DSP and taps directly to a USB DAC or AVR) or the PCM DSP and Metering Path (10-band PEQ with Auto Headroom, Crossfeed or Binaural Surround and .wav IR convolution, then EBU R128 and live VU, Spectrum, and Vectorscope metering).</desc>
+
+            <rect x="20" y="92" width="128" height="66" rx="10" class="sk-chrome" />
+            <rect x="20" y="92" width="128" height="66" rx="10" class="sk-on-stroke" />
+            <text x="84" y="121" text-anchor="middle" class="sk-title">Audio Source</text>
+            <text x="84" y="141" text-anchor="middle" class="sk-sub">PCM / DSD / SACD</text>
+
+            <line x1="148" y1="112" x2="210" y2="68" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="210,68 200,69 205,77" class="sk-on" />
+            <line x1="148" y1="138" x2="210" y2="182" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="210,182 205,173 200,181" class="sk-on" />
+
+            <!-- Top path: Bit-perfect -->
+            <rect x="214" y="28" width="460" height="72" rx="12" class="sk-chrome" />
+            <rect x="214" y="28" width="460" height="72" rx="12" class="sk-on-stroke" />
+            <text x="236" y="55" class="sk-title">Bit-Perfect Direct Path (DSD / DoP / Atmos Passthrough)</text>
+            <text x="236" y="79" class="sk-sub">DSP &amp; signal tap bypassed automatically · Stage displays notice card</text>
+
+            <!-- Bottom path: PCM DSP & Metering -->
+            <rect x="214" y="126" width="144" height="92" rx="10" class="sk-chrome" />
+            <rect x="214" y="126" width="144" height="92" rx="10" class="sk-off" />
+            <text x="286" y="156" text-anchor="middle" class="sk-title">10-Band PEQ</text>
+            <text x="286" y="177" text-anchor="middle" class="sk-sub">Preamp</text>
+            <text x="286" y="196" text-anchor="middle" class="sk-sub">Auto Headroom</text>
+
+            <line x1="358" y1="172" x2="386" y2="172" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="386,172 378,167 378,177" class="sk-on" />
+
+            <rect x="390" y="126" width="148" height="92" rx="10" class="sk-chrome" />
+            <rect x="390" y="126" width="148" height="92" rx="10" class="sk-off" />
+            <text x="464" y="156" text-anchor="middle" class="sk-title">Spatial &amp; IR</text>
+            <text x="464" y="177" text-anchor="middle" class="sk-sub">Crossfeed / Binaural</text>
+            <text x="464" y="196" text-anchor="middle" class="sk-sub">.wav convolution</text>
+
+            <line x1="538" y1="172" x2="564" y2="172" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="564,172 556,167 556,177" class="sk-on" />
+
+            <rect x="568" y="126" width="106" height="92" rx="10" class="sk-on" />
+            <text x="621" y="156" text-anchor="middle" class="sk-btn-text">Live Metering</text>
+            <text x="621" y="177" text-anchor="middle" class="sk-btn-text" font-size="11" font-weight="400">EBU R128</text>
+            <text x="621" y="196" text-anchor="middle" class="sk-btn-text" font-size="11" font-weight="400">VU / FFT / Scope</text>
+
+            <line x1="674" y1="64" x2="728" y2="108" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="728,108 724,98 718,106" class="sk-on" />
+            <line x1="674" y1="172" x2="728" y2="140" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="728,140 718,140 723,149" class="sk-on" />
+
+            <rect x="732" y="84" width="128" height="82" rx="12" class="sk-chrome" />
+            <rect x="732" y="84" width="128" height="82" rx="12" class="sk-on-stroke" />
+            <text x="796" y="120" text-anchor="middle" class="sk-title">Output Device</text>
+            <text x="796" y="142" text-anchor="middle" class="sk-sub">USB DAC / AVR</text>
+          </svg>
+        </div>
+        <p class="figure-caption">Diagram: direct passthrough stays untouched. DSD/DoP and Atmos streams take the top bypass route automatically.</p>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="stage" aria-labelledby="stage-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Four-mode stage</p>
+          <h2 id="stage-h">Cover, Turntable, VU &amp; Spectrum, Vectorscope</h2>
+          <p>A consistent four-mode visual stage across Web and native apps with swipe switching on touch screens and smooth high-refresh rendering.</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-compact-disc card-icon" aria-hidden="true"></i>
+            <h3>Turntable</h3>
+            <p>Consistent 22s/rev platter rotation, 32 micro-grooves, and a dual-lobe conic specular lighting sheen over the vinyl (or gold SACD disc) with album cover center art; the tonearm tracks whole-album playback progress continuously across tracks, preserves its angle on pause, and respects Reduce Motion.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-gauge card-icon" aria-hidden="true"></i>
+            <h3>VU &amp; Spectrum</h3>
+            <p>Calibrated dual backlit analog VU meters (110 ms / 240 ms RMS ballistics, 0 VU = −14 dBFS, warm + cover-tint glow, needle shadow, and clip LED) paired with a 28-segment phosphor LED logarithmic spectrum analyzer (dB grid lines, tip bloom, and floating peak-hold caps) plus live Peak, RMS, DR, and phase correlation readouts.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-wave-square card-icon" aria-hidden="true"></i>
+            <h3>Vectorscope (stereo &amp; 7.1.4 spatial radar)</h3>
+            <p>Shows a classic L/R Lissajous scope with center glow, diagonals, and center-outward phase/balance bars for stereo tracks, switching automatically to a 360° multichannel spatial radar (up to 7.1.4 Atmos) with 64-frame centroid trail, LFE bloom, and azimuth crosshairs.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-circle-info card-icon" aria-hidden="true"></i>
+            <h3>Passthrough &amp; Remote notice cards</h3>
+            <p>During DSD DoP / Native DSD, Dolby Atmos passthrough, or CloudDrive Connect remote playback, the stage keeps tabs accessible and renders a clear explanation card instead of blank or invalid meters.</p>
+          </div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="browser-dop" aria-labelledby="browser-dop-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Web 3.2.7-beta · Zero install</p>
+          <h2 id="browser-dop-h">Pure-browser AudioWorklet &amp; Float32 DoP</h2>
+          <p>True to the browser-only philosophy — open a tab with no helper app or plugin to install and stream Hi-Res PCM or DSD DoP directly to a connected USB DAC.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>What it runs in the browser</h3>
+            <ul>
+              <li><strong>No companion app required</strong>: Demuxing, buffering, and DoP framing execute inside a Web Audio <code>AudioWorklet</code>.</li>
+              <li><strong>Hi-Res PCM &amp; Float32 DoP</strong>: Supports 44.1 kHz – 384 kHz sample-rate output and Float32 DoP framing up to <strong>705.6 kHz</strong> (DSD64 4× / DSD128 2× / DSD256 1×), as well as 352.8 kHz (DSD64 2× / DSD128 1×) and 176.4 kHz (DSD64).</li>
+              <li><strong>Streaming PCM &amp; 64-bit float WAV decoding</strong>: In-page streaming PCM decoder handles ultra-high-resolution WAV files unsupported by native browser <code>&lt;audio&gt;</code> — including <strong>64-bit float 192 kHz WAV</strong>.</li>
+              <li><strong>Embedded cover art in Web File Browser</strong>: Automatically extracts and displays embedded album artwork when playing audio files directly from the Web File Manager.</li>
+              <li><strong>Steady ring buffering</strong>: Uses a <code>SharedArrayBuffer</code> ring buffer under secure contexts to keep high-bitrate streams smooth.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>USB DAC setup tips</h3>
+            <ul>
+              <li>Match your OS output device sample rate (macOS Audio MIDI Setup, Windows Sound Control Panel, or Linux PipeWire/PulseAudio) to the DoP carrier rate — 352.8 kHz covers DSD64 &amp; DSD128, and 705.6 kHz covers DSD64–DSD256 — with OS and browser volume at 100%. See the step-by-step <a href="#dac-sample-rate">DAC sample-rate guide</a> below.</li>
+              <li>Open the web player over HTTPS or <code>localhost</code> in Chrome or Edge for full <code>AudioWorklet</code> and high-sample-rate support.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="dac-sample-rate" aria-labelledby="dac-sample-rate-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">USB DAC setup guide</p>
+          <h2 id="dac-sample-rate-h">Setting your DAC sample rate on each OS (Web DSD / DoP)</h2>
+          <p>Web browsers output through the operating system audio mixer. To play DSD over DoP directly from a browser without resampling or falling back to PCM, set your USB DAC to the matching carrier sample rate and bit depth in your OS settings first.</p>
+        </header>
+
+        <ul class="chips">
+          <li><a class="chip chip-cloud" href="#dac-macos">macOS</a></li>
+          <li><a class="chip chip-cloud" href="#dac-windows">Windows 10 / 11</a></li>
+          <li><a class="chip chip-cloud" href="#dac-linux">Linux (PipeWire / PulseAudio)</a></li>
+          <li><a class="chip" href="#dac-mobile">iOS / Android / ChromeOS</a></li>
+        </ul>
+
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">Web DSD DoP carrier sample rate and bit-depth reference</caption>
+            <thead>
+              <tr>
+                <th scope="col">DSD format</th>
+                <th scope="col">Required DAC sample rate</th>
+                <th scope="col">Bit depth</th>
+                <th scope="col">Volume &amp; notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">DSD64 (2.8224 MHz)</th>
+                <td><strong>352.8 kHz (recommended)</strong>, 705.6 kHz, or 176.4 kHz</td>
+                <td>24-bit or 32-bit Integer</td>
+                <td>100% volume. 352.8 kHz (lossless 2×) and 705.6 kHz (lossless 4×) let you avoid switching OS rates; <strong>it is completely normal for your DAC to display DSD128 (at 352.8 kHz) or DSD256 (at 705.6 kHz)</strong>.</td>
+              </tr>
+              <tr>
+                <th scope="row">DSD128 (5.6448 MHz)</th>
+                <td><strong>352.8 kHz</strong> or 705.6 kHz</td>
+                <td>24-bit or 32-bit Integer</td>
+                <td>100% volume. 1× native DoP carrier at 352.8 kHz; lossless 2× at 705.6 kHz (DAC displays DSD256, which is normal).</td>
+              </tr>
+              <tr>
+                <th scope="row">DSD256 (11.2896 MHz)</th>
+                <td><strong>705.6 kHz</strong></td>
+                <td>24-bit or 32-bit Integer</td>
+                <td>100% volume. 1× native DoP when your DAC, OS, and browser (such as Chromium) support 705.6 kHz — covers DSD64–DSD256 at one clock rate. DSD512 / DSD1024 exceed browser Web Audio limits and fall back safely to Hi-Res PCM; use a native app or <a href="/en/connect.html">Server Music Receiver</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <span class="note-title">Baseline checklist</span>
+          <ul>
+            <li><strong>Make sure no other app is using the USB DAC</strong>: Close or switch the output device in any other audio app holding the same USB DAC — including the <strong>CloudDrive2 desktop app (macOS / Windows)</strong>, Server Music Receiver, Roon, Audirvana, HQPlayer, or another browser tab playing audio. Even when idle or paused, an app holding exclusive access or an open audio stream can block or mix with Web Audio and prevent DoP from locking.</li>
+            <li><strong>Bit depth must be 24-bit or 32-bit</strong>: DoP packs an 8-bit marker into the top byte of each PCM sample. 16-bit truncates the marker so the DAC cannot lock onto DSD.</li>
+            <li><strong>Keep every volume control at 100%</strong>: OS master volume, browser mixer volume, and player volume must all stay at 100% (the player locks volume to 100% and bypasses DSP in DoP mode). Control listening loudness on your DAC or amplifier.</li>
+            <li><strong>Disable OS enhancements and EQs</strong>: Turn off spatial audio, loudness equalization, and third-party system audio processors.</li>
+            <li><strong>Use a secure origin</strong>: Open the web player in recent Chrome or Edge over <strong>HTTPS</strong> or <code>localhost</code>.</li>
+            <li><strong>Reload after changing the sample rate</strong>: Refresh the browser tab or restart playback so Web Audio re-probes the updated DAC clock.</li>
+          </ul>
+        </div>
+
+        <div class="prose-section" id="dac-macos">
+          <h3>macOS (Audio MIDI Setup)</h3>
+          <ol class="steps">
+            <li>
+              <h4>Open Audio MIDI Setup</h4>
+              <p>Press <code>⌘ + Space</code> and search for <strong>Audio MIDI Setup</strong>, or launch <code>/Applications/Utilities/Audio MIDI Setup.app</code>.</p>
+            </li>
+            <li>
+              <h4>Select your USB DAC</h4>
+              <p>Choose your USB DAC in the left sidebar and open the <strong>Output</strong> tab.</p>
+            </li>
+            <li>
+              <h4>Set the Format and sample rate</h4>
+              <p>Set <strong>Format</strong> to <strong>352,800 Hz</strong> (recommended — covers both DSD64 and DSD128), <strong>705,600 Hz</strong> (covers DSD64–DSD256 when supported by your DAC and browser), or <strong>176,400 Hz</strong> (DSD64 only), and select <strong>2 ch 32-bit Integer</strong> (or <strong>24-bit Integer</strong> if 32-bit is not listed).</p>
+            </li>
+            <li>
+              <h4>Set volume to 1.00 and bypass virtual devices</h4>
+              <p>Move the <strong>Master</strong> slider to <strong>1.00 (0 dB)</strong> with Mute unchecked. If you use virtual audio routing or system EQ utilities, route output directly to the physical USB DAC.</p>
+            </li>
+            <li>
+              <h4>Reload the tab and enable DoP</h4>
+              <p>Refresh the CloudDrive2 web tab, select the USB DAC in the player's Sound panel, and set <strong>DSD output mode</strong> to <strong>DoP</strong>.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="prose-section" id="dac-windows">
+          <h3>Windows 10 / 11 (Sound Control Panel)</h3>
+          <ol class="steps">
+            <li>
+              <h4>Install the vendor USB Audio driver (for 352.8 kHz)</h4>
+              <p>The inbox Windows USB Audio 2.0 driver often caps Shared Mode at 192 kHz and hides <code>352800 Hz</code>. Install your DAC manufacturer's official USB Audio / XMOS driver first if 352800 Hz is missing.</p>
+            </li>
+            <li>
+              <h4>Open Sound Control Panel</h4>
+              <p>Press <code>Win + R</code>, type <code>mmsys.cpl</code>, and press Enter (or open Settings → System → Sound → More sound settings).</p>
+            </li>
+            <li>
+              <h4>Change the Default Format</h4>
+              <p>On the <strong>Playback</strong> tab, double-click your USB DAC → open <strong>Advanced</strong> → select <strong>2 channel, 24 bit, 352800 Hz</strong> or <strong>32 bit, 352800 Hz</strong> (or <strong>705600 Hz</strong> for DSD256 / <strong>176400 Hz</strong> for DSD64 only) → click <strong>Apply</strong>.</p>
+            </li>
+            <li>
+              <h4>Disable Audio Enhancements and Spatial Sound</h4>
+              <p>Turn off <strong>Audio Enhancements / Signal Enhancements</strong> (or check <strong>Disable all enhancements</strong> on the Enhancements tab if present) and set <strong>Spatial sound</strong> to <strong>Off</strong>.</p>
+            </li>
+            <li>
+              <h4>Set Windows and browser volumes to 100%</h4>
+              <p>Set Windows master volume to 100%, then run <code>sndvol</code> (Volume Mixer) via <code>Win + R</code> to confirm Chrome / Edge is also at 100%. Reload the web tab and enable <strong>DoP</strong>.</p>
+            </li>
+          </ol>
+          <p class="chip-note">Note: browsers share the OS mixer. For WASAPI Exclusive, ASIO, or Native DSD output, use the CloudDrive2 desktop app or <a href="/en/connect.html">Server Music Receiver</a>.</p>
+        </div>
+
+        <div class="prose-section" id="dac-linux">
+          <h3>Linux (PipeWire &amp; PulseAudio)</h3>
+
+          <h4>PipeWire (Ubuntu 22.10+, Fedora, Arch, Debian 12+)</h4>
+          <p><strong>1. Quick override for the current session</strong>: force the PipeWire graph rate to 352800 Hz (use <code>705600</code> for DSD256 or <code>176400</code> for DSD64 only; <code>0</code> restores automatic):</p>
+          <div class="code-block"><pre><code>pw-metadata -n settings 0 clock.force-rate 352800</code></pre></div>
+
+          <p><strong>2. Persistent configuration (optional)</strong>: create <code>~/.config/pipewire/pipewire.conf.d/10-dop-rates.conf</code> with the lines below and restart user audio services:</p>
+          <div class="code-block"><pre><code>context.properties = {
+  default.clock.rate          = 352800
+  default.clock.allowed-rates = [ 44100 48000 88200 96000 176400 352800 705600 ]
+}</code></pre></div>
+          <div class="code-block"><pre><code>systemctl --user restart pipewire pipewire-pulse wireplumber</code></pre></div>
+
+          <p><strong>3. Keep volume at 100% and bypass DSP</strong>: run <code>wpctl set-volume @DEFAULT_AUDIO_SINK@ 1.0</code>, keep 24/32-bit format, and disable EasyEffects or other system DSP tools. Reload the browser tab and enable <strong>DoP</strong>.</p>
+
+          <h4>PulseAudio (legacy Ubuntu / Debian)</h4>
+          <p><strong>1. Edit <code>~/.config/pulse/daemon.conf</code></strong>: add or update the following lines:</p>
+          <div class="code-block"><pre><code>default-sample-format = s32le
+default-sample-rate = 352800
+alternate-sample-rate = 176400
+avoid-resampling = yes</code></pre></div>
+
+          <p><strong>2. Restart PulseAudio</strong>: keep output volume at 100%, reload the browser tab, and enable <strong>DoP</strong>.</p>
+          <div class="code-block"><pre><code>pulseaudio -k &amp;&amp; pulseaudio --start</code></pre></div>
+
+          <div class="note">
+            <span class="note-title">Note</span>
+            <p>When a USB DAC is attached directly to a Linux host, CloudDrive2 <a href="/en/connect.html">Server Music Receiver</a> supports Native DSD directly over Linux USBFS without desktop mixer constraints.</p>
+          </div>
+        </div>
+
+        <div class="prose-section" id="dac-mobile">
+          <h3>iOS / iPadOS / Android / ChromeOS</h3>
+          <p>Mobile browsers (Safari, Chrome on Android) and ChromeOS resample Web Audio through a fixed 44.1 kHz or 48 kHz system mixer and cannot expose 176.4 / 352.8 kHz USB DAC clocks. Web playback therefore outputs Hi-Res PCM automatically.</p>
+          <ul>
+            <li>For direct USB DAC DSD playback on a phone or tablet, use the native <a href="/en/apps/">CloudDrive2 App</a>.</li>
+            <li>To control a desktop, NAS, or CoreELEC USB DAC receiver from a mobile browser, use <a href="/en/connect.html">CloudDrive Connect</a>.</li>
+          </ul>
+        </div>
+
+        <div class="prose-section" id="dac-troubleshooting">
+          <h3>Troubleshooting</h3>
+          <details class="acc" open>
+            <summary>My DAC displays DSD128 (at 352.8 kHz) or DSD256 (at 705.6 kHz) while playing DSD64 — is that normal?</summary>
+            <div class="acc-body">
+              <p><strong>Yes, that is completely normal and 100% lossless.</strong> Because browsers cannot automatically switch your OS DAC hardware clock, the player uses exact integer 1-bit NRZ bit-holding: when your DAC is at <strong>352.8 kHz</strong>, each DSD64 bit is held for <strong>2×</strong> samples (<strong>4×</strong> at <strong>705.6 kHz</strong>; <strong>2×</strong> for DSD128 at <strong>705.6 kHz</strong>). The physical pulse duration and analog waveform are identical — there is zero PCM conversion or resampling.</p>
+              <p>Your DAC simply displays the rate matching its carrier clock (352.8 kHz → DSD128; 705.6 kHz → DSD256). If you want the DAC display to literally read <strong>DSD64</strong>, set both your OS DAC format and the player's DoP carrier rate to <strong>176.4 kHz</strong>.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>Warning: “Detected OS output rate 48 kHz does not match 352.8 kHz DoP”</summary>
+            <div class="acc-body">
+              <p>This safe PCM fallback prevents white noise when the OS clock does not match the DoP carrier rate. Follow the steps for your OS above to set the USB DAC to <strong>352.8 kHz</strong>, <strong>705.6 kHz</strong>, or <strong>176.4 kHz</strong> and 24/32-bit, reload the tab, and make sure the USB DAC (not built-in speakers or a monitor output) is selected under Sound → Output device.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>352800 Hz is missing under Windows Advanced settings</summary>
+            <div class="acc-body">
+              <p>The inbox Windows USB Audio driver typically stops at 192 kHz in Shared Mode. Install your DAC manufacturer's official USB Audio / XMOS driver and re-open <code>mmsys.cpl</code>.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>No sound, DoP not locking, or hiss/static when DoP is enabled</summary>
+            <div class="acc-body">
+              <p>Check that: 1) <strong>no other app is holding the USB DAC</strong> (including the CloudDrive2 desktop app even when idle, Server Music Receiver, Roon / Audirvana / HQPlayer, or another browser tab); 2) OS volume, browser mixer volume, and player volume are all 100%; 3) bit depth is 24-bit or 32-bit (not 16-bit); 4) OS audio enhancements, spatial audio, and third-party EQs are disabled; and 5) the DAC supports DoP v1.1. If your DAC is PCM-only, switch DSD output mode back to <strong>PCM (DXD)</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="dsp" aria-labelledby="dsp-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Sound panel · Real-time processing</p>
+          <h2 id="dsp-h">Audiophile DSP suite</h2>
+          <p>Real-time room and headphone tuning inside the Sound tab, automatically bypassed whenever DSD, DoP, or bitstream passthrough is active.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>10-Band Parametric EQ &amp; Auto Headroom</h3>
+            <ul>
+              <li><strong>10-Band Parametric EQ</strong>: Dedicated Preamp plus ten adjustable gain bands with curated presets and one-tap flat reset.</li>
+              <li><strong>Auto Headroom</strong>: Automatically calculates negative preamp compensation from peak boost to prevent digital clipping.</li>
+              <li><strong>Live EBU R128 loudness</strong>: Continuous Momentary, Short-Term, Integrated, and True Peak readouts with hot-peak indication.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Crossfeed, Binaural Surround &amp; IR</h3>
+            <ul>
+              <li><strong>Crossfeed &amp; Binaural Surround</strong>: Four modes — <strong>Off</strong>, <strong>Subtle Crossfeed</strong>, <strong>Classic Crossfeed</strong>, and <strong>Binaural Surround</strong> — soften hard-panned stereo fatigue and virtualize 5.1 / 7.1 tracks naturally on headphones.</li>
+              <li><strong>.wav Convolution IR</strong>: Load local <code>.wav</code> impulse response files with an adjustable wet/dry mix slider for room simulation or headphone calibration.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="lyrics-sacd" aria-labelledby="lyrics-sacd-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Lyrics &amp; metadata</p>
+          <h2 id="lyrics-sacd-h">Word-by-word enhanced LRC lyrics &amp; SACD metadata</h2>
+          <p>Consistent karaoke lyric highlighting, embedded tag lyrics, and SACD multi-language track list names across Core and every player.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Word-by-word enhanced LRC &amp; embedded lyrics</h3>
+            <ul>
+              <li><strong>Karaoke sweep highlighting</strong>: Parses bracket-inline <code>[mm:ss.xx]</code> and enhanced A2 <code>&lt;mm:ss.xx&gt;</code> word timestamps across Web, Apple, Android / VR, Windows, and Core for exact-clock sweep highlighting (snapping cleanly when Reduce Motion is enabled).</li>
+              <li><strong>Embedded lyrics straight from cloud files</strong>: Windows reads embedded lyrics directly from remote cloud tracks without downloading the whole file — covering ID3v2, FLAC, MP4, DSF / DSDIFF / WAV / AIFF, and APEv2 tags while preserving stanza breaks.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>SACD multi-language track list names &amp; <code>foo_input_sacd</code> XML sidecars</h3>
+            <ul>
+              <li><strong>Scarlet Book character sets &amp; multi-language track names</strong>: Full <code>SACDTTxt</code> multi-language track list name decoding with Scarlet Book <code>char_set_t</code> and CJK locale fallbacks, replacing brittle raw TOC scraping.</li>
+              <li><strong><code>foo_input_sacd</code> XML sidecars</strong>: Automatically applies sidecar <code>foo_input_sacd</code> XML tags across Core server browsing, Web, Apple, Android, and Windows for accurate track titles, performers, and multichannel metadata.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="platforms" aria-labelledby="platforms-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Platform matrix</p>
+          <h2 id="platforms-h">Platform support in 1.2.7-beta</h2>
+          <p>Audio stage, DSP, and high-resolution output support across platforms in CloudDrive2 1.2.7-beta (Web 3.2.7-beta).</p>
+        </header>
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">Audiophile audio feature matrix across platforms</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Web<br><span class="cell-note">3.2.7-beta</span></th>
+                <th scope="col">Apple</th>
+                <th scope="col">Android Phone / TV</th>
+                <th scope="col">Windows<br><span class="cell-note">x64 / ARM64</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Cover / Turntable (22s/rev sheen &amp; album stylus)</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Calibrated VU &amp; 28-seg LED Spectrum / 7.1.4 spatial radar</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Touch swipe stage switching</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">iOS / iPadOS</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Passthrough &amp; Remote notice cards</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">10-Band PEQ + Auto Headroom</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Crossfeed, Binaural &amp; .wav IR</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Word-by-word enhanced LRC &amp; embedded lyrics</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">SACD multi-language track list names &amp; foo_input_sacd XML sidecars</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Web streaming 64-bit float WAV &amp; File Browser embedded cover</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">Native decoder built in</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">Native decoder built in</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">Native decoder built in</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Pure-browser Float32 DoP (up to 705.6 kHz)</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">Native CoreAudio</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">Native USB DAC</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">Native WASAPI / ASIO (DoP up to DSD1024)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-h">Common questions</h2>
+        </header>
+
+        <details class="acc" open>
+          <summary>Do I need to install a helper app for browser DSD DoP?</summary>
+          <div class="acc-body">
+            <p>No. Web 3.2.7-beta runs the entire decoding and Float32 DoP pipeline inside a browser <code>AudioWorklet</code>. Simply set your USB DAC as the OS output device at the matching DoP sample rate.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Why do VU &amp; Vectorscope show a notice card during DSD, Atmos, or remote playback?</summary>
+          <div class="acc-body">
+            <p>DoP and Native DSD carry 1-bit DSD streams, Dolby Atmos passthrough hands spatial objects directly to the system decoder, and CloudDrive Connect decodes on the receiver device. Rather than displaying invalid meter motion, the stage clearly explains why local PCM metering is unavailable.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Does enabling EQ or crossfeed affect bit-perfect DSD output?</summary>
+          <div class="acc-body">
+            <p>No. Whenever DoP, Native DSD, or HDMI bitstream output is active, the DSP chain bypasses itself automatically and shows a bypass notice in the Sound panel.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>When does the Vectorscope switch to 360° multichannel mode?</summary>
+          <div class="acc-body">
+            <p>Whenever the active track has more than two channels — such as 5.1 / 7.1 FLAC or multichannel SACD ISO decoded to PCM — the Vectorscope automatically switches from the stereo L/R Lissajous display to a 360° spatial field plot.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Which impulse response files work with convolution reverb?</summary>
+          <div class="acc-body">
+            <p>Standard local <code>.wav</code> impulse response (IR) files are supported, with a live wet/dry mix slider and one-tap clear button.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band cta-band" aria-labelledby="cta-h">
+      <div class="container">
+        <h2 id="cta-h">Explore more of 1.2.7-beta</h2>
+        <p>Pair audiophile audio with remote receivers, professional video grading, and the newly redesigned Windows desktop app in 1.2.7-beta.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/en/video-grading.html">Video Grading &amp; Scopes</a>
+          <a class="btn btn-ghost" href="/en/connect.html">CloudDrive Connect</a>
+          <a class="btn btn-ghost" href="/en/download.html#beta">Download 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="brand-mark" src="/img/clouddrive-h.svg" alt="" width="147" height="26"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="147" height="26" aria-hidden="true">
+          <p>Multi-cloud storage · local mounting · cinema-grade media playback</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/en/apps/">Apps</a></li>
+            <li><a href="/en/features.html">Core features</a></li>
+            <li><a href="/en/pricing.html">Pricing</a></li>
+            <li><a href="/en/download.html">Download</a></li>
+            <li><a href="/en/partners.html">Partners</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Support</h2>
+          <ul>
+            <li><a href="/en/help.html">Help &amp; setup</a></li>
+            <li><a href="/en/docker.html">Docker</a></li>
+            <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API docs</a></li>
+            <li><a href="https://t.me/cloudnaschat" rel="noopener">Telegram chat</a></li>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal &amp; contact</h2>
+          <ul>
+            <li><a href="/privacy.html">Privacy policy</a></li>
+            <li><a href="/eula.html">User agreement</a></li>
+            <li><a href="/account-deletion.html">Delete your account</a></li>
+            <li><a href="mailto:waytechcloudfs@gmail.com">waytechcloudfs@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CloudDrive2</p>
+        <p><a lang="zh-CN" hreflang="zh-CN" href="/audiophile-audio.html">中文</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

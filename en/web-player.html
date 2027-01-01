@@ -102,6 +102,10 @@
           <span class="note-title">Plans</span>
           <p>Playing from the file manager needs no plan. HDR, Dolby Vision, Blu-ray ISOs, DSD and SACD need App Pro, with a 10-second demo without it. The Media pages need the media server: the server's account must have both a core plan and App Pro. See <a href="/en/pricing.html#app-h">plans and pricing</a>.</p>
         </div>
+        <div class="note">
+          <span class="note-title">New in 1.2.7-beta (Web 3.2.7-beta)</span>
+          <p>New browser upgrades include <a href="/en/audiophile-audio.html#browser-dop">pure-browser Float32 DoP (up to 705.6 kHz) &amp; Hi-Res AudioWorklet</a> (with streaming PCM / <strong>64-bit float WAV decoding</strong>, File Browser embedded cover art, and a <a href="/en/audiophile-audio.html#dac-sample-rate">per-OS DAC sample-rate guide</a>), <strong>word-by-word enhanced LRC lyrics</strong>, <strong>HDR Vivid</strong> &amp; <a href="/en/video-grading.html#web-hdr">WebGPU 16-bit Extended HDR</a>, 3D LUTs &amp; live scopes, <a href="/en/video-grading.html#pip-and-parity">Document Picture-in-Picture with dual subtitles</a>, and <a href="/en/connect.html">CloudDrive Connect login-less <code>/?page=remote</code> remote music control</a> (which also auto-monitors the server's receiver status bar with cover art &amp; album metadata across Files, Settings, and Media pages; the in-player <code>Q</code> version switcher shipped in 1.2.6).</p>
+        </div>
       </div>
     </section>
 
@@ -212,8 +216,8 @@
           <div>
             <h3>Formats</h3>
             <ul>
-              <li>MP3, AAC, FLAC, Apple Lossless (ALAC) and APE are supported; see Two ways to play below for the decoding paths. WAV, Opus and OGG usually play through the browser, so support depends on the browser. WavPack, TTA and a few others don't play.</li>
-              <li><strong>DSD</strong>: DSF and DSDIFF files, DST-compressed ones included, are turned into PCM in the page. A <strong>SACD ISO</strong> plays the tracks of its stereo area, cut into tracks by the server.</li>
+              <li>MP3, AAC, FLAC, Apple Lossless (ALAC) and APE are supported; see Two ways to play below for the decoding paths. WAV, Opus and OGG usually play through the browser, so support depends on the browser (Web 3.2.7-beta adds in-page streaming PCM decoding including <strong>64-bit float WAV</strong>, plus embedded cover art extraction in the File Browser). WavPack, TTA and a few others don't play.</li>
+              <li><strong>DSD</strong>: DSF and DSDIFF files (DST-compressed included) default to in-page PCM; pure-browser DoP output to a USB DAC is also supported when the OS sample rate matches (see the <a href="/en/audiophile-audio.html#dac-sample-rate">DAC sample-rate guide</a>). A <strong>SACD ISO</strong> plays the tracks of its stereo area, cut into tracks by the server.</li>
               <li><strong>CUE sheets</strong> play track by track. DTS-CD rips (DTS in WAV) are decoded and play in stereo.</li>
               <li><strong>Dolby Atmos</strong>: E-AC-3 Atmos in M4A plays through the system's Dolby decoder in Safari and Edge; other browsers play its 5.1 bed, folded to stereo.</li>
               <li>High-resolution music plays at the browser's output sample rate.</li>
@@ -274,7 +278,7 @@
           <div>
             <h3>What a browser can't do</h3>
             <ul>
-              <li>A browser can't send Dolby, DTS or TrueHD to an AV receiver as a bitstream, take the sound card for itself, or pass DSD to a DAC untouched; sound decoded in the page comes out in stereo.</li>
+              <li>A browser can't send Dolby, DTS or TrueHD to an AV receiver as a bitstream, take the sound card for itself, or output Native DSD (pure-browser DoP is available when the OS DAC sample rate matches; see the <a href="/en/audiophile-audio.html#dac-sample-rate">setup guide</a>). Sound decoded in the page comes out in stereo.</li>
               <li>A browser can't switch a TV or display's frame rate or HDR mode.</li>
               <li>There are no Blu-ray or DVD disc menus, and DVDs and VC-1 video don't play (Copy link opens them in another player).</li>
               <li>For any of these, use the <a href="/en/apps/">CloudDrive2 App</a>; it connects to the same media server.</li>

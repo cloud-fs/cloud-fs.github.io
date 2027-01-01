@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudDrive Connect 远程音乐播放与服务器接收端 — CloudDrive2</title>
+  <meta name="description" content="CloudDrive2 1.2.7-beta（公开测试）带来 CloudDrive Connect：支持免登录独立远程控制模式（8 位配对码直连）、全应用内置网页遥控器（/?page=remote）、Linux USBFS 原生 DSD 直驱（最高 DSD1024，兼容 CoreELEC 5.4 等老内核）、局域网 mDNS 独立发现、统一全平台旗舰控制端界面、接收端实时状态迷你栏、完整封面与专辑元数据同步、无缝播放与三级 DAC 音量控制。">
+  <link rel="canonical" href="https://www.clouddrive2.com/connect.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/connect.html">
+  <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/connect.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/connect.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CloudDrive2">
+  <meta property="og:title" content="CloudDrive Connect 远程音乐播放与服务器接收端 — CloudDrive2">
+  <meta property="og:description" content="用手机、电脑或浏览器远程控制客厅盒子、桌面端或 NAS 服务器，支持 Linux USBFS 原生 DSD 直驱（最高支持至解码器上限 DSD1024）、局域网 mDNS 发现、统一播放器界面、接收端状态迷你栏与完整封面同步。">
+  <meta property="og:url" content="https://www.clouddrive2.com/connect.html">
+  <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/all.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{var t=localStorage.getItem("cd2-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script src="/js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="主导航">
+      <a class="brand" href="/"><img class="brand-mark" src="/img/clouddrive-h.svg" alt="CloudDrive2" width="170" height="30"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="170" height="30" aria-hidden="true"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="打开菜单">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="/">主页</a></li>
+        <li><a href="/apps/">应用</a></li>
+        <li><a href="/features.html">核心功能</a></li>
+        <li><a href="/pricing.html">会员</a></li>
+        <li><a href="/download.html">下载</a></li>
+        <li><a href="/partners.html">合作伙伴</a></li>
+        <li><a href="/help.html">帮助</a></li>
+        <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li class="nav-lang"><a lang="en" hreflang="en" href="/en/connect.html">English</a></li>
+        <li><button type="button" class="theme-toggle" aria-label="切换深色/浅色主题">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container">
+        <p class="eyebrow">1.2.7-beta 测试版 · Web 3.2.7-beta</p>
+        <h1 id="hero-h">CloudDrive Connect 远程音乐播放与服务器接收端</h1>
+        <p class="release-line">适用于 CloudDrive2 1.2.7-beta 与 Web 3.2.7-beta（现已开放公测）：让任何 CloudDrive2 客户端或浏览器直接控制另一台设备向功放或 USB DAC 输出音乐，支持免登录独立远程控制模式与全应用内置网页遥控器。</p>
+        <p class="hero-lede">听客厅 Hi-Fi 或 NAS 外接 USB DAC 时，不需要打开电视或显示器。无需登录 CloudDrive 账号即可从登录页进入独立远程控制模式，或直接用浏览器打开 <code>http://&lt;设备IP&gt;:&lt;端口&gt;/?page=remote</code>，通过 8 位配对码、媒体服务器中枢或局域网 mDNS 发现接收端，直接浏览接收端的文件与音乐库（含其已连接的媒体服务器音乐库）并投送曲目、整张专辑、SACD ISO 与 CUE 整轨；享有一致的旗舰播放器界面、接收端状态迷你栏、完整封面与专辑元数据同步、歌词与信号路径展示，以及最高 DSD1024 的 Linux USBFS 原生直驱（实际档位取决于解码器硬件能力）。</p>
+        <ul class="chips">
+          <li><a class="chip chip-audio" href="#overview">双模连接与权限</a></li>
+          <li><a class="chip chip-audio" href="#architecture">连接架构</a></li>
+          <li><a class="chip chip-cloud" href="#server-audio">服务器音乐接收端</a></li>
+          <li><a class="chip chip-audio" href="#volume">三级音量控制</a></li>
+          <li><a class="chip" href="#controls">控制体验</a></li>
+          <li><a class="chip" href="#platforms">平台矩阵</a></li>
+          <li><a class="chip" href="#faq">常见问题</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/audiophile-audio.html">发烧级音频播放</a>
+          <a class="btn btn-ghost" href="/media-server.html">媒体服务器说明</a>
+          <a class="btn btn-ghost" href="/download.html#beta">下载 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark band-tight" id="overview" aria-labelledby="overview-h">
+      <div class="container">
+        <div class="port-card">
+          <div>
+            <p class="eyebrow">双模统一协议</p>
+            <h2 id="overview-h">开箱即连 · 免费远程控制</h2>
+          </div>
+          <div>
+            <p><strong>媒体服务器中枢 + 局域网 mDNS 直连双模式：</strong>当设备连接同一台 CloudDrive2 媒体服务器时，控制端与接收端通过媒体服务器自动发现并同步状态，无需额外配对，兼容局域网、反向代理外网以及浏览器端。即使关闭媒体服务器，独立的 Core 服务器、Apple、Android 与 Windows 接收端也会通过局域网 mDNS 被自动发现并直接控制。</p>
+            <p><strong>免登录独立远程控制模式 &amp; 内置网页遥控器：</strong>在登录页即可免账号进入独立远程控制模式，输入 8 位配对码（或 IP / <code>cdcast://pair</code>）直连接收端并浏览其文件与音乐库（当接收端 App 已连接到远程媒体服务器时，也会代理展示该服务器的音乐库）。Core 服务器以及 Apple 与 Android / Quest VR 应用均内置网页界面与常驻本地 Cast Hub（Windows 亦支持加载同目录 <code>wwwroot/</code>），局域网任意浏览器打开 <code>http://&lt;IP&gt;:&lt;端口&gt;/?page=remote</code> 即可零安装遥控。</p>
+            <p><strong>统一设置入口与文件管理通用：</strong>客户端本机的<strong>远程音乐接收端</strong>统一位于 <strong>设置 → 音频</strong>（覆盖 Apple、Android 与 Windows），Core 无界面<strong>服务器音乐接收端</strong>位于 <strong>设置 → 系统设置</strong>，两处均支持生成 8 位配对码与管理/解绑已配对设备。文件管理与音乐媒体库均内置投送入口，支持音频文件（含同目录曲目）、SACD ISO（立体声与多声道）、CUE 整轨及 M3U 播放列表。</p>
+            <p><strong>会员说明：</strong>远程浏览、播放与排队、进度拖动、音量调节、歌词、信号路径查看与输出设备切换均免费提供；独占源码直通 USB DAC / DSD 以及专业音频 DSP 等能力沿用现有 <a href="/pricing.html#app-h">App Pro</a> 权益。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="architecture" aria-labelledby="architecture-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">连接拓扑</p>
+          <h2 id="architecture-h">CloudDrive Connect 工作流程</h2>
+          <p>控制端仅发送播放指令与接收状态快照，音频数据由接收端直接解码并送往其连接的功放或 USB DAC，不会经由控制端中转音频流。</p>
+        </header>
+        <div class="table-scroll">
+          <svg class="ui-sketch" viewBox="0 0 920 276" role="img" aria-labelledby="connect-arch-title connect-arch-desc">
+            <title id="connect-arch-title">CloudDrive Connect 控制端到接收端连接示意</title>
+            <desc id="connect-arch-desc">控制端（手机、浏览器 /?page=remote 或桌面客户端）通过媒体服务器中枢或局域网 mDNS / 8 位配对码直连，将播放指令发送给无界面接收端（Core 服务器、Android TV、Apple 或 Windows），接收端直接解码并输出到 USB DAC 或功放。</desc>
+            <rect x="20" y="28" width="192" height="220" rx="12" class="sk-chrome" />
+            <rect x="20" y="28" width="192" height="220" rx="12" class="sk-off" />
+            <text x="116" y="60" text-anchor="middle" class="sk-title">控制端</text>
+            <line x1="36" y1="74" x2="196" y2="74" class="sk-rule" />
+            <rect x="34" y="92" width="164" height="36" rx="7" class="sk-off" />
+            <text x="116" y="114" text-anchor="middle" class="sk-sub">iOS / Android 手机</text>
+            <rect x="34" y="140" width="164" height="36" rx="7" class="sk-off" />
+            <text x="116" y="162" text-anchor="middle" class="sk-sub">Web 3.2.7-beta 浏览器</text>
+            <rect x="34" y="188" width="164" height="36" rx="7" class="sk-off" />
+            <text x="116" y="210" text-anchor="middle" class="sk-sub">macOS / Windows 桌面</text>
+
+            <line x1="212" y1="94" x2="256" y2="94" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="256,94 247,89 247,99" class="sk-on" />
+            <line x1="212" y1="196" x2="256" y2="196" class="sk-off" stroke-dasharray="5 4" />
+            <polygon points="256,196 247,191 247,201" class="sk-on" />
+
+            <rect x="260" y="42" width="188" height="96" rx="12" class="sk-on" />
+            <text x="354" y="74" text-anchor="middle" class="sk-btn-text">媒体服务器中枢</text>
+            <text x="354" y="98" text-anchor="middle" class="sk-btn-text" font-size="11" font-weight="400">LAN / 外网 / Web</text>
+            <text x="354" y="118" text-anchor="middle" class="sk-btn-text" font-size="11" font-weight="400">无需额外配对</text>
+
+            <rect x="260" y="156" width="188" height="80" rx="10" class="sk-chrome" />
+            <rect x="260" y="156" width="188" height="80" rx="10" class="sk-on-stroke" />
+            <text x="354" y="182" text-anchor="middle" class="sk-title">局域网直连</text>
+            <text x="354" y="203" text-anchor="middle" class="sk-sub">mDNS · 8 位配对码</text>
+            <text x="354" y="222" text-anchor="middle" class="sk-sub">免登录 · /?page=remote</text>
+
+            <line x1="448" y1="94" x2="492" y2="94" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="492,94 483,89 483,99" class="sk-on" />
+            <line x1="448" y1="196" x2="492" y2="196" class="sk-off" stroke-dasharray="5 4" />
+            <polygon points="492,196 483,191 483,201" class="sk-on" />
+
+            <rect x="496" y="28" width="232" height="220" rx="12" class="sk-chrome" />
+            <rect x="496" y="28" width="232" height="220" rx="12" class="sk-off" />
+            <text x="612" y="60" text-anchor="middle" class="sk-title">远程 / 服务器接收端</text>
+            <line x1="514" y1="74" x2="710" y2="74" class="sk-rule" />
+            <rect x="514" y="90" width="196" height="48" rx="7" class="sk-off" />
+            <text x="612" y="110" text-anchor="middle" class="sk-sub">Core：ALSA / USBFS DSD</text>
+            <text x="612" y="128" text-anchor="middle" class="sk-sub">CoreAudio / WASAPI</text>
+            <rect x="514" y="150" width="196" height="36" rx="7" class="sk-off" />
+            <text x="612" y="172" text-anchor="middle" class="sk-sub">Android TV（熄屏后台）</text>
+            <rect x="514" y="198" width="196" height="36" rx="7" class="sk-off" />
+            <text x="612" y="220" text-anchor="middle" class="sk-sub">Apple / Windows 客户端</text>
+
+            <line x1="728" y1="138" x2="770" y2="138" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="770,138 761,133 761,143" class="sk-on" />
+
+            <rect x="774" y="84" width="126" height="108" rx="12" class="sk-chrome" />
+            <rect x="774" y="84" width="126" height="108" rx="12" class="sk-on-stroke" />
+            <text x="837" y="122" text-anchor="middle" class="sk-title">USB DAC</text>
+            <text x="837" y="146" text-anchor="middle" class="sk-label">功放 / 音箱</text>
+            <text x="837" y="170" text-anchor="middle" class="sk-sub">PCM / DSD1024</text>
+          </svg>
+        </div>
+        <p class="figure-caption">图示：控制信令与音频解码分离。接收端直接从云盘或本地读取音频流，并以独占或原生输出模式送入音频硬件。</p>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="server-audio" aria-labelledby="server-audio-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">系统级功能</p>
+          <h2 id="server-audio-h">服务器音乐接收端（Linux · macOS · Windows）</h2>
+          <p>在 1.2.7-beta 中，「服务器音乐接收端」作为系统级功能归入 <strong>设置 → 系统设置</strong>（客户端本机的「远程音乐接收端」则统一归入 <strong>设置 → 音频</strong>），两处均提供 8 位配对码与已配对设备列表/解绑管理，不依赖开启媒体服务器前台界面即可独立向本机音频输出或外接 USB DAC 播放音乐。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>原生音频引擎与无缝播放</h3>
+            <ul>
+              <li><strong>三平台原生后端</strong>：在 Linux 上通过 ALSA（<code>/dev/snd</code>）输出，并内置 <strong>Linux USBFS 原生 DSD 直驱引擎</strong>（异步等时传输 + 硬件反馈锁相时钟，最高支持至解码器上限 <strong>DSD1024</strong>，支持 UAC2 硬件 DAC 音量，停止后自动归还 <code>snd-usb-audio</code>）；在 macOS 上使用 CoreAudio，在 Windows 上使用 WASAPI。</li>
+              <li><strong>独占直通（Bit-Perfect）</strong>：尽可能绕过系统混音与软件音量缩放，把原始采样率与位深直接送入 USB DAC。</li>
+              <li><strong>无缝播放（Gapless）</strong>：同一张专辑或连续音轨切换时预加载下一首音频流，保持段落之间自然衔接。</li>
+              <li><strong>轻量 ARM 友好的 DSD→PCM 与封面提取</strong>：采用两级字节并行 4 阶 CIC + Kaiser FIR 抽取器，在 Cortex-A55 等低功耗 ARM 盒子/NAS 上也能流畅执行 DSD512 / DSD1024 → PCM 软件解码；同时自动提取内嵌标签与封面（并回退读取目录内 <code>cover</code> / <code>folder</code> / <code>front</code> 图片）经 <code>/CloudDrive/Cast/Cover</code> 同步给各控制端。</li>
+              <li><strong>DSD 输出模式</strong>：提供 <strong>自动（Native DSD → DoP → PCM）</strong>、<strong>DoP（DSD over PCM）</strong> 与 <strong>转换为 PCM</strong> 三种策略，可随连接设备即时切换并保存。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Linux Native DSD：USBFS 直驱与 <code>quirk_flags</code> 引导</h3>
+            <p>当 CloudDrive 拥有 <code>/dev/bus/usb</code> 读写权限时（例如在 <strong>CoreELEC 5.4</strong> 或 Linux NAS 上作为系统服务运行），遇到内核未识别为原生 DSD（显示 <code>Format: SPECIAL</code>）的 UAC2 DAC 会自动启用 USBFS 直驱，无需任何内核补丁或驱动参数即可输出最高 <strong>DSD1024</strong> 原生源码直通（按解码器实际能力匹配），并在停止播放后自动重新绑定 <code>snd-usb-audio</code>。</p>
+            <p>若当前进程无 <code>/dev/bus/usb</code> 写权限（例如未配置 udev 规则的普通用户），系统会自动回退至 DoP，并检测 DAC 的 VID/PID 与内核版本，给出可直接复制的 <code>modprobe</code> 配置行：</p>
+            <div class="code-block"><pre><code># /etc/modprobe.d/snd-usb-audio.conf（实际 VID/PID 以页面提示为准）
+# Kernel 5.17–6.17：
+options snd-usb-audio vid=0x2616 pid=0x010a quirk_flags=0x8000
+# Kernel 6.18 及以上：
+options snd-usb-audio quirk_flags=2616:010a:dsd_raw
+
+# 保存后重新加载驱动模块或重启系统
+sudo modprobe -r snd_usb_audio &amp;&amp; sudo modprobe snd_usb_audio</code></pre></div>
+            <p class="chip-note">示例中的设备标识仅供格式参考。实际使用请直接从「设置 → 系统设置 → 服务器音乐接收端」卡片一键复制针对本机 USB DAC 生成的参数。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="volume" aria-labelledby="volume-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">电平与保护</p>
+          <h2 id="volume-h">三级音量控制模式</h2>
+          <p>控制端界面根据接收端当前实际音频链路动态呈现对应的音量控制状态，避免拖动滑块后没有声音变化。</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-sliders card-icon" aria-hidden="true"></i>
+            <h3>硬件 DAC 音量（DAC 徽章）</h3>
+            <p>当接收端检测到 USB DAC 暴露了硬件音量混音器时，控制端会显示「DAC」徽章。调整滑块或静音按钮会直接作用于 DAC 内部硬件音量（在 DAC 暴露硬件混音器的 DoP / Native DSD 模式下同样可用），在保持无损传输路径的同时实现精准调节。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-volume-high card-icon" aria-hidden="true"></i>
+            <h3>软件音量</h3>
+            <p>当输出为普通共享音频通道或未开启独占直通时，滑块调节接收端播放器自身的软件音量与静音状态，适合日常电脑扬声器或普通蓝牙音箱。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-lock card-icon" aria-hidden="true"></i>
+            <h3>固定音量（锁定提示）</h3>
+            <p>在独占直通模式且 DAC 未暴露硬件音量控制，或正在输出 HDMI 源码直通信号时，音量滑块会自动锁定并显示「固定音量」及具体原因，此时请直接通过外部功放或耳放调节音量。</p>
+          </div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="controls" aria-labelledby="controls-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">跨屏控制</p>
+          <h2 id="controls-h">一致的远程控制与播放体验</h2>
+          <p>连接远程接收端后，各平台的播放器、迷你控制条和文件管理器都会同步进入远程控制状态。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>队列、歌词与信号路径</h3>
+            <ul>
+              <li><strong>同步播放队列</strong>：支持「立即播放」「下一首播放」「添加到队尾 / 队首」、点击跳曲、排序、移除与清空队列，状态实时回传所有控制端。</li>
+              <li><strong>完整封面与专辑元数据同步</strong>：无论是媒体库歌曲还是文件管理中的音乐文件（通过内嵌封面提取与目录封面回退，经 <code>/CloudDrive/Cast/Cover</code> 下发），控制端与接收端都能同步展示封面、标题、歌手与专辑信息。</li>
+              <li><strong>实时同步歌词与信号路径</strong>：接收端将当前曲目的歌词与完整音频信号路径（源文件格式、采样率、位深、声道、输出模式与目标设备）同步至控制端展示。</li>
+              <li><strong>远程切换输出设备</strong>：在控制端的声音面板中即可为接收端切换 USB DAC、HDMI、蓝牙或系统默认输出。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>统一控制端界面与接收端状态栏</h3>
+            <ul>
+              <li><strong>免登录独立远程控制模式</strong>：在 Apple、Android、Windows 与网页端（<code>/?page=remote</code>）均支持从登录页免账号直接进入独立控制工作区，输入 8 位配对码连接局域网接收端；macOS 还在 Dock 右键菜单中提供一键打开「远程音乐控制器」窗口入口。</li>
+              <li><strong>完整复用本地音乐库与旗舰播放器 UI</strong>：iOS、iPadOS、macOS、visionOS、tvOS、Android、Windows 与网页端控制端全面复用本地音乐库浏览视图（排序、筛选、专辑元数据）与完整音乐播放器界面（封面与黑胶转盘舞台、动态封面氛围光、专辑信息、同步歌词与远程播放标识）。</li>
+              <li><strong>内置网页遥控器（零安装）</strong>：Core 服务器、Apple 全平台与 Android / Quest VR 应用均内置网页前端与常驻本地 Cast Hub（Windows 支持加载同目录 <code>wwwroot/</code>），任意手机或电脑浏览器访问 <code>http://&lt;设备IP&gt;:&lt;端口&gt;/?page=remote</code> 即可直接配对操控。</li>
+              <li><strong>接收端实时状态迷你栏</strong>：当 macOS、Windows、tvOS、Android 客户端或网页端对应的本机 Core 服务器正在作为接收端播放音乐时，文件管理、设置与媒体页面均会常驻显示带专属接收端徽章、封面与实时进度的迷你播放栏；进入远程播放后，VU 表与矢量示波器区域会清晰显示「远程播放」及目标设备名称。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="platforms" aria-labelledby="platforms-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">平台矩阵</p>
+          <h2 id="platforms-h">各平台支持情况（1.2.7-beta）</h2>
+          <p>以下列出 1.2.7-beta（Web 3.2.7-beta）中各平台作为控制端与接收端的能力分布。</p>
+        </header>
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">CloudDrive Connect 各平台控制端与接收端能力矩阵</caption>
+            <thead>
+              <tr>
+                <th scope="col">能力</th>
+                <th scope="col">Core 服务器<br><span class="cell-note">Linux / macOS / Win</span></th>
+                <th scope="col">网页端<br><span class="cell-note">Web 3.2.7-beta</span></th>
+                <th scope="col">Android 手机 / TV</th>
+                <th scope="col">Apple 全平台<br><span class="cell-note">iOS / Mac / TV / Vision</span></th>
+                <th scope="col">Windows<br><span class="cell-note">x64 / ARM64</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">作为控制端（Hub）</th>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">作为接收端</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">ALSA / USBFS DSD / CoreAudio / WASAPI</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">TV 支持熄屏后台</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">tvOS 默认开启</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">可选无界面后台</span></td>
+              </tr>
+              <tr>
+                <th scope="row">局域网直连（无需媒体服务器）</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">独立接收端 mDNS</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">/?page=remote 配对直连</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">局域网 mDNS 发现</span></td>
+              </tr>
+              <tr>
+                <th scope="row">免登录独立远程控制模式（8 位配对码）</th>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">/?page=remote</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">内置网页遥控器（免装 App 浏览器直连）</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">作为浏览器控制端</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">手机 / TV / VR</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">iOS / Mac / TV / Vision</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">支持同目录 wwwroot</span></td>
+              </tr>
+              <tr>
+                <th scope="row">接收端状态栏与统一播放器界面</th>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">网页端状态栏展示</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">自动监测本机接收端</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">迷你栏 + 远程模式</span></td>
+              </tr>
+              <tr>
+                <th scope="row">文件管理直接投送</th>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含 SACD ISO</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含 ISO / M3U / CUE</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">含 ISO / M3U / CUE</span></td>
+              </tr>
+              <tr>
+                <th scope="row">接收端设置与已配对设备解绑</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">设置 → 系统设置</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">系统设置管理 Core</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">设置 → 音频</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">设置 → 音频</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">设置 → 音频</span></td>
+              </tr>
+              <tr>
+                <th scope="row">三级音量（硬件 DAC / 软件 / 固定）</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">常见问题</p>
+          <h2 id="faq-h">使用前常见问题</h2>
+        </header>
+
+        <details class="acc" open>
+          <summary>控制客厅盒子或电脑播放音乐时，必须打开电视或显示器吗？</summary>
+          <div class="acc-body">
+            <p>不需要。Android TV 盒子可在熄屏或无界面状态下运行后台音频接收端；Core 服务器本身就是后台服务；Windows 与 Apple 接收端同样支持后台无界面播放，只需在手机或网页端选择该设备即可开始听歌。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>媒体服务器中枢与局域网直连有什么区别？</summary>
+          <div class="acc-body">
+            <p>媒体服务器中枢适合家里已经运行 CloudDrive2 核心服务或开启了媒体服务器的环境，浏览器与各客户端登录即可自动发现接收端，并且支持反向代理外网控制；即使关闭媒体服务器或不登录账号，局域网直连也会通过 mDNS 和 <strong>8 位配对码</strong>让 Apple、Android、Windows 客户端以及浏览器 <code>/?page=remote</code> 直接连接并控制接收端。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>在哪里开启音乐接收端并管理已配对设备？</summary>
+          <div class="acc-body">
+            <p><strong>远程音乐接收端（客户端 App 本机）</strong>已统一归入 <strong>设置 → 音频</strong>（覆盖 Apple 全平台、Android 手机/平板/TV 与 Windows；Vision Pro 的音频页仅展示接收端设置）。<strong>服务器音乐接收端（Core 无界面服务）</strong>位于 <strong>设置 → 系统设置</strong>（Core 网页端与各客户端系统设置中均可访问）。两处均可查看/刷新 8 位配对码，并随时解绑不再使用的控制端设备。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>CloudDrive Connect 远程控制需要会员吗？</summary>
+          <div class="acc-body">
+            <p>远程控制本身免费提供，包括设备发现、播放与排队、拖动进度、切换输出、查看歌词与信号路径。接收端使用独占直通 USB DAC / DSD 输出或专业音频 DSP 时，沿用现有的 <a href="/pricing.html#app-h">App Pro</a> 权益。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>为什么控制端有时会显示「固定音量」并锁定滑块？</summary>
+          <div class="acc-body">
+            <p>为了保证无损与源码直通质量，在开启独占直通且所接 USB DAC 不提供硬件混音器音量接口，或正在播放 DoP / Native DSD 及 HDMI 源码直通信号时，播放器不会执行软件音量缩放，因此滑块会自动锁定并说明原因。此时请使用功放、耳放或电视调节音量。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Linux（含 CoreELEC 5.4 等老内核）如何实现 Native DSD 直驱？</summary>
+          <div class="acc-body">
+            <p>当 CloudDrive 拥有 <code>/dev/bus/usb</code> 读写权限时（例如在 CoreELEC 5.4 或 Linux NAS 上作为系统服务运行），遇到内核显示 <code>Format: SPECIAL</code> 的 UAC2 原生 DSD 设备会自动启用内置 Linux USBFS 直驱引擎，以异步反馈时钟直通输出最高 <strong>DSD1024</strong>（取决于解码器支持上限），无需修改内核或添加 <code>quirk_flags</code>，并在停止播放后自动重新绑定 <code>snd-usb-audio</code>。仅在进程没有 <code>/dev/bus/usb</code> 写权限时，系统才会回退至 DoP 并在设置卡片提供可复制的 <code>quirk_flags</code> 配置行。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band cta-band" aria-labelledby="cta-h">
+      <div class="container">
+        <h2 id="cta-h">体验 1.2.7-beta</h2>
+        <p>CloudDrive Connect 现已随 1.2.7-beta（Web 3.2.7-beta）开放公开测试。立即下载体验，或继续了解配套的发烧级音频播放功能。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/audiophile-audio.html">发烧级音频播放</a>
+          <a class="btn btn-ghost" href="/download.html#beta">下载 1.2.7-beta</a>
+          <a class="btn btn-ghost" href="https://t.me/cloudnaschat" rel="noopener">Telegram 交流群</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="brand-mark" src="/img/clouddrive-h.svg" alt="" width="147" height="26"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="147" height="26" aria-hidden="true">
+          <p>多云盘管理 · 本地挂载 · 影院级影音播放</p>
+        </div>
+        <div class="footer-col">
+          <h2>产品</h2>
+          <ul>
+            <li><a href="/apps/">应用</a></li>
+            <li><a href="/features.html">核心功能</a></li>
+            <li><a href="/pricing.html">会员与价格</a></li>
+            <li><a href="/download.html">下载</a></li>
+            <li><a href="/partners.html">合作伙伴</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>支持</h2>
+          <ul>
+            <li><a href="/help.html">帮助与安装</a></li>
+            <li><a href="/docker.html">Docker 部署</a></li>
+            <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API 文档</a></li>
+            <li><a href="https://t.me/cloudnaschat" rel="noopener">Telegram 交流群</a></li>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>法律与联系</h2>
+          <ul>
+            <li><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/eula.html">用户协议</a></li>
+            <li><a href="/account-deletion.html">删除账号</a></li>
+            <li><a href="mailto:waytechcloudfs@gmail.com">waytechcloudfs@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CloudDrive2</p>
+        <p><a lang="en" hreflang="en" href="/en/connect.html">English</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

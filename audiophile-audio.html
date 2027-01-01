@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>发烧级音频播放：视觉舞台、专业 DSP 与浏览器 DoP — CloudDrive2</title>
+  <meta name="description" content="CloudDrive2 1.2.7-beta（公开测试）带来全平台对齐的四模式音频视觉舞台（封面、22 秒/圈光感黑胶转盘、VU 与 28 段 LED 频谱、立体声 / 7.1.4 空间矢量示波器）、专业音频 DSP、逐字增强 LRC 歌词、SACD 多语言曲目名称与 XML 附属标签，以及纯浏览器 Float32 DoP（最高 705.6 kHz）与 64-bit 浮点 WAV 解码。">
+  <link rel="canonical" href="https://www.clouddrive2.com/audiophile-audio.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/audiophile-audio.html">
+  <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/audiophile-audio.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/audiophile-audio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CloudDrive2">
+  <meta property="og:title" content="发烧级音频播放：视觉舞台、专业 DSP 与浏览器 DoP — CloudDrive2">
+  <meta property="og:description" content="四模式高刷音频视觉舞台、多声道空间矢量示波器、10 段参量均衡与双耳环绕 DSP，以及零安装的浏览器端 Float32 DoP 音频引擎。">
+  <meta property="og:url" content="https://www.clouddrive2.com/audiophile-audio.html">
+  <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/all.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{var t=localStorage.getItem("cd2-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script src="/js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="主导航">
+      <a class="brand" href="/"><img class="brand-mark" src="/img/clouddrive-h.svg" alt="CloudDrive2" width="170" height="30"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="170" height="30" aria-hidden="true"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="打开菜单">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="/">主页</a></li>
+        <li><a href="/apps/">应用</a></li>
+        <li><a href="/features.html">核心功能</a></li>
+        <li><a href="/pricing.html">会员</a></li>
+        <li><a href="/download.html">下载</a></li>
+        <li><a href="/partners.html">合作伙伴</a></li>
+        <li><a href="/help.html">帮助</a></li>
+        <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li class="nav-lang"><a lang="en" hreflang="en" href="/en/audiophile-audio.html">English</a></li>
+        <li><button type="button" class="theme-toggle" aria-label="切换深色/浅色主题">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container">
+        <p class="eyebrow">1.2.7-beta 测试版 · Web 3.2.7-beta</p>
+        <h1 id="hero-h">发烧级音频播放：视觉舞台、专业 DSP 与浏览器 DoP</h1>
+        <p class="release-line">适用于 CloudDrive2 1.2.7-beta 与 Web 3.2.7-beta（现已开放公测）：全平台对齐四模式高刷视觉舞台、专业音频 DSP、逐字增强 LRC 歌词、SACD XML 附属标签，以及免安装任何辅助程序的纯浏览器 DoP（最高 705.6 kHz）与 64-bit 浮点 WAV 输出。</p>
+        <p class="hero-lede">围绕信号纯净度与专业听音体验设计：播放 DSD/DoP 与源码直通内容时自动旁路全部 DSP 与电平采样，确保比特级直达；播放 PCM 时可实时启用 10 段参量均衡器、耳机互馈与双耳环绕、卷积混响，并通过高刷新率 VU 表、72 段频谱与 360° 空间矢量示波器观察动态与声场。</p>
+        <ul class="chips">
+          <li><a class="chip chip-audio" href="#overview">设计原则</a></li>
+          <li><a class="chip chip-audio" href="#stage">四模式视觉舞台</a></li>
+          <li><a class="chip chip-cloud" href="#browser-dop">纯浏览器 DoP</a></li>
+          <li><a class="chip chip-cloud" href="#dac-sample-rate">DAC 采样率设置指南</a></li>
+          <li><a class="chip chip-audio" href="#dsp">专业音频 DSP</a></li>
+          <li><a class="chip chip-audio" href="#lyrics-sacd">逐字歌词与 SACD</a></li>
+          <li><a class="chip" href="#signal-flow">信号通路图</a></li>
+          <li><a class="chip" href="#platforms">平台矩阵</a></li>
+          <li><a class="chip" href="#faq">常见问题</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/connect.html">CloudDrive Connect 远程播放</a>
+          <a class="btn btn-ghost" href="/web-player.html">网页播放器说明</a>
+          <a class="btn btn-ghost" href="/download.html#beta">下载 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark band-tight" id="overview" aria-labelledby="overview-h">
+      <div class="container">
+        <div class="port-card">
+          <div>
+            <p class="eyebrow">源码纯净优先</p>
+            <h2 id="overview-h">直通自动旁路 · PCM 解锁完整测量与调音</h2>
+          </div>
+          <div>
+            <p>播放 1-bit DSD（DoP / Native DSD）、杜比全景声或源码直通音频时，播放器会自动旁路所有 DSP 音效与实时电平采样，并在舞台区域优雅展示直通原因说明卡片，而不是禁用标签页或显示无意义的波形。</p>
+            <p>播放 PCM 音频（含无损 FLAC、ALAC、WAV 以及 DSD 转 PCM）时，可随时使用实时 EBU R128 响度监测、10 段参量均衡器、耳机互馈与双耳环绕、<code>.wav</code> 脉冲响应卷积混响以及高刷新率视觉舞台。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="signal-flow" aria-labelledby="signal-flow-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">双通路设计</p>
+          <h2 id="signal-flow-h">音频信号通路示意</h2>
+          <p>播放器根据当前音轨格式与输出模式自动选择直通通路或 PCM DSP 与测量通路。</p>
+        </header>
+        <div class="table-scroll">
+          <svg class="ui-sketch" viewBox="0 0 880 250" role="img" aria-labelledby="audio-flow-title audio-flow-desc">
+            <title id="audio-flow-title">发烧级音频双信号通路示意</title>
+            <desc id="audio-flow-desc">音频源进入分流判断后，DSD、DoP 或源码直通音频直接绕过 DSP 与电平采样送往 USB DAC 或功放；PCM 音频依次经过 10 段参量均衡器与自动防破音、耳机互馈与双耳环绕或卷积混响，再输出至音频设备并同时供 VU 表、频谱与矢量示波器实时采样。</desc>
+
+            <rect x="20" y="92" width="128" height="66" rx="10" class="sk-chrome" />
+            <rect x="20" y="92" width="128" height="66" rx="10" class="sk-on-stroke" />
+            <text x="84" y="121" text-anchor="middle" class="sk-title">音频源</text>
+            <text x="84" y="141" text-anchor="middle" class="sk-sub">PCM / DSD / SACD</text>
+
+            <line x1="148" y1="112" x2="210" y2="68" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="210,68 200,69 205,77" class="sk-on" />
+            <line x1="148" y1="138" x2="210" y2="182" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="210,182 205,173 200,181" class="sk-on" />
+
+            <!-- Top path: Bit-perfect -->
+            <rect x="214" y="28" width="460" height="72" rx="12" class="sk-chrome" />
+            <rect x="214" y="28" width="460" height="72" rx="12" class="sk-on-stroke" />
+            <text x="236" y="55" class="sk-title">源码直通通路（DSD / DoP / 全景声直通）</text>
+            <text x="236" y="79" class="sk-sub">自动旁路 DSP 与实时采样 · 舞台显示直通说明卡片</text>
+
+            <!-- Bottom path: PCM DSP & Metering -->
+            <rect x="214" y="126" width="144" height="92" rx="10" class="sk-chrome" />
+            <rect x="214" y="126" width="144" height="92" rx="10" class="sk-off" />
+            <text x="286" y="156" text-anchor="middle" class="sk-title">10 段参量均衡</text>
+            <text x="286" y="177" text-anchor="middle" class="sk-sub">前级增益</text>
+            <text x="286" y="196" text-anchor="middle" class="sk-sub">自动防破音</text>
+
+            <line x1="358" y1="172" x2="386" y2="172" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="386,172 378,167 378,177" class="sk-on" />
+
+            <rect x="390" y="126" width="148" height="92" rx="10" class="sk-chrome" />
+            <rect x="390" y="126" width="148" height="92" rx="10" class="sk-off" />
+            <text x="464" y="156" text-anchor="middle" class="sk-title">空间与卷积</text>
+            <text x="464" y="177" text-anchor="middle" class="sk-sub">互馈 / 双耳环绕</text>
+            <text x="464" y="196" text-anchor="middle" class="sk-sub">.wav 卷积混响</text>
+
+            <line x1="538" y1="172" x2="564" y2="172" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="564,172 556,167 556,177" class="sk-on" />
+
+            <rect x="568" y="126" width="106" height="92" rx="10" class="sk-on" />
+            <text x="621" y="156" text-anchor="middle" class="sk-btn-text">实时监看</text>
+            <text x="621" y="177" text-anchor="middle" class="sk-btn-text" font-size="11" font-weight="400">EBU R128</text>
+            <text x="621" y="196" text-anchor="middle" class="sk-btn-text" font-size="11" font-weight="400">VU / 频谱 / 示波</text>
+
+            <line x1="674" y1="64" x2="728" y2="108" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="728,108 724,98 718,106" class="sk-on" />
+            <line x1="674" y1="172" x2="728" y2="140" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="728,140 718,140 723,149" class="sk-on" />
+
+            <rect x="732" y="84" width="128" height="82" rx="12" class="sk-chrome" />
+            <rect x="732" y="84" width="128" height="82" rx="12" class="sk-on-stroke" />
+            <text x="796" y="120" text-anchor="middle" class="sk-title">输出设备</text>
+            <text x="796" y="142" text-anchor="middle" class="sk-sub">USB DAC / 功放</text>
+          </svg>
+        </div>
+        <p class="figure-caption">图示：源码直通与 DSP 调音互不干扰。播放 DSD/DoP 或全景声时自动走上方直通通路。</p>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="stage" aria-labelledby="stage-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">四模式视觉舞台</p>
+          <h2 id="stage-h">封面、黑胶转盘、VU 与频谱、矢量示波器</h2>
+          <p>网页与全平台原生客户端统一配备四种可切换视觉舞台，触控设备支持在封面区域左右滑动平滑切换，并针对高刷新率屏幕优化渲染节奏。</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-compact-disc card-icon" aria-hidden="true"></i>
+            <h3>黑胶转盘</h3>
+            <p>统一 22 秒/圈旋转速度、32 道微纹唱片沟槽与双瓣高光旋转反光效果，圆标同步真实专辑封面，播放 SACD 时呈现金色圆盘；唱臂依据整张专辑总播放进度向内圈推进，暂停时保留当前转角并支持系统「减少动态效果」设置。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-gauge card-icon" aria-hidden="true"></i>
+            <h3>VU 与频谱</h3>
+            <p>校准双通道背光模拟指针 VU 表（110 ms / 240 ms RMS 阻尼、0 VU = −14 dBFS、暖光与封面色调背光、指针阴影与削波指示灯），搭配 28 段荧光 LED 对数频谱仪（dB 刻度线、顶端光晕与浮动峰值保持帽），实时显示 Peak、RMS、DR 与相位相关系数。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-wave-square card-icon" aria-hidden="true"></i>
+            <h3>矢量示波器（含 7.1.4 空间雷达）</h3>
+            <p>立体声曲目显示带中心光晕、对角基准线及中心向外展开相位/平衡条的经典 L/R 李萨如相位图；播放 4.0–7.1.4 环绕声或 SACD ISO 多声道音轨时，自动切换为 360° 多声道空间矢量雷达（含 64 帧声像质心尾迹、LFE 低频光晕与方位角准星）。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-circle-info card-icon" aria-hidden="true"></i>
+            <h3>直通与远程状态说明卡片</h3>
+            <p>在 DSD DoP / Native DSD 直通、杜比全景声直通或 CloudDrive Connect 远程播放期间，舞台区会显示对应状态说明卡片，保留视图切换入口同时清晰交代无法采样本地 PCM 数据的原因。</p>
+          </div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="browser-dop" aria-labelledby="browser-dop-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Web 3.2.7-beta · 零安装</p>
+          <h2 id="browser-dop-h">纯浏览器 AudioWorklet 与 Float32 DoP</h2>
+          <p>坚持网页端「打开浏览器即可使用、无需下载辅助程序」的原则，直接通过纯浏览器音频引擎实现高规格 PCM 与 DSD DoP 输出至外接 USB DAC。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>核心能力</h3>
+            <ul>
+              <li><strong>无需安装本地桥接软件</strong>：全部解码、缓冲与 DoP 打包均在浏览器 <code>AudioWorklet</code> 中完成。</li>
+              <li><strong>高规格 PCM 与 DoP</strong>：支持 44.1 kHz – 384 kHz Hi-Res PCM 采样率匹配，以及面向 USB DAC 的 Float32 DoP 输出：最高支持 <strong>705.6 kHz</strong>（DSD64 4× / DSD128 2× / DSD256 1×），同时支持 352.8 kHz（DSD64 2× / DSD128 1×）与 176.4 kHz（DSD64）。</li>
+              <li><strong>流式 PCM 与 64-bit 浮点 WAV 解码</strong>：内置页面内流式 PCM 解码器，可直接播放浏览器原生 <code>&lt;audio&gt;</code> 无法处理的超高规格 WAV 文件（包括 <strong>64-bit 浮点 192 kHz WAV</strong>）。</li>
+              <li><strong>文件管理音频内嵌封面读取</strong>：直接从网页文件管理打开音频文件播放时，自动提取并显示内嵌专辑封面。</li>
+              <li><strong>低抖动共享缓冲</strong>：使用 <code>SharedArrayBuffer</code> 环形缓冲区（安全上下文下启用），保证连续高码率播放平稳顺畅。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>USB DAC 使用建议</h3>
+            <ul>
+              <li>在系统音频设置（macOS 音频 MIDI 设置、Windows 声音控制面板或 Linux PipeWire/PulseAudio）中将 USB DAC 输出采样率匹配至目标 DoP 载波频率（例如设为 352.8 kHz 可同时兼容 DSD64 与 DSD128；设为 705.6 kHz 可兼容 DSD64–DSD256），并保持系统与浏览器音量为 100%。各系统分步设置见下方 <a href="#dac-sample-rate">DAC 采样率设置指南</a>。</li>
+              <li>使用 Chrome / Edge 并通过 HTTPS 或 <code>localhost</code> 打开，确保 <code>AudioWorklet</code> 与高分辨率输出能力可用。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="dac-sample-rate" aria-labelledby="dac-sample-rate-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">USB DAC 配置指南</p>
+          <h2 id="dac-sample-rate-h">各操作系统 DAC 采样率设置（网页端 DSD / DoP）</h2>
+          <p>网页浏览器默认通过操作系统音频混音器输出。使用网页端 DoP 播放 DSD 时，必须先在操作系统中将外接 USB DAC 设为与 DoP 载波频率一致的采样率与位深，才能避免重采样或自动回退到 PCM。</p>
+        </header>
+
+        <ul class="chips">
+          <li><a class="chip chip-cloud" href="#dac-macos">macOS</a></li>
+          <li><a class="chip chip-cloud" href="#dac-windows">Windows 10 / 11</a></li>
+          <li><a class="chip chip-cloud" href="#dac-linux">Linux（PipeWire / PulseAudio）</a></li>
+          <li><a class="chip" href="#dac-mobile">iOS / Android / ChromeOS</a></li>
+        </ul>
+
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">网页端 DSD DoP 载波采样率与位深对照表</caption>
+            <thead>
+              <tr>
+                <th scope="col">DSD 规格</th>
+                <th scope="col">所需 DAC 采样率</th>
+                <th scope="col">位深</th>
+                <th scope="col">音量与说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">DSD64（2.8224 MHz）</th>
+                <td><strong>352.8 kHz（推荐）</strong>、705.6 kHz 或 176.4 kHz</td>
+                <td>24-bit 或 32-bit 整数</td>
+                <td>100% 音量。设为 352.8 kHz（无损 2× 倍频）或 705.6 kHz（无损 4× 倍频）时无需切换系统设置；此时 <strong>DAC 屏幕显示 DSD128（352.8 kHz）或 DSD256（705.6 kHz）属于完全正常的无损传输现象</strong>。</td>
+              </tr>
+              <tr>
+                <th scope="row">DSD128（5.6448 MHz）</th>
+                <td><strong>352.8 kHz</strong> 或 705.6 kHz</td>
+                <td>24-bit 或 32-bit 整数</td>
+                <td>100% 音量。352.8 kHz 为 1× 原生 DoP 载波；705.6 kHz 为无损 2× 倍频传输，此时 DAC 屏幕显示 DSD256 同样正常。</td>
+              </tr>
+              <tr>
+                <th scope="row">DSD256（11.2896 MHz）</th>
+                <td><strong>705.6 kHz</strong></td>
+                <td>24-bit 或 32-bit 整数</td>
+                <td>100% 音量。1× 原生 DoP 载波，需要 DAC、操作系统和浏览器（如 Chromium）同时支持 705.6 kHz；设为此速率可一档通吃 DSD64–DSD256。DSD512 / DSD1024 超出浏览器 Web Audio 上限，会安全回退为 Hi-Res PCM，请使用原生客户端或 <a href="/connect.html">服务器音乐接收端</a>。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <span class="note-title">通用检查项</span>
+          <ul>
+            <li><strong>确保无其他应用占用 USB DAC</strong>：请先关闭或切换掉正在使用同一 USB DAC 的其他音频软件——包括 <strong>CloudDrive2 桌面端（macOS / Windows App）</strong>、服务器音乐接收端、Roon、Audirvana、HQPlayer 或其他正在播放音频的浏览器标签页。即使对方未在播放，只要仍持有独占模式或保持音频流打开，就可能阻止或混入静音数据，导致网页端 DoP 无法锁定。</li>
+            <li><strong>位深必须为 24-bit 或 32-bit</strong>：DoP 会在每个 PCM 采样的高 8 位写入识别标记，16-bit 会截断该标记，导致 DAC 无法识别 DSD。</li>
+            <li><strong>全部音量保持 100%</strong>：系统主音量、浏览器混音器音量和播放器音量均需设为 100%（网页播放器在 DoP 模式下会自动锁定音量为 100% 并旁路 DSP）。请通过 DAC 或耳放的硬件旋钮调节音量。</li>
+            <li><strong>关闭系统音效与增强</strong>：关闭均衡器、空间音效、响度均衡等任何系统级或第三方音频处理软件。</li>
+            <li><strong>使用安全上下文打开</strong>：建议使用新版 Chrome 或 Edge，并通过 <strong>HTTPS</strong> 或 <code>localhost</code> 访问网页播放器。</li>
+            <li><strong>修改后刷新页面</strong>：调整操作系统采样率后，请刷新当前浏览器标签页或重新开始播放，以便浏览器重新检测 DAC 时钟频率。</li>
+          </ul>
+        </div>
+
+        <div class="prose-section" id="dac-macos">
+          <h3>macOS（音频 MIDI 设置）</h3>
+          <ol class="steps">
+            <li>
+              <h4>打开「音频 MIDI 设置」</h4>
+              <p>使用聚焦搜索（<code>⌘ + 空格</code>）输入「音频 MIDI 设置」（Audio MIDI Setup），或打开 <code>/应用程序/实用工具/音频 MIDI 设置.app</code>。</p>
+            </li>
+            <li>
+              <h4>选择外接 USB DAC</h4>
+              <p>在左侧设备列表中选中你的 USB DAC，并切换到右侧的<strong>输出</strong>标签页。</p>
+            </li>
+            <li>
+              <h4>设置格式与采样率</h4>
+              <p>将<strong>格式</strong>下拉框设为 <strong>352,800 Hz</strong>（推荐，同时兼容 DSD64 与 DSD128）、<strong>705,600 Hz</strong>（兼容 DSD64–DSD256，需 DAC 与浏览器支持）或 <strong>176,400 Hz</strong>（仅 DSD64），位深选择 <strong>2 通道 32-bit 整数</strong>（若 DAC 不支持 32-bit 整数，则选 <strong>24-bit 整数</strong>）。</p>
+            </li>
+            <li>
+              <h4>确认音量与绕过虚拟声卡</h4>
+              <p>将<strong>主控</strong>音量滑块拉到 <strong>1.00（0 dB）</strong>，确保取消勾选「静音」。如果使用虚拟音频路由或系统均衡器软件，请直接将输出切回 USB DAC 物理设备。</p>
+            </li>
+            <li>
+              <h4>刷新网页并开启 DoP</h4>
+              <p>刷新 CloudDrive2 网页标签页，在播放器「声音」面板中选择该 USB DAC，将「DSD 输出模式」设为 <strong>DoP</strong>。</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="prose-section" id="dac-windows">
+          <h3>Windows 10 / 11（声音控制面板）</h3>
+          <ol class="steps">
+            <li>
+              <h4>安装 DAC 厂商 USB 驱动（如需 352.8 kHz）</h4>
+              <p>Windows 自带的通用 USB Audio 2.0 驱动在共享模式下通常最高仅开放到 192 kHz，可能不会显示 <code>352800 Hz</code> 选项。请先从 DAC 制造商官网下载并安装对应的 USB Audio / XMOS 驱动程序。</p>
+            </li>
+            <li>
+              <h4>打开声音控制面板</h4>
+              <p>按下 <code>Win + R</code>，输入 <code>mmsys.cpl</code> 并回车（也可在「设置 → 系统 → 声音 → 更多声音设置」中打开）。</p>
+            </li>
+            <li>
+              <h4>修改默认格式</h4>
+              <p>在<strong>播放</strong>标签页双击你的 USB DAC → 切换到<strong>高级</strong>标签页，在默认格式中选择 <strong>2 通道，24 位，352800 Hz</strong> 或 <strong>32 位，352800 Hz</strong>（支持 DSD256 可选 <strong>705600 Hz</strong>，仅播放 DSD64 可选 <strong>176400 Hz</strong>），点击<strong>应用</strong>。</p>
+            </li>
+            <li>
+              <h4>关闭音频增强与空间音效</h4>
+              <p>在同一属性窗口中关闭「音频增强 / 信号增强」（若存在「增强」标签页，勾选「禁用所有音效」），并在「空间音效」标签页选择<strong>关闭</strong>。</p>
+            </li>
+            <li>
+              <h4>确认系统与浏览器音量为 100%</h4>
+              <p>将 Windows 主音量设为 100%；按 <code>Win + R</code> 运行 <code>sndvol</code>（音量合成器），确认 Chrome / Edge 的独立音量同样为 100%。完成后刷新网页标签页并启用 <strong>DoP</strong>。</p>
+            </li>
+          </ol>
+          <p class="chip-note">提示：浏览器受限于系统共享混音器；如需 WASAPI 独占、ASIO 或 Native DSD 直通，请使用 CloudDrive2 Windows 桌面客户端或 <a href="/connect.html">服务器音乐接收端</a>。</p>
+        </div>
+
+        <div class="prose-section" id="dac-linux">
+          <h3>Linux（PipeWire 与 PulseAudio）</h3>
+
+          <h4>PipeWire（Ubuntu 22.10+、Fedora、Arch、Debian 12+）</h4>
+          <p><strong>1. 临时切换当前会话采样率</strong>：在终端运行以下命令将时钟频率强制设为 352800 Hz（DSD256 可用 <code>705600</code>，仅 DSD64 可用 <code>176400</code>；设为 <code>0</code> 可恢复自动）：</p>
+          <div class="code-block"><pre><code>pw-metadata -n settings 0 clock.force-rate 352800</code></pre></div>
+
+          <p><strong>2. 长期生效配置（可选）</strong>：新建 <code>~/.config/pipewire/pipewire.conf.d/10-dop-rates.conf</code>，写入以下内容后重启用户级音频服务：</p>
+          <div class="code-block"><pre><code>context.properties = {
+  default.clock.rate          = 352800
+  default.clock.allowed-rates = [ 44100 48000 88200 96000 176400 352800 705600 ]
+}</code></pre></div>
+          <div class="code-block"><pre><code>systemctl --user restart pipewire pipewire-pulse wireplumber</code></pre></div>
+
+          <p><strong>3. 确认音量与关闭音效</strong>：保持系统输出音量为 100%（<code>wpctl set-volume @DEFAULT_AUDIO_SINK@ 1.0</code>），保持 24/32-bit 输出格式并关闭 EasyEffects 等系统 DSP，然后刷新浏览器标签页并选择 <strong>DoP</strong>。</p>
+
+          <h4>PulseAudio（旧版 Ubuntu / Debian）</h4>
+          <p><strong>1. 编辑 <code>~/.config/pulse/daemon.conf</code></strong>：添加或修改以下参数：</p>
+          <div class="code-block"><pre><code>default-sample-format = s32le
+default-sample-rate = 352800
+alternate-sample-rate = 176400
+avoid-resampling = yes</code></pre></div>
+
+          <p><strong>2. 重启 PulseAudio</strong>：保持系统输出音量为 100%，刷新浏览器标签页并选择 <strong>DoP</strong>。</p>
+          <div class="code-block"><pre><code>pulseaudio -k &amp;&amp; pulseaudio --start</code></pre></div>
+
+          <div class="note">
+            <span class="note-title">提示</span>
+            <p>如果 Linux 主机直接连接了 USB DAC，推荐使用 CloudDrive2 <a href="/connect.html">服务器音乐接收端</a>通过 Linux USBFS 直驱输出 Native DSD（不受桌面混音器采样率限制）。</p>
+          </div>
+        </div>
+
+        <div class="prose-section" id="dac-mobile">
+          <h3>iOS / iPadOS / Android / ChromeOS</h3>
+          <p>移动端浏览器（Safari、Android Chrome 等）及 ChromeOS 会将 Web Audio 输出统一经过系统固定的 44.1 kHz 或 48 kHz 混音器重采样，网页端无法切换外接 USB DAC 的硬件时钟频率，因此播放 DSD 时会自动安全输出为 Hi-Res PCM。</p>
+          <ul>
+            <li>在手机或平板上直接连接 USB DAC 播放 DSD，请使用 <a href="/apps/">CloudDrive2 原生 App</a>（支持移动端原生 USB DAC 直通输出）。</li>
+            <li>通过手机浏览器控制连接了 USB DAC 的电脑、NAS 或 CoreELEC 主机播放 DSD，请使用 <a href="/connect.html">CloudDrive Connect 远程音乐控制</a>。</li>
+          </ul>
+        </div>
+
+        <div class="prose-section" id="dac-troubleshooting">
+          <h3>常见问题排查</h3>
+          <details class="acc" open>
+            <summary>播放 DSD64 时，DAC 屏幕显示 DSD128（352.8 kHz）或 DSD256（705.6 kHz）正常吗？</summary>
+            <div class="acc-body">
+              <p><strong>完全正常，且是 100% 无损的。</strong>由于浏览器无法自动切换系统声卡的硬件时钟，当 DAC 设为 <strong>352.8 kHz</strong> 时，播放器会将 DSD64 的每一个 1-bit 脉冲按整数 <strong>2× 重复保持</strong>（在 <strong>705.6 kHz</strong> 下为 <strong>4×</strong>，播放 DSD128 时为 <strong>2×</strong>），使模拟输出波形与脉冲持续时间完全一致，中间不经过任何 PCM 转换或重采样。</p>
+              <p>DAC 仅根据当前载波频率显示 DSD 规格（352.8 kHz → 显示 DSD128；705.6 kHz → 显示 DSD256），实际音质无任何损耗。如果希望 DAC 在播放 DSD64 时字面显示 <strong>DSD64</strong>，只需将系统 DAC 和播放器「DoP 载波采样率」同时设为 <strong>176.4 kHz</strong> 即可。</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>提示「检测到系统输出采样率为 48 kHz，与 352.8 kHz DoP 不匹配」</summary>
+            <div class="acc-body">
+              <p>这是安全回退保护，用于避免浏览器在错误时钟下输出白噪声。请按照上方对应系统步骤将 USB DAC 设为 <strong>352.8 kHz</strong>、<strong>705.6 kHz</strong> 或 <strong>176.4 kHz</strong> 与 24/32-bit，然后刷新浏览器标签页。确认已在播放器的「声音 → 输出设备」中选中该 USB DAC，而非扬声器或显示器音频。</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>Windows「高级」选项里找不到 352800 Hz</summary>
+            <div class="acc-body">
+              <p>Windows 自带的通用 USB Audio 驱动通常最高仅显示 192 kHz。请安装 DAC 厂商提供的官方 USB Audio / XMOS 驱动程序后重新打开 <code>mmsys.cpl</code>。</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>开启 DoP 后无声、无法锁定 DSD、听到沙沙声或爆音</summary>
+            <div class="acc-body">
+              <p>依次检查：1）<strong>确保无其他应用占用该 USB DAC</strong>（包括未在播放但已选中此 DAC 的 CloudDrive2 桌面端、服务器音乐接收端、Roon / Audirvana / HQPlayer 或其他标签页）；2）系统音量、浏览器音量合成器及播放器音量是否均为 100%；3）位深是否为 24-bit 或 32-bit（非 16-bit）；4）系统音效、空间音效与第三方 EQ 是否已全部关闭；5）DAC 是否支持 DoP v1.1 协议。如果设备仅支持 PCM，请将「DSD 输出模式」切回 <strong>PCM（DXD）</strong>。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="dsp" aria-labelledby="dsp-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">声音面板 · 实时调音</p>
+          <h2 id="dsp-h">专业音频 DSP 套件</h2>
+          <p>在「声音」面板内集成专业监听与耳机听感优化工具，所有参数调节实时生效，且在 DSD / DoP / 源码直通时自动旁路。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>10 段参量均衡器与自动防破音</h3>
+            <ul>
+              <li><strong>10 段参量均衡器</strong>：提供独立前级增益与 10 个频段滑块（内置多种常用音效预设与平直复位）。</li>
+              <li><strong>自动防破音</strong>：根据当前均衡增益峰值自动计算并补偿负向前级余量，避免提升低频或人声频段时出现数字削波。</li>
+              <li><strong>实时 EBU R128 响度读数</strong>：实时展示 Momentary（瞬时）、Short-Term（短期）、Integrated（综合）响度与 True Peak（真峰值）警示。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>耳机互馈与双耳环绕 · 卷积混响</h3>
+            <ul>
+              <li><strong>耳机互馈与双耳环绕</strong>：提供 <strong>关闭</strong>、<strong>轻度互馈</strong>、<strong>经典互馈</strong> 与 <strong>双耳环绕</strong> 四档模式，柔化长时间佩戴耳机时的极度左右分离感，并将 5.1 / 7.1 环绕声模拟为更自然的耳机空间听感。</li>
+              <li><strong>.wav 卷积混响（IR）</strong>：支持加载本地 <code>.wav</code> 脉冲响应文件，自由调节干湿混合比例，用于模拟听音室声学或耳机频响校准。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="lyrics-sacd" aria-labelledby="lyrics-sacd-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">歌词与元数据</p>
+          <h2 id="lyrics-sacd-h">逐字增强 LRC 歌词与 SACD 曲目元数据</h2>
+          <p>在核心服务与全平台播放器之间统一歌词高亮、内嵌歌词读取与 SACD 曲目信息解析。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>逐字增强 LRC（卡拉 OK 扫词）与内嵌歌词</h3>
+            <ul>
+              <li><strong>增强时间轴解析</strong>：全平台（Web、Apple、Android / VR、Windows 与 Core）支持解析行内 <code>[mm:ss.xx]</code> 与增强 A2 <code>&lt;mm:ss.xx&gt;</code> 逐字时间戳，随播放时钟精准扫词高亮，并在启用「减少动态效果」时自动切换为瞬时跳词。</li>
+              <li><strong>云端内嵌歌词直接读取</strong>：Windows 版可直接读取远端云盘音频文件中的内嵌歌词（无需下载整首曲目），覆盖 ID3v2、FLAC、MP4、DSF / DSDIFF / WAV / AIFF 与 APEv2 标签，并保留分段空行结构。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>SACD 多语言曲目名称与 <code>foo_input_sacd</code> XML 附属标签</h3>
+            <ul>
+              <li><strong>完整 Scarlet Book 字符集与多语言曲目名称</strong>：支持 <code>SACDTTxt</code> 多语言曲目名称解析、Scarlet Book 字符集及中日韩编码回退，并移除脆弱的原始 TOC 字符抓取逻辑。</li>
+              <li><strong><code>foo_input_sacd</code> XML 附属文件</strong>：在核心服务浏览、网页播放器、Apple、Android 与 Windows 中自动识别并应用同目录 <code>foo_input_sacd</code> XML 附属标签，准确还原曲目名、表演者与多声道信息。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="platforms" aria-labelledby="platforms-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">平台矩阵</p>
+          <h2 id="platforms-h">各平台音频能力对照（1.2.7-beta）</h2>
+          <p>以下列出 1.2.7-beta（Web 3.2.7-beta）中各平台的视觉舞台、DSP 与高规格输出能力。</p>
+        </header>
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">发烧级音频功能各平台支持矩阵</caption>
+            <thead>
+              <tr>
+                <th scope="col">功能</th>
+                <th scope="col">网页端<br><span class="cell-note">Web 3.2.7-beta</span></th>
+                <th scope="col">Apple 全平台</th>
+                <th scope="col">Android 手机 / TV</th>
+                <th scope="col">Windows<br><span class="cell-note">x64 / ARM64</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">封面 / 黑胶转盘（22 秒/圈光感与整专唱针进度）</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">校准 VU 与 28 段 LED 频谱 / 7.1.4 空间矢量雷达</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">触控左右滑动切换舞台</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">iOS / iPadOS</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">直通与远程状态说明卡片</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">10 段参量均衡器 + 自动防破音</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">耳机互馈与双耳环绕 + .wav 卷积 IR</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">逐字增强 LRC 歌词（卡拉 OK 扫词）与内嵌歌词</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">SACD 多语言曲目名称与 foo_input_sacd XML 附属标签</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">网页流式 PCM / 64-bit 浮点 WAV 解码与文件内嵌封面</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">原生解码器直接支持</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">原生解码器直接支持</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">原生解码器直接支持</span></td>
+              </tr>
+              <tr>
+                <th scope="row">纯浏览器 Float32 DoP 输出（最高 705.6 kHz）</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">原生 CoreAudio 直通</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">原生 USB DAC 直通</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">原生 WASAPI / ASIO（含 DoP 至 DSD1024）</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">常见问题</p>
+          <h2 id="faq-h">使用前常见问题</h2>
+        </header>
+
+        <details class="acc" open>
+          <summary>网页端输出 DSD DoP 需要安装额外插件或桌面辅助程序吗？</summary>
+          <div class="acc-body">
+            <p>不需要。Web 3.2.7-beta 完全在浏览器内通过 <code>AudioWorklet</code> 打包并输出 Float32 DoP 数据流，保持浏览器端免安装、打开即用的体验。你只需要在操作系统里将外接 USB DAC 设为默认输出并调整好对应的采样率。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>为什么播放 DSD 或杜比全景声时，VU 表和矢量示波器显示说明卡片？</summary>
+          <div class="acc-body">
+            <p>DoP / Native DSD 传输的是 1-bit DSD 源码数据，杜比全景声直通由系统原生解码空间对象，CloudDrive Connect 远程播放则在接收端直接解码。在这些情况下播放器不会拆解音频流做本地 PCM 采样，因此展示状态说明卡片，而不是给出错误的指针摆动。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>开启 10 段参量均衡器或耳机互馈会影响 DSD 直通吗？</summary>
+          <div class="acc-body">
+            <p>不会。当检测到 DoP、Native DSD 或 HDMI 源码直通时，DSP 处理链会自动进入旁路状态并在界面提示，不会篡改直通音频流。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>什么时候会切换成 360° 多声道空间矢量示波器？</summary>
+          <div class="acc-body">
+            <p>当正在播放超过 2 声道的音频（例如 5.1 或 7.1 FLAC、多声道 SACD ISO 转 PCM 播放）时，矢量示波器视图会自动从立体声李萨如图切换为 360° 多声道空间声场分布图。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>卷积混响支持什么格式的脉冲响应文件？</summary>
+          <div class="acc-body">
+            <p>支持标准的本地 <code>.wav</code> 脉冲响应（IR）文件，加载后可实时调整干湿混合比例并可随时清除恢复原声。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band cta-band" aria-labelledby="cta-h">
+      <div class="container">
+        <h2 id="cta-h">延伸了解 1.2.7-beta</h2>
+        <p>配合远程接收端、视频调色与全新升级的 Windows 桌面端，立即体验 1.2.7-beta 公开测试版。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/video-grading.html">视频调色与监看示波器</a>
+          <a class="btn btn-ghost" href="/connect.html">CloudDrive Connect</a>
+          <a class="btn btn-ghost" href="/download.html#beta">下载 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="brand-mark" src="/img/clouddrive-h.svg" alt="" width="147" height="26"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="147" height="26" aria-hidden="true">
+          <p>多云盘管理 · 本地挂载 · 影院级影音播放</p>
+        </div>
+        <div class="footer-col">
+          <h2>产品</h2>
+          <ul>
+            <li><a href="/apps/">应用</a></li>
+            <li><a href="/features.html">核心功能</a></li>
+            <li><a href="/pricing.html">会员与价格</a></li>
+            <li><a href="/download.html">下载</a></li>
+            <li><a href="/partners.html">合作伙伴</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>支持</h2>
+          <ul>
+            <li><a href="/help.html">帮助与安装</a></li>
+            <li><a href="/docker.html">Docker 部署</a></li>
+            <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API 文档</a></li>
+            <li><a href="https://t.me/cloudnaschat" rel="noopener">Telegram 交流群</a></li>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>法律与联系</h2>
+          <ul>
+            <li><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/eula.html">用户协议</a></li>
+            <li><a href="/account-deletion.html">删除账号</a></li>
+            <li><a href="mailto:waytechcloudfs@gmail.com">waytechcloudfs@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CloudDrive2</p>
+        <p><a lang="en" hreflang="en" href="/en/audiophile-audio.html">English</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

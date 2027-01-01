@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudDrive Connect — Remote Music &amp; Server Receiver — CloudDrive2</title>
+  <meta name="description" content="CloudDrive2 1.2.7-beta (public beta): CloudDrive Connect adds standalone login-less Remote Controller mode (8-digit pairing), bundled Web Remote (/?page=remote) inside apps, direct Linux USBFS Native DSD up to DSD1024 (matching the DAC, even on older kernels like CoreELEC), standalone LAN mDNS discovery, unified controller player UI, live receiver status mini-bars, cover art sync, gapless playback, and 3-tier DAC volume.">
+  <link rel="canonical" href="https://www.clouddrive2.com/en/connect.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/connect.html">
+  <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/connect.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/connect.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CloudDrive2">
+  <meta property="og:title" content="CloudDrive Connect — Remote Music &amp; Server Receiver — CloudDrive2">
+  <meta property="og:description" content="Control music playback on living-room boxes, desktop apps, and NAS servers with direct Linux USBFS Native DSD up to DSD1024 (matching DAC capabilities), LAN mDNS discovery, unified player UI, receiver status mini-bars, and full cover art sync.">
+  <meta property="og:url" content="https://www.clouddrive2.com/en/connect.html">
+  <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/all.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{var t=localStorage.getItem("cd2-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script src="/js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Main">
+      <a class="brand" href="/en/"><img class="brand-mark" src="/img/clouddrive-h.svg" alt="CloudDrive2" width="170" height="30"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="170" height="30" aria-hidden="true"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="/en/">Home</a></li>
+        <li><a href="/en/apps/">Apps</a></li>
+        <li><a href="/en/features.html">Core features</a></li>
+        <li><a href="/en/pricing.html">Pricing</a></li>
+        <li><a href="/en/download.html">Download</a></li>
+        <li><a href="/en/partners.html">Partners</a></li>
+        <li><a href="/en/help.html">Help</a></li>
+        <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li class="nav-lang"><a lang="zh-CN" hreflang="zh-CN" href="/connect.html">中文</a></li>
+        <li><button type="button" class="theme-toggle" aria-label="Switch between light and dark theme">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container">
+        <p class="eyebrow">1.2.7-beta · Web 3.2.7-beta · Public Beta</p>
+        <h1 id="hero-h">CloudDrive Connect — Remote Music &amp; Server Receiver</h1>
+        <p class="release-line">Available now in CloudDrive2 1.2.7-beta and Web 3.2.7-beta: control headless music playback on another CloudDrive2 device or server connected to your amplifier or USB DAC from any phone, desktop, or browser — with standalone login-less Remote Controller mode and bundled Web Remote.</p>
+        <p class="hero-lede">Listen on your living-room Hi-Fi system or NAS USB DAC without turning on a TV or monitor. Enter standalone Remote Controller Mode right from the login screen with zero CloudDrive account, or open <code>http://&lt;device-ip&gt;:&lt;port&gt;/?page=remote</code> in any browser. Pair with an 8-digit code or discover receivers automatically via your Media Server Hub or standalone LAN mDNS to browse the receiver's own files and music libraries (including a connected Media Server's library), cast songs, albums, SACD ISOs, and CUE sheets, and enjoy a unified flagship player UI, live receiver status mini-bars, full cover art sync, lyrics, signal-path readouts, and direct Linux USBFS Native DSD up to DSD1024.</p>
+        <ul class="chips">
+          <li><a class="chip chip-audio" href="#overview">Dual-mode &amp; access</a></li>
+          <li><a class="chip chip-audio" href="#architecture">Architecture</a></li>
+          <li><a class="chip chip-cloud" href="#server-audio">Server Music Receiver</a></li>
+          <li><a class="chip chip-audio" href="#volume">3-tier volume</a></li>
+          <li><a class="chip" href="#controls">Remote controls</a></li>
+          <li><a class="chip" href="#platforms">Platform matrix</a></li>
+          <li><a class="chip" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/en/audiophile-audio.html">Audiophile Audio guide</a>
+          <a class="btn btn-ghost" href="/en/media-server.html">Media Server guide</a>
+          <a class="btn btn-ghost" href="/en/download.html#beta">Download 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark band-tight" id="overview" aria-labelledby="overview-h">
+      <div class="container">
+        <div class="port-card">
+          <div>
+            <p class="eyebrow">Unified dual-mode protocol</p>
+            <h2 id="overview-h">Zero-pairing discovery · Free remote control</h2>
+          </div>
+          <div>
+            <p><strong>Media Server Hub + Direct LAN mDNS discovery:</strong> Devices signed into the same CloudDrive2 Media Server discover each other automatically with no extra pairing — working over LAN, remote reverse proxies, and web browsers. Even when the Media Server is turned off, standalone Core Server, Apple, Android, and Windows receivers are automatically discovered over LAN via mDNS and controlled directly.</p>
+            <p><strong>Standalone login-less Remote Controller &amp; bundled Web Remote:</strong> Enter standalone Remote Controller Mode straight from the sign-in screen without a CloudDrive account, pair over LAN with an 8-digit code (or IP / <code>cdcast://pair</code>), and browse the receiver's own files and music libraries (proxying a connected Media Server's music library when the receiver app is linked to one). Core servers, Apple targets, and Android / Quest VR apps bundle the web UI with an always-on local Cast Hub (Windows also loads a sibling <code>wwwroot/</code> when present), so any browser can open <code>http://&lt;ip&gt;:&lt;port&gt;/?page=remote</code> with zero app installation.</p>
+            <p><strong>Unified Settings placement &amp; File Manager casting:</strong> <strong>Remote Music Receiver</strong> (local app receiver) is unified under <strong>Settings → Audio</strong> across Apple, Android, and Windows, while headless Core <strong>Server Music Receiver</strong> lives under <strong>Settings → System Settings</strong> — both offering 8-digit pairing codes and paired-device unpairing. Cast directly from Media Libraries or the File Manager, including audio files (with sibling tracks), SACD ISOs (stereo &amp; multichannel), CUE sheets, and M3U playlists.</p>
+            <p><strong>Plan access:</strong> Core remote control (browse, play/queue, seek, volume, live lyrics, signal path, and output picker) is free. Existing Pro audio capabilities — exclusive bit-perfect USB DAC / DSD output and audiophile DSP — keep their existing <a href="/en/pricing.html#app-h">App Pro</a> requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="architecture" aria-labelledby="architecture-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Topology</p>
+          <h2 id="architecture-h">How CloudDrive Connect routes control and audio</h2>
+          <p>Controllers send lightweight playback commands and receive state updates. The receiver fetches and decodes the audio stream directly into its attached USB DAC or amplifier — audio never passes through the controller device.</p>
+        </header>
+        <div class="table-scroll">
+          <svg class="ui-sketch" viewBox="0 0 920 276" role="img" aria-labelledby="connect-arch-title connect-arch-desc">
+            <title id="connect-arch-title">CloudDrive Connect controller to receiver diagram</title>
+            <desc id="connect-arch-desc">Controllers on phones, browsers (/?page=remote), or desktops connect via the Media Server Hub or Direct LAN (mDNS / 8-digit pairing) to a headless receiver running on Core server, Android TV, Apple, or Windows, which decodes directly to a USB DAC or amplifier.</desc>
+            <rect x="20" y="28" width="192" height="220" rx="12" class="sk-chrome" />
+            <rect x="20" y="28" width="192" height="220" rx="12" class="sk-off" />
+            <text x="116" y="60" text-anchor="middle" class="sk-title">Controllers</text>
+            <line x1="36" y1="74" x2="196" y2="74" class="sk-rule" />
+            <rect x="34" y="92" width="164" height="36" rx="7" class="sk-off" />
+            <text x="116" y="114" text-anchor="middle" class="sk-sub">iOS / Android phone</text>
+            <rect x="34" y="140" width="164" height="36" rx="7" class="sk-off" />
+            <text x="116" y="162" text-anchor="middle" class="sk-sub">Web 3.2.7-beta browser</text>
+            <rect x="34" y="188" width="164" height="36" rx="7" class="sk-off" />
+            <text x="116" y="210" text-anchor="middle" class="sk-sub">macOS / Windows desktop</text>
+
+            <line x1="212" y1="94" x2="256" y2="94" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="256,94 247,89 247,99" class="sk-on" />
+            <line x1="212" y1="196" x2="256" y2="196" class="sk-off" stroke-dasharray="5 4" />
+            <polygon points="256,196 247,191 247,201" class="sk-on" />
+
+            <rect x="260" y="42" width="188" height="96" rx="12" class="sk-on" />
+            <text x="354" y="74" text-anchor="middle" class="sk-btn-text">Media Server Hub</text>
+            <text x="354" y="98" text-anchor="middle" class="sk-btn-text" font-size="11" font-weight="400">LAN / WAN / Web</text>
+            <text x="354" y="118" text-anchor="middle" class="sk-btn-text" font-size="11" font-weight="400">Zero extra pairing</text>
+
+            <rect x="260" y="156" width="188" height="80" rx="10" class="sk-chrome" />
+            <rect x="260" y="156" width="188" height="80" rx="10" class="sk-on-stroke" />
+            <text x="354" y="182" text-anchor="middle" class="sk-title">Direct LAN</text>
+            <text x="354" y="203" text-anchor="middle" class="sk-sub">mDNS · 8-digit pair</text>
+            <text x="354" y="222" text-anchor="middle" class="sk-sub">No login · /?page=remote</text>
+
+            <line x1="448" y1="94" x2="492" y2="94" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="492,94 483,89 483,99" class="sk-on" />
+            <line x1="448" y1="196" x2="492" y2="196" class="sk-off" stroke-dasharray="5 4" />
+            <polygon points="492,196 483,191 483,201" class="sk-on" />
+
+            <rect x="496" y="28" width="232" height="220" rx="12" class="sk-chrome" />
+            <rect x="496" y="28" width="232" height="220" rx="12" class="sk-off" />
+            <text x="612" y="60" text-anchor="middle" class="sk-title">Remote / Server Receivers</text>
+            <line x1="514" y1="74" x2="710" y2="74" class="sk-rule" />
+            <rect x="514" y="90" width="196" height="48" rx="7" class="sk-off" />
+            <text x="612" y="110" text-anchor="middle" class="sk-sub">Core: ALSA / USBFS DSD</text>
+            <text x="612" y="128" text-anchor="middle" class="sk-sub">CoreAudio / WASAPI</text>
+            <rect x="514" y="150" width="196" height="36" rx="7" class="sk-off" />
+            <text x="612" y="172" text-anchor="middle" class="sk-sub">Android TV (screen off)</text>
+            <rect x="514" y="198" width="196" height="36" rx="7" class="sk-off" />
+            <text x="612" y="220" text-anchor="middle" class="sk-sub">Apple / Windows apps</text>
+
+            <line x1="728" y1="138" x2="770" y2="138" class="sk-on-stroke" stroke-width="2" />
+            <polygon points="770,138 761,133 761,143" class="sk-on" />
+
+            <rect x="774" y="84" width="126" height="108" rx="12" class="sk-chrome" />
+            <rect x="774" y="84" width="126" height="108" rx="12" class="sk-on-stroke" />
+            <text x="837" y="122" text-anchor="middle" class="sk-title">USB DAC</text>
+            <text x="837" y="146" text-anchor="middle" class="sk-label">Amp / Speakers</text>
+            <text x="837" y="170" text-anchor="middle" class="sk-sub">PCM / DSD1024</text>
+          </svg>
+        </div>
+        <p class="figure-caption">Diagram: control messages stay separate from audio decoding. The receiver reads the stream directly and outputs to its connected audio hardware.</p>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="server-audio" aria-labelledby="server-audio-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">System feature</p>
+          <h2 id="server-audio-h">Server Music Receiver (Linux · macOS · Windows)</h2>
+          <p>In 1.2.7-beta, <strong>Server Music Receiver</strong> lives under <strong>Settings → System Settings</strong> (while each app's local <strong>Remote Music Receiver</strong> is unified under <strong>Settings → Audio</strong>) — both with 8-digit pairing codes and paired-device unpairing so your NAS or server can drive a USB DAC directly without keeping any Media Server UI open.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Native audio engine &amp; gapless playback</h3>
+            <ul>
+              <li><strong>Native platform backends</strong>: Outputs through ALSA (<code>/dev/snd</code>) <strong>plus direct Linux USBFS Native DSD</strong> (async isochronous + feedback-locked clock up to <strong>DSD1024</strong> matching the DAC's hardware limit, UAC2 hardware DAC volume when exposed, and automatic <code>snd-usb-audio</code> restoration on stop), CoreAudio on macOS, and WASAPI on Windows.</li>
+              <li><strong>Bit-perfect exclusive output</strong>: Bypasses OS mixing and software volume scaling whenever supported by the selected DAC.</li>
+              <li><strong>Gapless playback</strong>: Preloads the next track on continuous albums so transitions play seamlessly without silence gaps.</li>
+              <li><strong>Fast ARM-friendly DSD→PCM &amp; cover art serving</strong>: A 2-stage byte-parallel 4th-order CIC + Kaiser FIR decimator keeps software DSD512 / DSD1024 → PCM smooth on low-power ARM boxes (e.g., Cortex-A55 TV boxes and NAS), while embedded tags/artwork (with folder <code>cover</code> / <code>folder</code> / <code>front</code> fallback) are served via <code>/CloudDrive/Cast/Cover</code> so File Manager playback displays full album metadata and covers on every controller.</li>
+              <li><strong>DSD output modes</strong>: Choose <strong>Auto (Native DSD → DoP → PCM)</strong>, <strong>DoP (DSD over PCM)</strong>, or <strong>Convert to PCM</strong> per receiver.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Linux Native DSD: Direct USBFS &amp; <code>quirk_flags</code> fallback</h3>
+            <p>When CloudDrive has direct <code>/dev/bus/usb</code> read/write access (such as running as a system service on <strong>CoreELEC 5.4</strong> or a Linux NAS), it automatically bypasses <code>snd-usb-audio</code> for UAC2 raw-DSD DACs (<code>Format: SPECIAL</code>) and streams bit-perfect Native DSD up to <strong>DSD1024</strong> (matching the connected DAC's capabilities) with <strong>zero kernel configuration</strong> — cleanly reattaching <code>snd-usb-audio</code> when playback stops.</p>
+            <p>When <code>/dev/bus/usb</code> is not writable (e.g., an unprivileged user without a udev rule), the Settings card falls back to DoP automatically, detects the DAC's VID/PID and kernel version, and shows a copyable <code>modprobe</code> line:</p>
+            <div class="code-block"><pre><code># /etc/modprobe.d/snd-usb-audio.conf (use the actual VID/PID shown in Settings)
+# Kernel 5.17–6.17:
+options snd-usb-audio vid=0x2616 pid=0x010a quirk_flags=0x8000
+# Kernel 6.18+:
+options snd-usb-audio quirk_flags=2616:010a:dsd_raw
+
+# Reload the driver or reboot after saving
+sudo modprobe -r snd_usb_audio &amp;&amp; sudo modprobe snd_usb_audio</code></pre></div>
+            <p class="chip-note">The IDs above illustrate the file format only. Copy the exact line generated for your attached USB DAC directly from Settings → System Settings → Server Music Receiver.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="volume" aria-labelledby="volume-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Level control</p>
+          <h2 id="volume-h">Three-tier volume control</h2>
+          <p>Every controller adapts its volume slider to match how the active receiver actually controls output level.</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-sliders card-icon" aria-hidden="true"></i>
+            <h3>Hardware DAC Volume (DAC badge)</h3>
+            <p>When a connected USB DAC exposes a hardware mixer, controllers display a <strong>DAC</strong> badge. Dragging the slider or tapping mute adjusts the DAC's own hardware volume directly (including DoP and Native DSD output whenever the DAC exposes a hardware mixer) while keeping the audio path intact.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-volume-high card-icon" aria-hidden="true"></i>
+            <h3>Software Volume</h3>
+            <p>On standard shared audio outputs without exclusive bit-perfect mode, the slider adjusts the receiver's software volume and mute state for everyday speakers or headphones.</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-lock card-icon" aria-hidden="true"></i>
+            <h3>Fixed Volume (locked with reason)</h3>
+            <p>In exclusive bit-perfect mode on DACs without an exposed hardware mixer, or during HDMI bitstream passthrough, the slider locks cleanly and explains why. Adjust volume on your amplifier or DAC instead.</p>
+          </div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="controls" aria-labelledby="controls-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Across every screen</p>
+          <h2 id="controls-h">Synced controls, queue, lyrics &amp; signal path</h2>
+          <p>Once a receiver is selected, players, mini-bars, and file browsers across your devices stay synchronized.</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>Queue, lyrics &amp; signal path</h3>
+            <ul>
+              <li><strong>Live synced queue</strong>: Play Now, Play Next, Add to End/Start, jump to any track, reorder, remove, and clear — reflected across all connected controllers.</li>
+              <li><strong>Cover art &amp; album metadata sync</strong>: Displays album artwork, title, artist, and album across both Media Library tracks and File Manager files (using embedded tag extraction and folder cover fallback served via <code>/CloudDrive/Cast/Cover</code>).</li>
+              <li><strong>Lyrics &amp; signal-path readout</strong>: Shows synced track lyrics plus the full source-to-output audio chain (codec, sample rate, bit depth, channels, output mode, and target device).</li>
+              <li><strong>Remote output switching</strong>: Switch the receiver between USB DAC, HDMI, Bluetooth, or system default outputs right from the controller's Sound panel.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Unified controller UI &amp; receiver status bars</h3>
+            <ul>
+              <li><strong>Standalone login-less Remote Controller Mode</strong>: Apple, Android, Windows, and Web (<code>/?page=remote</code>) let you enter the Remote Controller workspace directly from the sign-in screen without a CloudDrive account, pairing via an 8-digit code over LAN; macOS also adds a Remote Music Controller item to the Dock right-click menu.</li>
+              <li><strong>Reused local Music Library &amp; flagship player UI</strong>: iOS, iPadOS, macOS, visionOS, tvOS, Android, Windows, and Web controllers reuse the local Music Library views (sort, filter, album metadata) and full audio player experience (Cover &amp; Turntable stage, dynamic cover-art ambient lighting, album metadata, synced lyrics, and a remote indicator badge).</li>
+              <li><strong>Bundled zero-install Web Remote</strong>: Core servers, Apple targets, and Android / Quest VR apps bundle the web UI with an always-on local Cast Hub (Windows also loads sibling <code>wwwroot/</code> when present), so any browser can open <code>http://&lt;ip&gt;:&lt;port&gt;/?page=remote</code> to pair and control playback without installing an app.</li>
+              <li><strong>Live receiver status mini-bar</strong>: When macOS, Windows, tvOS, Android, or the Web interface's own Core server is actively receiving playback, a persistent status mini-player bar (with a distinct receiver badge, cover art, and live progress) appears across Files, Settings, and Media views; the VU and Vectorscope stage displays a clear <strong>REMOTE PLAYBACK</strong> card naming the active receiver.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="platforms" aria-labelledby="platforms-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">Platform matrix</p>
+          <h2 id="platforms-h">Platform support in 1.2.7-beta</h2>
+          <p>Controller and receiver capabilities across platforms in CloudDrive2 1.2.7-beta (Web 3.2.7-beta).</p>
+        </header>
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">CloudDrive Connect controller and receiver matrix across platforms</caption>
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">Core Server<br><span class="cell-note">Linux / macOS / Win</span></th>
+                <th scope="col">Web<br><span class="cell-note">3.2.7-beta</span></th>
+                <th scope="col">Android Phone / TV</th>
+                <th scope="col">Apple<br><span class="cell-note">iOS / Mac / TV / Vision</span></th>
+                <th scope="col">Windows<br><span class="cell-note">x64 / ARM64</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Controller (Hub)</th>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Receiver</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">ALSA / USBFS DSD / CoreAudio / WASAPI</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">TV screen-off service</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">tvOS on by default</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Optional headless</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Direct LAN (no server)</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Standalone mDNS</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Via /?page=remote pairing</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">LAN mDNS discovery</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Standalone login-less Remote Controller (8-digit pair)</th>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">/?page=remote</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Bundled Web Remote (/?page=remote)</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">Browser controller</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Phone / TV / VR</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">iOS / Mac / TV / Vision</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Sibling wwwroot support</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Receiver status bar &amp; unified player UI</th>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">Shown in Web</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Auto-monitors server</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Mini-bar + Remote Mode</span></td>
+              </tr>
+              <tr>
+                <th scope="row">File Manager cast</th>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Incl. SACD ISO</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">incl. ISO / M3U / CUE</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">incl. ISO / M3U / CUE</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Receiver settings &amp; device unpairing</th>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Settings → System Settings</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">System Settings for Core</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Settings → Audio</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Settings → Audio</span></td>
+                <td class="c"><span class="yes">✓</span><br><span class="cell-note">Settings → Audio</span></td>
+              </tr>
+              <tr>
+                <th scope="row">3-tier volume (DAC / App / Fixed)</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-h">Common questions</h2>
+        </header>
+
+        <details class="acc" open>
+          <summary>Do I need to turn on my TV or monitor to listen?</summary>
+          <div class="acc-body">
+            <p>No. Android TV boxes run the receiver in the background with the screen off, the Core server runs headless as a system service, and Apple and Windows receivers support headless background playback controlled from your phone or browser.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>What is the difference between Media Server Hub and Direct LAN?</summary>
+          <div class="acc-body">
+            <p>Media Server Hub uses your CloudDrive2 Core / Media Server so browsers and apps discover receivers automatically across both LAN and remote reverse-proxy connections. Even with the Media Server turned off or without signing in, Direct LAN uses mDNS and an <strong>8-digit pairing code</strong> so Apple, Android, Windows controllers, and browsers at <code>/?page=remote</code> can pair and control receivers directly on the local network.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Where do I enable the receiver and manage paired devices?</summary>
+          <div class="acc-body">
+            <p>Each app's local <strong>Remote Music Receiver</strong> is unified under <strong>Settings → Audio</strong> across Apple, Android (phone/tablet/TV), and Windows (Vision Pro's Audio page shows the receiver only). The headless Core <strong>Server Music Receiver</strong> lives under <strong>Settings → System Settings</strong> (accessible from both the Core Web console and native apps). Both places let you generate or rotate the 8-digit pairing code and unpair devices at any time.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Does CloudDrive Connect remote control require a paid plan?</summary>
+          <div class="acc-body">
+            <p>No. Browsing, casting, queue editing, seeking, volume control, live lyrics, signal path display, and output switching are free. Bit-perfect exclusive USB DAC / DSD output and audiophile DSP retain their existing <a href="/en/pricing.html#app-h">App Pro</a> requirements.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Why is the volume slider locked in Fixed Volume mode?</summary>
+          <div class="acc-body">
+            <p>When exclusive bit-perfect mode runs on a DAC without hardware mixer volume, or during DoP, Native DSD, or HDMI bitstream output, software scaling is disabled to preserve bit-exact output. Controllers lock the slider and display the reason so you know to adjust volume on your amplifier or DAC.</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>How does Native DSD work on Linux (including older kernels like CoreELEC 5.4)?</summary>
+          <div class="acc-body">
+            <p>When CloudDrive has direct read/write access to <code>/dev/bus/usb</code> (for example, running as a system service on CoreELEC 5.4 or a Linux NAS), it automatically uses its built-in Linux USBFS Native DSD sink for UAC2 raw-DSD DACs whose kernel driver exposes <code>Format: SPECIAL</code>. It streams bit-perfect Native DSD up to <strong>DSD1024</strong> (matching the connected DAC's capabilities) with async feedback clock pacing and no kernel patches or <code>quirk_flags</code> needed, and cleanly reattaches <code>snd-usb-audio</code> when playback stops. If <code>/dev/bus/usb</code> is not writable (unprivileged user without a udev rule), CloudDrive falls back to DoP and displays the copyable <code>quirk_flags</code> <code>modprobe</code> line in Settings.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band cta-band" aria-labelledby="cta-h">
+      <div class="container">
+        <h2 id="cta-h">Try 1.2.7-beta</h2>
+        <p>CloudDrive Connect is available now in CloudDrive2 1.2.7-beta (Web 3.2.7-beta). Download the public beta or explore the companion Audiophile Audio guide.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/en/audiophile-audio.html">Audiophile Audio guide</a>
+          <a class="btn btn-ghost" href="/en/download.html#beta">Download 1.2.7-beta</a>
+          <a class="btn btn-ghost" href="https://t.me/cloudnaschat" rel="noopener">Telegram chat</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="brand-mark" src="/img/clouddrive-h.svg" alt="" width="147" height="26"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="147" height="26" aria-hidden="true">
+          <p>Multi-cloud storage · local mounting · cinema-grade media playback</p>
+        </div>
+        <div class="footer-col">
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/en/apps/">Apps</a></li>
+            <li><a href="/en/features.html">Core features</a></li>
+            <li><a href="/en/pricing.html">Pricing</a></li>
+            <li><a href="/en/download.html">Download</a></li>
+            <li><a href="/en/partners.html">Partners</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Support</h2>
+          <ul>
+            <li><a href="/en/help.html">Help &amp; setup</a></li>
+            <li><a href="/en/docker.html">Docker</a></li>
+            <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API docs</a></li>
+            <li><a href="https://t.me/cloudnaschat" rel="noopener">Telegram chat</a></li>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Legal &amp; contact</h2>
+          <ul>
+            <li><a href="/privacy.html">Privacy policy</a></li>
+            <li><a href="/eula.html">User agreement</a></li>
+            <li><a href="/account-deletion.html">Delete your account</a></li>
+            <li><a href="mailto:waytechcloudfs@gmail.com">waytechcloudfs@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CloudDrive2</p>
+        <p><a lang="zh-CN" hreflang="zh-CN" href="/connect.html">中文</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

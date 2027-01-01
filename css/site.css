@@ -220,7 +220,9 @@ a.chip:hover { border-color: currentColor; }
 /* a note explaining the table above it should run to the table's width,
    not stop at the reading measure */
 .table-scroll ~ .chip-note { max-width: none; }
-.code-block + .chip-note { max-width: none; }
+.code-block + .chip-note,
+.steps + .chip-note,
+.split + .chip-note { max-width: none; margin-top: var(--s5); }
 /* the pull-up above is tuned for a chips list, which carries its own bottom
    margin. a card grid has none, so the note lands inside the last card. */
 .card-grid + .chip-note { margin-top: var(--s5); }
@@ -405,6 +407,7 @@ a.card:hover {
 .card-grid + h3 { margin-top: var(--s7); }
 .steps + h3 { margin-top: var(--s7); }
 .split + h3 { margin-top: var(--s7); }
+.code-block + h4 { margin-top: var(--s6); }
 .card > i, .card-icon {
   font-size: 1.3rem; color: var(--brand); margin-bottom: var(--s3); display: block;
 }
@@ -618,6 +621,7 @@ p.promo-deadline {
 /* ── numbered steps (only where the content really is a sequence) ─────── */
 .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s4); }
 @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.split .steps { grid-template-columns: minmax(0, 1fr); }
 .steps > li {
   counter-increment: step; margin: 0;
   padding: var(--s5); background: var(--surface);

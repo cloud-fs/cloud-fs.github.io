@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>漫画超分辨率、Windows 桌面端焕新与媒体库新特性 — CloudDrive2</title>
+  <meta name="description" content="CloudDrive2 1.2.7-beta（公开测试）带来实时 2×/4× 漫画超分辨率、更轻快流畅的全新 Windows 桌面端（免额外运行库 / 无感保留原有配置）、私有媒体库快捷锁定/解锁、全局 TMDB 图片画质与全页背景图、分片上传任务导出，以及网页端图书/PDF 阅读进度同步。">
+  <link rel="canonical" href="https://www.clouddrive2.com/comic-reading.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.clouddrive2.com/comic-reading.html">
+  <link rel="alternate" hreflang="en" href="https://www.clouddrive2.com/en/comic-reading.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.clouddrive2.com/comic-reading.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CloudDrive2">
+  <meta property="og:title" content="漫画超分辨率、Windows 桌面端焕新与媒体库新特性 — CloudDrive2">
+  <meta property="og:description" content="内置实时漫画 2×/4× 超分、更轻快流畅的全新 Windows 桌面端、私有媒体库快捷锁、全局 TMDB 画质与分片上传任务导出。">
+  <meta property="og:url" content="https://www.clouddrive2.com/comic-reading.html">
+  <meta property="og:image" content="https://www.clouddrive2.com/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/all.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{var t=localStorage.getItem("cd2-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script src="/js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="主导航">
+      <a class="brand" href="/"><img class="brand-mark" src="/img/clouddrive-h.svg" alt="CloudDrive2" width="170" height="30"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="170" height="30" aria-hidden="true"></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="打开菜单">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="/">主页</a></li>
+        <li><a href="/apps/">应用</a></li>
+        <li><a href="/features.html">核心功能</a></li>
+        <li><a href="/pricing.html">会员</a></li>
+        <li><a href="/download.html">下载</a></li>
+        <li><a href="/partners.html">合作伙伴</a></li>
+        <li><a href="/help.html">帮助</a></li>
+        <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li class="nav-lang"><a lang="en" hreflang="en" href="/en/comic-reading.html">English</a></li>
+        <li><button type="button" class="theme-toggle" aria-label="切换深色/浅色主题">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="container">
+        <p class="eyebrow">1.2.7-beta 测试版 · Web 3.2.7-beta</p>
+        <h1 id="hero-h">漫画超分辨率、Windows 桌面端焕新与媒体库新特性</h1>
+        <p class="release-line">适用于 CloudDrive2 1.2.7-beta 与 Web 3.2.7-beta（现已开放公测）：全面升级漫画超分阅读体验，推出更轻快流畅的全新 Windows 桌面端，并带来私有媒体库快捷锁定/解锁、全局 TMDB 图片画质、全页详情背景图与分片上传任务导出。</p>
+        <p class="hero-lede">漫画超分辨率算法已内置在客户端与网页阅读器中，无需下载额外模型即可将低清扫描页实时放大至 2×/4× 清晰线稿，并保留 OCR 文字选择与无障碍读屏层；同时 Windows 桌面端带来启动更快、滑动更顺滑、安装更纯净的全新体验。</p>
+        <ul class="chips">
+          <li><a class="chip chip-subs" href="#overview">阅读体验总览</a></li>
+          <li><a class="chip chip-video" href="#comic-sr">漫画超分辨率</a></li>
+          <li><a class="chip chip-cloud" href="#windows-upgrade">Windows 桌面端焕新</a></li>
+          <li><a class="chip chip-cloud" href="#library-upgrades">媒体库与传输新特性</a></li>
+          <li><a class="chip" href="#platforms">平台矩阵</a></li>
+          <li><a class="chip" href="#faq">常见问题</a></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/media-library.html">媒体库指南</a>
+          <a class="btn btn-ghost" href="/connect.html">CloudDrive Connect</a>
+          <a class="btn btn-ghost" href="/download.html#beta">下载 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-dark band-tight" id="overview" aria-labelledby="overview-h">
+      <div class="container">
+        <div class="port-card">
+          <div>
+            <p class="eyebrow">阅读体验</p>
+            <h2 id="overview-h">内置实时 2× / 4× 超分 · 对比原图 · 保留文字层</h2>
+          </div>
+          <div>
+            <p><strong>漫画超分辨率</strong>无需下载额外权重包，支持在阅读器中一键切换 2× / 4× 超分与去色带降噪，并保留 OCR 文字选择与无障碍读屏层在放大画面之上。</p>
+          </div>
+        </div>
+        <div class="table-scroll" style="margin-top: var(--s6);">
+          <svg class="ui-sketch" viewBox="0 0 880 220" role="img" aria-labelledby="comic-sketch-title comic-sketch-desc">
+            <title id="comic-sketch-title">漫画超分辨率 4× 实时对比示意</title>
+            <desc id="comic-sketch-desc">左侧显示原图漫画页面，右侧显示 4× 动漫超分与去色带降噪后的清晰页面，中间为可按 B 键对比的分割线。</desc>
+
+            <rect x="130" y="18" width="620" height="184" rx="14" class="sk-chrome" />
+            <rect x="130" y="18" width="620" height="184" rx="14" class="sk-off" />
+
+            <!-- Split comparison line -->
+            <line x1="440" y1="30" x2="440" y2="192" class="sk-on-stroke" stroke-width="2" />
+            <circle cx="440" cy="112" r="12" class="sk-on" />
+            <text x="440" y="116" text-anchor="middle" class="sk-btn-text" font-size="11">⇄</text>
+
+            <!-- Left half: Original -->
+            <rect x="156" y="42" width="110" height="24" rx="12" class="sk-off" />
+            <text x="211" y="58" text-anchor="middle" class="sk-sub">原图（按住 B）</text>
+            <rect x="166" y="84" width="246" height="28" rx="6" class="sk-off" />
+            <rect x="166" y="122" width="180" height="36" rx="6" class="sk-off" />
+
+            <!-- Right half: 4x Anime AI -->
+            <rect x="462" y="42" width="142" height="24" rx="12" class="sk-on" />
+            <text x="533" y="58" text-anchor="middle" class="sk-btn-text" font-size="11">4× 动漫超分 + 去色带</text>
+            <rect x="466" y="84" width="250" height="28" rx="6" class="sk-on-stroke" />
+            <rect x="466" y="122" width="204" height="36" rx="6" class="sk-on-stroke" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="comic-sr" aria-labelledby="comic-sr-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">漫画与绘本画质</p>
+          <h2 id="comic-sr-h">漫画超分辨率（2× / 4×）</h2>
+          <p>针对低分辨率压缩漫画（.cbz / .cbr）与固定版式绘本页面实时重构线条与平涂色块，减轻模糊与色带断层。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>模式与即时对比</h3>
+            <ul>
+              <li><strong>四档模式</strong>：<strong>关闭</strong>、<strong>2× 细节增强</strong>、<strong>2× 动漫超分</strong> 与 <strong>4× 动漫超分</strong>，搭配 <strong>去色带与降噪</strong> 独立开关。</li>
+              <li><strong>对比原图</strong>：桌面端按住 <code>B</code> 键或点击「对比原图」即可随时对照放大前后的线条细节差异。</li>
+              <li><strong>会员预览</strong>：漫画超分辨率属于 <a href="/pricing.html#app-h">App Pro</a> 权益，未订阅账号提供每次 <strong>10 秒实时预览</strong>，结束后自动恢复原图。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>全平台加速与读屏兼容</h3>
+            <ul>
+              <li><strong>网页端</strong>：使用 WebGPU（自动回退 WebGL2）实时运行动漫线条超分模型，无需下载外部权重包。</li>
+              <li><strong>Apple / Android / Windows</strong>：分别利用 Metal、OpenGL ES 3.0 与本地高速抗振铃缩放锐化管线运行，并自动限制输出分辨率以平衡内存占用。</li>
+              <li><strong>保留文字层</strong>：OCR 文本选择与屏幕阅读器语义层始终位于放大图像之上，不影响查词、复制与无障碍阅读。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="windows-upgrade" aria-labelledby="windows-upgrade-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">1.2.7-beta · Windows 桌面端焕新</p>
+          <h2 id="windows-upgrade-h">更轻快、更流畅的全新 Windows 桌面端</h2>
+          <p>带来启动更快、滑动更跟手、安装更省心的全新体验（版本号 <code>1.2.7.1</code>），覆盖 Windows x64 与 ARM64。</p>
+        </header>
+        <div class="split">
+          <div>
+            <h3>流畅体验 · 轻松无感升级</h3>
+            <ul>
+              <li><strong>启动更快、滑动更跟手</strong>：全面重塑的 GPU 加速界面让大型云盘目录与海报墙浏览更顺滑，资源占用更低，支持 Windows x64 与 ARM64。</li>
+              <li><strong>纯净独立安装</strong>：无需提前安装额外系统运行库（仅由安装包自动配置用于盘符挂载的 WinFsp），下载即装即用。</li>
+              <li><strong>无感原地升级</strong>：覆盖安装后首次启动自动保留原有设置、挂载点、媒体服务器连接、媒体库与观影/阅读进度、自定义 <code>.cube</code> 色彩文件及蓝光缓存，无需重新配置。</li>
+              <li><strong>完整桌面日常体验</strong>：文件管理、多云盘挂载、传输队列（含分片上传任务导出）、性能监控、系统托盘、系统无障碍读屏、文件关联与应用内自动更新一应俱全。</li>
+            </ul>
+          </div>
+          <div>
+            <h3>影音播放与阅读全面增强</h3>
+            <ul>
+              <li><strong>影院级视频与双字幕</strong>：内置 AI 视频画质增强与流畅插帧、3D LUT 与实时示波器、杜比视界与 HDR Vivid、蓝光原盘菜单、内嵌/副 PGS 与样式化副 ASS 双字幕、本机离线实时 AI 字幕（支持选源轨与自动续接）、竖屏视频窗口自动适配与自定义键盘快捷键。</li>
+              <li><strong>发烧级音频与远程控制</strong>：WASAPI 独占与 <strong>ASIO</strong> 输出（DoP 最高 DSD1024）、SACD ISO 与 XML 标签、无缝播放、四模式视觉舞台与 10 段专业 DSP、逐字与内嵌歌词，以及免登录远程音乐控制和位于「设置 → 音频」的远程音乐接收端。</li>
+              <li><strong>全能内置阅读器</strong>：独立图片查看器、高速 PDF 阅读器、文本阅读器以及支持 2×/4× 漫画超分辨率与中文竖排的电子书/漫画阅读器。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="library-upgrades" aria-labelledby="library-upgrades-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">1.2.7-beta 媒体库与传输升级</p>
+          <h2 id="library-upgrades-h">私有媒体库、TMDB 画质与任务导出升级</h2>
+          <p>在 1.2.6 基础上，1.2.7-beta 带来以下跨平台实用更新。</p>
+        </header>
+        <ul class="card-grid card-grid-2">
+          <li><div class="card">
+            <i class="fa-solid fa-lock card-icon" aria-hidden="true"></i>
+            <h3>私有媒体库快捷锁定 / 解锁与自动聚焦 PIN</h3>
+            <p>媒体库首页工具栏新增一键锁定 / 解锁私有媒体库按钮，侧栏清晰展示私有库锁定状态徽章；打开 PIN 密码弹窗时自动聚焦输入框（覆盖 Web、Apple、Android 与 Windows）。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-image card-icon" aria-hidden="true"></i>
+            <h3>全局 TMDB 图片画质与全页固定背景图</h3>
+            <p>新增全局 TMDB 图片清晰度设置（标准 / 高清 / 原图，自动刷新已存封面地址并提升 Apple TV 4K 清晰度），演职员与影视详情页升级为固定全页氛围背景图，并带来缓存优先的秒开首页与更快加载的「接下来观看」。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-file-export card-icon" aria-hidden="true"></i>
+            <h3>分片上传任务导出</h3>
+            <p>支持通过核心服务、网页「任务」页及 Windows 桌面端，将队列中或失败的分片上传任务导出保存至云盘或本地目录，便于排查与留档。</p>
+          </div></li>
+          <li><div class="card">
+            <i class="fa-solid fa-arrows-rotate card-icon" aria-hidden="true"></i>
+            <h3>网页端图书 / PDF 进度同步与多平台打磨</h3>
+            <p>网页阅读器新增基于 CloudDrive2 Sync 的图书 / PDF 阅读进度跨设备同步；同时改进多季海报选中样式、单集竖版海报与下载器断点续传可靠性。</p>
+          </div></li>
+        </ul>
+        <div class="note">
+          <span class="note-title">1.2.6 正式版已先行上线（1.2.7-beta 延续支持）</span>
+          <p>跨媒体库自动聚合多版本（共享进度、去重续播及网页播放器内 <code>Q</code> 键切换）、全六类媒体库默认开启的 <code>.nomedia</code> 文件夹排除规则、文件管理直接播放 <code>.strm</code>，以及 Android 通用发布 APK 大幅瘦身（约 377 MB → 142 MB）均已在 <strong>1.2.6 正式版</strong> 上线，并在 1.2.7-beta 中完整保留。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="platforms" aria-labelledby="platforms-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">平台矩阵</p>
+          <h2 id="platforms-h">各平台支持情况（1.2.7-beta）</h2>
+          <p>以下列出 1.2.7-beta（Web 3.2.7-beta）中阅读、Windows 桌面端焕新与媒体库新功能的覆盖情况。</p>
+        </header>
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <caption class="sr-only">漫画超分辨率、Windows 桌面端焕新与媒体库升级平台矩阵</caption>
+            <thead>
+              <tr>
+                <th scope="col">功能</th>
+                <th scope="col">网页端<br><span class="cell-note">Web 3.2.7-beta</span></th>
+                <th scope="col">Apple 全平台</th>
+                <th scope="col">Android / Quest VR</th>
+                <th scope="col">Windows<br><span class="cell-note">x64 / ARM64</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">漫画超分辨率（2× / 4× + 去色带）</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">全新轻快 Windows 桌面体验（免额外运行库 / 无感保留配置）</th>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="no">—</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">私有媒体库快捷锁定 / 解锁与侧栏徽章</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">全局 TMDB 图片画质与全页详情背景图</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+              <tr>
+                <th scope="row">分片上传任务导出（云端 / 本地目录）</th>
+                <td class="c"><span class="yes">✓</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">核心服务支持</span></td>
+                <td class="c"><span class="no">—</span><br><span class="cell-note">核心服务支持</span></td>
+                <td class="c"><span class="yes">✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <header class="band-head">
+          <p class="eyebrow">常见问题</p>
+          <h2 id="faq-h">使用前常见问题</h2>
+        </header>
+
+        <details class="acc" open>
+          <summary>漫画超分辨率需要下载模型文件吗？会员政策是什么？</summary>
+          <div class="acc-body">
+            <p>不需要下载模型文件，所有算法均已内置在客户端与网页前端安装包中。漫画超分辨率属于 <a href="/pricing.html#app-h">App Pro</a> 权益，未订阅时提供 <strong>10 秒实时预览</strong>，预览结束后自动恢复原始图像。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>升级到 1.2.7-beta 新版 Windows 桌面端需要重新配置吗？</summary>
+          <div class="acc-body">
+            <p>不需要。覆盖安装后首次启动会自动保留并迁移你原有的设置、挂载点、媒体服务器连接、媒体库与观影/阅读进度、自定义 <code>.cube</code> LUT 与蓝光缓存。新版无需提前安装任何额外的系统运行库，安装包仅按需配置用于盘符挂载的 WinFsp。</p>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>全局 TMDB 图片画质与私有媒体库快捷锁会影响其他设备吗？</summary>
+          <div class="acc-body">
+            <p>全局 TMDB 图片画质在媒体库服务端与各客户端均提供标准 / 高清 / 原图三档选项，切换后会自动刷新对应分辨率封面地址；私有媒体库快捷锁定/解锁与 PIN 验证仅切换当前会话的可见状态，不会改动服务器上的媒体库隐私属性。关于 1.2.6 起已默认开启的 <code>.nomedia</code> 排除与 <code>.strm</code> 直连播放，同样在 1.2.7-beta 中保持不变。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band cta-band" aria-labelledby="cta-h">
+      <div class="container">
+        <h2 id="cta-h">延伸了解 1.2.7-beta</h2>
+        <p>回到主页总览 1.2.7-beta 全部新特性，或立即下载 1.2.7-beta 公开测试版与 1.2.6 正式版。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/#upcoming-1-2-7">1.2.7-beta 特性总览</a>
+          <a class="btn btn-ghost" href="/connect.html">CloudDrive Connect</a>
+          <a class="btn btn-ghost" href="/download.html#beta">下载 1.2.7-beta</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="brand-mark" src="/img/clouddrive-h.svg" alt="" width="147" height="26"><img class="brand-mark brand-mark-dark" src="/img/clouddrive-h-dark.svg" alt="" width="147" height="26" aria-hidden="true">
+          <p>多云盘管理 · 本地挂载 · 影院级影音播放</p>
+        </div>
+        <div class="footer-col">
+          <h2>产品</h2>
+          <ul>
+            <li><a href="/apps/">应用</a></li>
+            <li><a href="/features.html">核心功能</a></li>
+            <li><a href="/pricing.html">会员与价格</a></li>
+            <li><a href="/download.html">下载</a></li>
+            <li><a href="/partners.html">合作伙伴</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>支持</h2>
+          <ul>
+            <li><a href="/help.html">帮助与安装</a></li>
+            <li><a href="/docker.html">Docker 部署</a></li>
+            <li><a href="/api/CloudDrive2_gRPC_API_Guide.html">API 文档</a></li>
+            <li><a href="https://t.me/cloudnaschat" rel="noopener">Telegram 交流群</a></li>
+            <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/issues" rel="noopener">GitHub Issues</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>法律与联系</h2>
+          <ul>
+            <li><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/eula.html">用户协议</a></li>
+            <li><a href="/account-deletion.html">删除账号</a></li>
+            <li><a href="mailto:waytechcloudfs@gmail.com">waytechcloudfs@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 CloudDrive2</p>
+        <p><a lang="en" hreflang="en" href="/en/comic-reading.html">English</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
