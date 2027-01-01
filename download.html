@@ -62,11 +62,11 @@
         </p>
         <div class="note" id="beta">
           <span class="note-title">1.2.7-beta 公开测试（全新原生 Windows 桌面端、CloudDrive Connect、音频可视化与 DSP、HDR Vivid 等）</span>
-          <p>核心服务 1.2.7-beta（Web 3.2.7-beta）与应用 1.2.7-beta（Build 38 / Android 357 / Quest 54 / Windows 1.2.7.2）已同步开启公开测试，带来全新原生 Rust + GPUI Windows 桌面端、<a href="/connect.html">CloudDrive Connect 与服务端音乐接收端</a>、<a href="/audiophile-audio.html">音频可视化舞台、DSP 套件与纯浏览器 DSD/DoP</a>、<a href="/video-grading.html">HDR Vivid、3D LUT 与实时视频示波器</a>、<a href="/comic-reading.html">漫画 2x/4x 超分辨率与阅读进度同步</a>、视频「播放全部」队列与实时 AI 字幕源轨选择；下方仍保留 1.2.6 正式版下载。</p>
+          <p>核心服务 1.2.7-beta（Web 3.2.7-beta）与应用 1.2.7-beta（Build 38 / Android 357 / Quest 54 / Windows 1.2.7.3）已同步开启公开测试，带来全新原生 Rust + GPUI Windows 桌面端、<a href="/connect.html">CloudDrive Connect 与服务端音乐接收端</a>、<a href="/audiophile-audio.html">音频可视化舞台、DSP 套件与纯浏览器 DSD/DoP</a>、<a href="/video-grading.html">HDR Vivid、3D LUT 与实时视频示波器</a>、<a href="/comic-reading.html">漫画 2x/4x 超分辨率与阅读进度同步</a>、视频「播放全部」队列与实时 AI 字幕源轨选择；下方仍保留 1.2.6 正式版下载。</p>
           <ul>
             <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/releases/tag/v1.2.7-beta" rel="noopener">GitHub：核心服务 1.2.7-beta（Web 3.2.7-beta）</a></li>
             <li><a href="https://github.com/cloud-fs/cloud-fs.github.io/releases/tag/app-v1.2.7-37" rel="noopener">GitHub：应用 1.2.7-beta 测试版（Windows / macOS / Android）</a></li>
-            <li><a href="https://115cdn.com/s/swl47hp3zde?password=od90&amp;" rel="noopener">115 网盘：应用 1.2.7-beta 安装包镜像（提取码 od90）</a></li>
+            <li><a href="https://115cdn.com/s/swl4ezp3zde?password=yb42&amp;" rel="noopener">115 网盘：应用 1.2.7-beta 安装包镜像（提取码 yb42）</a></li>
             <li><a href="https://testflight.apple.com/join/SzcsXXSp" rel="noopener">TestFlight：iPhone / iPad / Mac / Apple TV / Vision Pro</a></li>
             <li><a href="https://play.google.com/apps/testing/com.clouddrive2.CloudDrive2" rel="noopener">Google Play：Android 公开测试</a></li>
             <li><a href="https://www.meta.com/s/5ZFFQbENf" rel="noopener">Meta Quest：BETA 测试渠道</a></li>
@@ -260,9 +260,9 @@
 
         <h3>应用安装包</h3>
         <ul class="dl-grid">
-          <li><a class="dl-item" href="https://115cdn.com/s/swl47hp3zde?password=od90&amp;" rel="noopener">
+          <li><a class="dl-item" href="https://115cdn.com/s/swl4ezp3zde?password=yb42&amp;" rel="noopener">
             <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
-            <span><b>115 网盘（1.2.7-beta 测试版）</b><span>提取码 od90</span></span>
+            <span><b>115 网盘（1.2.7-beta 测试版）</b><span>提取码 yb42</span></span>
           </a></li>
           <li><a class="dl-item" href="https://115cdn.com/s/swl7bjo3zde?password=j641&amp;" rel="noopener">
             <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
@@ -435,7 +435,7 @@
         <li><strong>稳定性与兼容性修复（#860、#861、#867、#872、#877、#878、#879、#880）。</strong>提升 Google Drive HTTP/2 上传下载稳定性并改进下载器异常恢复；为 SMB、WebDAV、S3、123 云盘与迅雷增加超时控制并修复取消/重启竞态；修复 Linux 挂载重命名、只读创建与不覆盖式原子重命名及 WebDAV 创建目录 HTTP 405/409 状态码（#877）；修复媒体服务器扫描卡死（#872）、折叠剧集去重（#867）、带年份与 Specials 季目录（#861）、单库扫描计划（#878）、跳过视频帧封面（#880）、保留合集子文件夹（#879）；修复网页右键子菜单裁切（#860）与微信/单标签浏览器 OAuth 登录。</li>
         <li><strong>应用端（1.2.7-beta）各平台专项更新：</strong>
           <ul>
-            <li><strong>Windows（x64 / Arm64，1.2.7.2）</strong>：1.2.7.2 修复应用内更新检测、媒体服务器卡片直接切换并清理旧缓存、编辑服务器原地修改凭据/重新认证或重新配对、从 WinUI 3 升级后本地媒体库保留与自动修复、全应用残留英文文案中文化，以及实时 AI 字幕 HTTP 超时与限流上限对齐。全面重构为原生 Rust + GPUI 桌面端，替代原有 WinUI 3，启动更快、内存更低、渲染更流畅并自动迁移设置与更新通道；新增自定义播放器快捷键、交互式视频缩放与分块导出上传任务。</li>
+            <li><strong>Windows（x64 / Arm64，1.2.7.3）</strong>：1.2.7.3 修复裸 IP 自签 HTTPS 远程媒体服务器无法连接的问题（#890）并新增主窗口底部、侧边栏与系统托盘更新提醒；1.2.7.2 修复应用内更新检测、媒体服务器卡片直接切换并清理旧缓存、编辑服务器原地修改凭据/重新认证或重新配对、从 WinUI 3 升级后本地媒体库保留与自动修复、全应用残留英文文案中文化，以及实时 AI 字幕 HTTP 超时与限流上限对齐。全面重构为原生 Rust + GPUI 桌面端，替代原有 WinUI 3，启动更快、内存更低、渲染更流畅并自动迁移设置与更新通道；新增自定义播放器快捷键、交互式视频缩放与分块导出上传任务。</li>
             <li><strong>Apple（iOS / iPadOS / macOS / tvOS / visionOS，Build 38）</strong>：修复 DoP 与 SACD 音频播放、暂停/恢复及输出重建时的锁死锁卡住问题（覆盖 macOS CoreAudio/AUHAL 原生 DSD 与 iOS / tvOS / visionOS PCM 输出路径）；macOS 新增自定义播放器快捷键（含 <code>?</code> 浮层与信息/帮助页入口）、交互式视频缩放并修复音频设备枚举、路由检测与 DSD/SACD/DST/DFF 播放跳转闪退；全 Apple 平台在采样率或声道数切换时干净重建音频输出（#876），修复 Apple TV 使用 AirPods 时的声音与输出路由闪烁，改进 KIVOD 跳转切集、4K 播放节奏及 HDR 下 ASS 字幕偏淡问题，恢复音乐库文件夹浏览；File Provider 跨重命名/移动/删除保留文件夹收藏并修复 macOS 工作集枚举错误。</li>
             <li><strong>Android 手机 / 平板 / TV（Build 357）</strong>：避免部分 32 位 Android TV 在文字识别与实时翻译时闪退及辅助功能误触发后台字幕识别；消除 32 位 Android TV 远程高码率蓝光 ISO 与杜比视界 P7+EL 的卡顿重缓冲，并将无专用 EL 桥接的杜比视界电视默认设为标准杜比视界；修复蓝光 ISO 直通卡顿 403 并在内置扬声器将 DTS/TrueHD 解码为 PCM（#852）；修复 Android TV 字幕大小调整卡住与焦点高亮，防止长按 2x 倍速或逐帧滑动误触手势（#871），并修复首页私密库锁定/解锁刷新。</li>
             <li><strong>Meta Quest VR（Build 54，BETA 渠道）</strong>：包含全部 1.2.7-beta 跨平台新功能，并同步 Android 端的蓝光 ISO 直通 403 与扬声器 DTS 修复（#852）、字幕设置即时生效修复、合集子文件夹（#879）、折叠剧集去重（#867）及首页私密库锁定/解锁刷新。</li>
